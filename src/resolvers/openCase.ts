@@ -167,7 +167,7 @@ export async function openAsCase(payload: { replayId: string }, ctx: Ctx, actAs:
   const caseType = project.issueTypes?.find((t) => t.name === 'Case');
   const { facts } = liveFacts(entry, today, me);
   const summary = `${entry.title} (replay of ${entry.caseNo})`;
-  const description = `Rebuilt from the published judgment ${entry.caseNo} (${entry.url}). Dates shifted to today; working-day gaps as in ${entry.caseNo}. People appear by role.`;
+  const description = `Rebuilt from the published employment tribunal judgment ${entry.caseNo} (GOV.UK, employment tribunal decisions). Dates moved to today; working-day gaps as in the judgment. People appear by role, not by name.`;
   let created_: { issueId: string; issueKey: string } | null = null;
   for (const requestTypeId of await caseRequestType(desk.id, caseType?.id)) {
     try {
