@@ -58,8 +58,9 @@ export function RecordStep({ station, facts, today, onSave, onCancel }: Props) {
   const [meetingOn, setMeetingOn] = useState('');
   const [meetingTime, setMeetingTime] = useState('');
   const [meetingPlace, setMeetingPlace] = useState('');
-  const [notice, setNotice] = useState({ concern: true, evidence: true, timeAndVenue: true, rightToBeAccompanied: true });
-  const [decision, setDecision] = useState({ inWriting: true, reasons: true, rightOfAppeal: true });
+  // Nothing starts ticked: HR ticks what the letter actually said, and each tick goes into the record with their name.
+  const [notice, setNotice] = useState({ concern: false, evidence: false, timeAndVenue: false, rightToBeAccompanied: false });
+  const [decision, setDecision] = useState({ inWriting: false, reasons: false, rightOfAppeal: false });
   const [outcome, setOutcome] = useState<Outcome>(facts.caseType === 'grievance' ? 'grievance_rejected' : 'warning');
   const [absent, setAbsent] = useState(false);
   type AppealStage = 'lodged' | 'arranged' | 'heard';
@@ -163,7 +164,7 @@ export function RecordStep({ station, facts, today, onSave, onCancel }: Props) {
       </div>
       {station === 'written_notice' ? (
         <fieldset className={styles.checks}>
-          <legend>The letter…</legend>
+          <legend>Tick what the letter says</legend>
           {box('explains the concern and what could happen', notice.concern, (v) => setNotice({ ...notice, concern: v }))}
           {box('includes copies of the evidence', notice.evidence, (v) => setNotice({ ...notice, evidence: v }))}
           {box('gives the time and place of the meeting', notice.timeAndVenue, (v) => setNotice({ ...notice, timeAndVenue: v }))}
@@ -173,7 +174,7 @@ export function RecordStep({ station, facts, today, onSave, onCancel }: Props) {
       {station === 'hearing' ? box("The employee didn't come (record each missed meeting)", absent, setAbsent) : null}
       {station === 'decision' || station === 'grievance_decision' ? (
         <fieldset className={styles.checks}>
-          <legend>The letter…</legend>
+          <legend>Tick what the letter says</legend>
           {box('was sent in writing', decision.inWriting, (v) => setDecision({ ...decision, inWriting: v }))}
           {station === 'decision' ? box('gives the reasons', decision.reasons, (v) => setDecision({ ...decision, reasons: v })) : null}
           {box('tells them how to appeal', decision.rightOfAppeal, (v) => setDecision({ ...decision, rightOfAppeal: v }))}
