@@ -18,7 +18,7 @@ Why the gap is about reading, not about the check:
 - The keyword baseline matches words like "appeal" near "not". That finds more of what tribunals criticised, and also flags nearly
   every judgment, and it has nothing to say before the step happens.
 
-Labels come from a rule-based labeller (`rules-v1`) reading each judgment's conclusions; no person checked them. The held-out ids
+Labels come from a rule-based labeller (`rules-v5`, the version in `eval/gold-labels.jsonl`) reading each judgment's conclusions; no person checked them. The held-out ids
 (150 judgments) were frozen before any tuning (commit `1c2ec2c`); labels and extractions were built for the 2,273 training
 judgments only, so every figure here is a training figure. The procedure check itself is shown on real cases in the app's replays (`src/casebook/`,
 `eval/REPLAYS.md`), where each published case is rebuilt step by step and Fair Hearing refuses on the day the employer took the

@@ -1,24 +1,16 @@
 {
  "split": "training",
- "builtAt": "2026-12-16T05:45:13+00:00",
+ "builtAt": "2026-12-17T02:00:17+00:00",
  "nJudgments": 2273,
- "labeller": "rules-v1",
+ "labeller": "rules-v5",
  "rules": {
   "DG2015-appeal-delay": {
-   "nJudgments": 17,
-   "nUplift": 6,
-   "p25": 16.25,
-   "median": 22.5,
-   "p75": 25.0,
+   "nJudgments": 5,
+   "nUplift": 4,
+   "p25": 13.75,
+   "median": 17.5,
+   "p75": 21.25,
    "judgments": [
-    {
-     "judgmentId": "5679b8a92b21",
-     "caseNo": "1411637/2015",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-c-gilbert-v-anderbury-limited-1411637-2015",
-     "decisionDate": "2016-07-15",
-     "upliftPct": null,
-     "quote": "We considered that the Respondent’s failings breached its own Disciplinary Policy [75] and requirements of the ACAS Code of Conduct (paragraphs 9, 10, 13 and 26)."
-    },
     {
      "judgmentId": "7fb5b9102d1f",
      "caseNo": "2501078/2016",
@@ -26,14 +18,6 @@
      "decisionDate": "2017-02-10",
      "upliftPct": 15.0,
      "quote": "102 As to the respondent’s unreasonable failures to comply with the ACAS code, they include overarching fairness in having Manager G investigate and pursue disciplinary measures, delay and failures to deliver appeal outcomes, and a lack of good faith."
-    },
-    {
-     "judgmentId": "be9e90372421",
-     "caseNo": "2601192/2016",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/miss-c-evans-v-springbank-house-ltd-t-a-cliff-house-care-home-2601192-2016",
-     "decisionDate": "2018-02-28",
-     "upliftPct": null,
-     "quote": "Given the deficiencies in the disciplinary process (many of which were conceded by Manager O in cross-examination) this was a very serious failing, in clear breach of both the Respondent’s disciplinary policy and paragraph 26 of the ACAS Code."
     },
     {
      "judgmentId": "009b6f71dc1a",
@@ -44,60 +28,12 @@
      "quote": "Dealing first with the procedural aspects of the appeal, we agreed with the claimant that the delay and lack of explanation between April and June was unsatisfactory, and in itself it amounted to a breach of the ACAS Code of Practice."
     },
     {
-     "judgmentId": "58fc0c30426a",
-     "caseNo": "2401005/2016",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-p-wrigley-v-bt-plc-2401005-2016",
-     "decisionDate": "2018-12-28",
-     "upliftPct": null,
-     "quote": "There was no suggestion that the respondent had otherwise failed to arrange for a formal meeting to be held without unreasonable delay; failed to allow the Claimant to be accompanied to that meeting or explain his concerns; failed to communicate decisions without unreasonable delay; or failed to deal with any appeal without unreasonable delay."
-    },
-    {
-     "judgmentId": "fede585545a5",
-     "caseNo": "3304684/2018",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-subashini-davuluri-v-pharmvit-ltd-and-mr-khalid-latif-3304684-2018",
-     "decisionDate": "2019-08-07",
-     "upliftPct": null,
-     "quote": "The award for injury to feelings (including, if appropriate, aggravated damages) 37 We concluded that aggravated damages were payable by the respondents because of the high-handed manner in which the second respondent had acted as described in paragraphs 19 and 20 of the claimant’s first witness statement, which are set out in paragraph 26 above, and the manner in which the claimant’s claim had been responded to (i.e. by the fabrication of the defence that the claimant was dismissed for redundancy; we did not for this purpose take into account the refusal to accept the claimant’s grievance, to which we return in the following paragraph below), which had increased the severity of the injury to the claimant’s feelings."
-    },
-    {
-     "judgmentId": "b316122cce13",
-     "caseNo": "3200025/2018",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-s-grewal-v-astha-ltd-and-ms-s-chakraborty-3200025-2018",
-     "decisionDate": "2019-11-22",
-     "upliftPct": null,
-     "quote": "The failure to allow the Claimant an appeal (para 179.9) was a breach of para 26 of the Code."
-    },
-    {
-     "judgmentId": "17846986e5d9",
-     "caseNo": "3352944/2017",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-d-davidsen-v-ibm-uk-ltd-and-others-3352944-2017-and-others",
-     "decisionDate": "2020-12-18",
-     "upliftPct": null,
-     "quote": "The failure identified by Manager A Heard in his written submissions is delay, contrary to paras 40, 42 and 45 of the code, and a failure to conduct an appeal impartially (para 43)."
-    },
-    {
-     "judgmentId": "6d470ff00509",
-     "caseNo": "2602275/2019",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/w-v-leicester-city-council-2602275-slash-2019",
-     "decisionDate": "2021-08-04",
-     "upliftPct": null,
-     "quote": "There was unreasonable delay in dealing with the appeal and the appeal panel failed to consider all the relevant matters and issues."
-    },
-    {
      "judgmentId": "d09c8e1afc2a",
      "caseNo": "4106122/2015",
      "url": "https://www.gov.uk/employment-tribunal-decisions/mr-brian-f-gourlay-v-west-dunbartonshire-council-s-4106122-2015-and-others",
      "decisionDate": "2021-09-17",
      "upliftPct": 20.0,
      "quote": "As regards “(f) a failure to hear the claimant’s appeal without unreasonable delay (breach of paragraph 26 of the Code)”, the Tribunal 20 recalls, from its finding in fact, at paragraph 28(233) of the original liability judgment, at page 91, that claimant’s internal appeal hearing took place over six days between 18 February 2016 and 25 August 2016."
-    },
-    {
-     "judgmentId": "a1cf202b4428",
-     "caseNo": "2300010/2020",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-m-g-j-shaw-v-new-generation-school-trust-2300010-slash-2020",
-     "decisionDate": "2022-08-01",
-     "upliftPct": null,
-     "quote": "This failure to hold an appeal hearing meant the outcome of the Claimant’s appeal was not communicated to the Claimant in writing without unreasonable delay."
     },
     {
      "judgmentId": "f70c49f7e65f",
@@ -114,47 +50,15 @@
      "decisionDate": "2022-12-19",
      "upliftPct": 25.0,
      "quote": "To highlight just a few points, elements of the disciplinary process were fabricated; there was no attempt to investigate or follow a fair process, rather, the Second Respondent was manipulating matters behind the scenes; the Claimant was purportedly given a warning after the “investigation” was concluded, without any disciplinary hearing being held; there was a wholly unreasonably delay in dealing with her appeal against that warning, which was not accounted for by the COVID pandemic or pressure of work; the appeal was not properly addressed when Manager A purported to deal with it, he simply asked three questions and then failed entirely to address the substance of the Claimant’s appeal."
-    },
-    {
-     "judgmentId": "3d09f6187f5c",
-     "caseNo": "2411098/2021",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-v-baker-v-the-governing-body-of-st-charles-rc-primary-school-2411098-slash-2021",
-     "decisionDate": "2023-02-28",
-     "upliftPct": null,
-     "quote": "The claimant requested her appeal on 04 June 2021 but it was not heard until some 11 months later on 09 May 2022."
-    },
-    {
-     "judgmentId": "24cdb345de4a",
-     "caseNo": "1400843/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-a-piaszczynski-v-leakers-ltd-1400843-slash-2022",
-     "decisionDate": "2023-04-18",
-     "upliftPct": 25.0,
-     "quote": "The Respondent was in breach of paragraphs 5, 9, 13 and 26 of the ACAS Code of Conduct."
-    },
-    {
-     "judgmentId": "8e9bdbabb942",
-     "caseNo": "2208041/2017",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-s-nkwanyuo-v-chelsea-and-westminster-nhs-foundation-trust-2208041-2017",
-     "decisionDate": "2024-01-11",
-     "upliftPct": 25.0,
-     "quote": "We accept that she failed to appeal, and this may be seen as contrary to paragraph 26."
-    },
-    {
-     "judgmentId": "92069ae0df13",
-     "caseNo": "3200663/2021",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-b-knight-v-off-broadway-ltd-3200663-slash-2021",
-     "decisionDate": "2024-09-03",
-     "upliftPct": null,
-     "quote": "He did fail to appeal and thereby failed to comply with paragraph 26 of the Code."
     }
    ]
   },
   "DG2015-appeal-independent": {
-   "nJudgments": 27,
-   "nUplift": 14,
-   "p25": 10.0,
-   "median": 15.0,
-   "p75": 23.75,
+   "nJudgments": 17,
+   "nUplift": 11,
+   "p25": 12.5,
+   "median": 20.0,
+   "p75": 25.0,
    "judgments": [
     {
      "judgmentId": "2b0b56aaf79a",
@@ -173,6 +77,14 @@
      "quote": "Deal with appeal impartially and where possible by S/116513/10 Page 117 a manager not previously involved”."
     },
     {
+     "judgmentId": "5b675126e295",
+     "caseNo": "4105290/2016",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-d-ritchie-v-wc-willis-and-co-ltd-4105290-slash-2016",
+     "decisionDate": "2017-12-12",
+     "upliftPct": 10.0,
+     "quote": "4105290/2016 Page 51 • failing to provide the claimant with sufficient information about the alleged misconduct and its possible consequences to enable the claimant to prepare to answer the case at a disciplinary meeting (part 9 of the Code) 5 • failing to explain the complaint against the claimant and to go through the evidence that had been gathered (part 12 of the Code) • failing to deal with the claimant’s appeal impartially (part 27 of the Code) 10 These failures were unreasonable and in the circumstances, because of these failures the T ribunal considers it just and equitable to increase the unfair dismissal award and the compensatory award it makes to the employee by 10% in terms of section 207A of the Trade Union and Labour Relations (Consolidation) Act 1992 (‘TULRA’)."
+    },
+    {
      "judgmentId": "be9e90372421",
      "caseNo": "2601192/2016",
      "url": "https://www.gov.uk/employment-tribunal-decisions/miss-c-evans-v-springbank-house-ltd-t-a-cliff-house-care-home-2601192-2016",
@@ -181,36 +93,12 @@
      "quote": "In addition Manager G involvement in this decision breached paragraph 27 of the ACAS Code."
     },
     {
-     "judgmentId": "e049ecb582ac",
-     "caseNo": "2420661/2017",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-p-foster-v-elsa-waste-paper-ltd-2420661-2017",
-     "decisionDate": "2018-04-12",
-     "upliftPct": null,
-     "quote": "It is the claimant’s case that the respondent failed to comply with paragraphs 5, 6 and 27."
-    },
-    {
-     "judgmentId": "4ec0c6f5972d",
-     "caseNo": "",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-richard-hatton-v-whitbread-group-plc-s-4107584-17",
-     "decisionDate": "2018-04-13",
-     "upliftPct": null,
-     "quote": "There was no suggestion that Manager E was previously involved in the case prior to being appointed as the appeals officer."
-    },
-    {
-     "judgmentId": "5dcf587e15b8",
-     "caseNo": "2411934/2018",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-mw-buckley-v-alphin-pans-ltd-2411934-2018",
-     "decisionDate": "2018-10-29",
-     "upliftPct": null,
-     "quote": "As to the appeal, he acknowledged that paragraph 27 of the ACAS Code of Practice said that wherever possible an appeal should be dealt with by somebody not previously involved, but the test remained whether the way this respondent dealt with it fell outside the band of reasonable responses."
-    },
-    {
-     "judgmentId": "d5132d9cf91b",
-     "caseNo": "4102300/2018",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-p-benton-v-queens-house-kelso-ltd-4102300-2018",
-     "decisionDate": "2018-11-08",
-     "upliftPct": 10.0,
-     "quote": "The respondent did not deal with the appeal of the claimant in an impartial manner, given that Manager E did not give any consideration 15 to the grounds of appeal and Manager D was involved in the decision to dismiss the appeal."
+     "judgmentId": "b5a632ca6c50",
+     "caseNo": "4103392/2018",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-a-mcmahon-v-mr-w-finlayson-t-a-finlaysons-4103392-2018",
+     "decisionDate": "2019-02-18",
+     "upliftPct": 25.0,
+     "quote": "While the claimant was made aware of the allegation, there was no investigation, no disciplinary hearing and while the claimant was afforded an opportunity to appeal the respondent was not impartial in the appeal."
     },
     {
      "judgmentId": "77a5e2c325e1",
@@ -218,7 +106,7 @@
      "url": "https://www.gov.uk/employment-tribunal-decisions/ms-h-taylor-davies-v-creative-hospitality-payroll-ltd-1601699-2018",
      "decisionDate": "2019-06-26",
      "upliftPct": 25.0,
-     "quote": "Additionally, the Respondent’s disciplinary policy indicates that the appeal will be dealt with by someone independent of the process; yet Manager B had been involved from the very outset."
+     "quote": "In particular: the breach of paragraph 6 - that the investigation and disciplinary were not dealt with by different people; the failure to give the Claimant adequate time to prepare her case – paragraph 11; and that the appeal was not dealt with impartially by a manager who was not previously involved in the case – paragraph 27."
     },
     {
      "judgmentId": "610a2e041060",
@@ -253,22 +141,6 @@
      "quote": "I find that there was a breach of the Acas Code in that Manager H dealt with the appeal despite having been involved in the disciplinary decision making process and further and in any event, he failed to deal with the appeal impartially."
     },
     {
-     "judgmentId": "17846986e5d9",
-     "caseNo": "3352944/2017",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-d-davidsen-v-ibm-uk-ltd-and-others-3352944-2017-and-others",
-     "decisionDate": "2020-12-18",
-     "upliftPct": null,
-     "quote": "The failure identified by Manager A Heard in his written submissions is delay, contrary to paras 40, 42 and 45 of the code, and a failure to conduct an appeal impartially (para 43)."
-    },
-    {
-     "judgmentId": "fa23139ef70a",
-     "caseNo": "3303448/2019",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/p-whitbourn-and-others-v-key-people-ltd-and-just-recruit-group-ltd-in-administration-3303448-slash-2019-and-others",
-     "decisionDate": "2021-03-16",
-     "upliftPct": 10.0,
-     "quote": "She was not given advanced notice of the issue, was not given the opportunity to take a companion to the meeting, she was notified of her right to appeal, (not strictly a requirement) although she did in fact appeal, (her email of 27 September 2018) to Manager J, the reply came from Manager D who was one of the decision makers and therefore not independent."
-    },
-    {
      "judgmentId": "b413fad27e15",
      "caseNo": "2201584/2021",
      "url": "https://www.gov.uk/employment-tribunal-decisions/c-parker-paphitis-v-knight-classical-ltd-2201584-slash-2021",
@@ -285,38 +157,6 @@
      "quote": "The claimant relied particularly 10.5 Reserved judgment with reasons – rule 62 March 2017 Case 3313138/2020 on the fact that the removal of his systems access and stoppage of pay amounted to a disciplinary sanction ahead of any disciplinary process, that the respondent had refused to reschedule the disciplinary hearing when the claimant’s companion was unavailable or to conduct it remotely and that the appeal process had not been considered impartially."
     },
     {
-     "judgmentId": "5c64a758b8f6",
-     "caseNo": "2203775/2021",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-e-cohen-v-mr-k-mahmood-mp-2203775-slash-2021",
-     "decisionDate": "2022-08-02",
-     "upliftPct": null,
-     "quote": "While we accept the submission of the Respondent that ACAS does not require a separate investigator, we take account of the ACAS code guidance that wherever possible the appeal should be dealt with by manager who was not previously involved in the case."
-    },
-    {
-     "judgmentId": "6c7a76a37fe0",
-     "caseNo": "1302132/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-s-hanson-v-fordbridge-town-council-1302132-slash-2022",
-     "decisionDate": "2022-08-16",
-     "upliftPct": 15.0,
-     "quote": "Thirdly, any appeal should be dealt with impartially and, wherever possible, by a decision maker who was not previously involved in the matter, and the involvement of Manager F in the previous decision meant that she should not have been involved in the appeal meeting."
-    },
-    {
-     "judgmentId": "9c0c884b554f",
-     "caseNo": "4101527/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-e-iller-v-the-urban-roots-initiative-4101527-slash-2022",
-     "decisionDate": "2023-01-09",
-     "upliftPct": null,
-     "quote": "M s Manager B acknowledged the criticism that Manager H as appeal officer had been involved in the decision to dismiss."
-    },
-    {
-     "judgmentId": "be5bd10acd90",
-     "caseNo": "4101932/2023",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-i-miller-v-macdonald-resorts-ltd-4101932-slash-2023",
-     "decisionDate": "2023-09-27",
-     "upliftPct": null,
-     "quote": "Further aspects of the respondent submissions were criticised in which it was described that it was not practicable in for a different person to be involved as it was necessary to keep the Board members available for the appeal and other Board members had been involved."
-    },
-    {
      "judgmentId": "afca8b760a9f",
      "caseNo": "2204688/2022",
      "url": "https://www.gov.uk/employment-tribunal-decisions/mr-p-birrell-v-bank-of-england-2204688-slash-2022",
@@ -325,20 +165,12 @@
      "quote": "It had given the Claimant an appeal hearing, with a manager not previously involved, and had given him a written outcome to the appeal, Code paragraphs [41] – [45]."
     },
     {
-     "judgmentId": "f33db2725bea",
-     "caseNo": "2200228/2023",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-g-lepiarz-and-mr-d-lewis-v-trades-union-congress-2200228-slash-2023-and-2200230-slash-2023",
-     "decisionDate": "2024-10-14",
-     "upliftPct": 20.0,
-     "quote": "A breach of paragraph 27 in that the manager who dealt with the appeal was not impartial."
-    },
-    {
-     "judgmentId": "9cc6ba6b8a1e",
-     "caseNo": "1405910/2023",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-p-pitchell-v-jata-construction-ltd-1405910-slash-2023",
-     "decisionDate": "2024-11-20",
-     "upliftPct": 10.0,
-     "quote": "Given that there were other directors and a HR department the same person being involved in the factual situation, the investigation and the appeal outcome was not impartial."
+     "judgmentId": "27254f9062ed",
+     "caseNo": "2413027/2023",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/x-v-y-2413027-slash-2023",
+     "decisionDate": "2025-07-08",
+     "upliftPct": 25.0,
+     "quote": "There were numerous and varied unreasonable failures to comply with the Code, particularly paragraph 5 (establishing the facts in an investigatory stage/ meeting), paragraph 7(the investigatory meeting should not by itself result in any disciplinary action), paragraph 9 (notifying the employee of the case to answer), paragraph 10 (notifying of the disciplinary meeting time and venue – here it was misrepresented that there had been a hearing), paragraph 12 (allowing the employee the opportunity to set out their case, answer allegations and present evidence), and paragraph 27 (providing an impartial appeal)."
     },
     {
      "judgmentId": "60ad83045662",
@@ -346,7 +178,7 @@
      "url": "https://www.gov.uk/employment-tribunal-decisions/d-bagnall-v-bury-college-2401328-slash-2024",
      "decisionDate": "2025-08-10",
      "upliftPct": 10.0,
-     "quote": "Similarly, whilst the appeal decision letter of Manager G was certainly judgemental, the Tribunal has not made a finding of lack of impartiality."
+     "quote": "The Grounds of Claim identified various respects in which it was alleged that the Respondent had failed to follow ACAS guidance, with these being in respect of not keeping the period of suspension under review, having disciplinary rules which did not give examples of acts of gross misconduct, not dealing with the appeal impartially and failing to provide the Claimant with a copy of the comments obtained from student A. It was further alleged that the Respondent failed to comply with ACAS guidance through making an assumption of the Claimant was not disabled and through the College itself supposedly diagnosing the Claimant as not disabled."
     },
     {
      "judgmentId": "76038a2ddf10",
@@ -363,73 +195,15 @@
      "decisionDate": "2026-01-30",
      "upliftPct": 15.0,
      "quote": "There was a breach of the ACAS code relating to disciplinary and grievance procedures (see paragraph 27)."
-    },
-    {
-     "judgmentId": "371658929c70",
-     "caseNo": "3311314/2024",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-d-suleiman-v-bamboo-connect-ltd-3311314-slash-2024",
-     "decisionDate": "2026-05-26",
-     "upliftPct": 25.0,
-     "quote": "The tribunal found there was a complete lack of independence, a pre-determined outcome and no right of appeal."
-    }
-   ]
-  },
-  "DG2015-appeal-result": {
-   "nJudgments": 3,
-   "nUplift": 2,
-   "p25": 21.25,
-   "median": 22.5,
-   "p75": 23.75,
-   "judgments": [
-    {
-     "judgmentId": "26958e45282a",
-     "caseNo": "2208219/2017",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-p-stephany-v-newton-investment-management-ltd-2208219-2017",
-     "decisionDate": "2018-07-23",
-     "upliftPct": null,
-     "quote": "At paragraph 29 Elias LJ said: “It is a natural construction of that example of misconduct [a serious breach of policy or procedure] for it to include acts which undermine the operation of a policy of procedure even if they are not direct breaches of it”."
-    },
-    {
-     "judgmentId": "738eaefa837f",
-     "caseNo": "3321324/2019",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-p-austin-v-mears-group-plc-3321324-slash-2019",
-     "decisionDate": "2023-08-14",
-     "upliftPct": 20.0,
-     "quote": "There was also a breach of paragraph 29."
-    },
-    {
-     "judgmentId": "ba1e9e53afc3",
-     "caseNo": "1305126/2021",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-j-scott-v-delves-court-care-home-ltd-1305126-slash-2021",
-     "decisionDate": "2024-07-15",
-     "upliftPct": 25.0,
-     "quote": "Had that been done, the respondent may well have reached the conclusion (as CH did after her meeting) that the administrative failings were due to a “lackadaisical approach” (see paragraph 29.77) and an issue of performance and perhaps training, rather than one of conduct."
-    }
-   ]
-  },
-  "DG2015-companion-postpone": {
-   "nJudgments": 1,
-   "nUplift": 0,
-   "p25": null,
-   "median": null,
-   "p75": null,
-   "judgments": [
-    {
-     "judgmentId": "652d08a371de",
-     "caseNo": "1805295/2023",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-t-macdonald-v-b-friend-1805295-slash-2023",
-     "decisionDate": "2024-02-16",
-     "upliftPct": null,
-     "quote": "In Shone v Oxford and Cherwell Valley College ET Case No 2701364/13 the Employment Tribunal found that an employee whose request for a postponement of a disciplinary hearing had been refused, and who then 11 minutes before the hearing was due to start, made a request to be accompanied, had in effect asked for a last minute postponement."
     }
    ]
   },
   "DG2015-decision-writing": {
-   "nJudgments": 7,
-   "nUplift": 4,
-   "p25": 17.5,
+   "nJudgments": 5,
+   "nUplift": 3,
+   "p25": 15.0,
    "median": 20.0,
-   "p75": 21.25,
+   "p75": 22.5,
    "judgments": [
     {
      "judgmentId": "849c6bbf6845",
@@ -464,54 +238,22 @@
      "quote": "The breaches of ACAS Code 1 Disciplinary and Grievance Procedures (2015) relate to paragraphs 9,10, 11, 12, 13, 18, 22 of the code."
     },
     {
-     "judgmentId": "95649c572065",
-     "caseNo": "1401228/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/d-jacka-v-steren-surveyors-ltd-and-others-1401228-slash-2022",
-     "decisionDate": "2023-10-02",
-     "upliftPct": 20.0,
-     "quote": "However there was an unreasonable failure by the Respondents to establish the facts of the case, inform the Claimant of the problem, permit the Claimant to be accompanied, communicate the decision to the Claimant in writing, and give the Claimant an opportunity to appeal."
-    },
-    {
      "judgmentId": "918fb3c23911",
      "caseNo": "3206667/2021",
      "url": "https://www.gov.uk/employment-tribunal-decisions/ms-j-davidson-v-national-express-ltd-3206667-slash-2021",
      "decisionDate": "2023-12-11",
      "upliftPct": 10.0,
      "quote": "I am satisfied that a 10% uplift reflects this partial failure by the respondent, it is just and equitable in all of the circumstances and there is no reason for me, nor is it in the interests of justice, to vary or revoke the original decision."
-    },
-    {
-     "judgmentId": "2afd7568ec49",
-     "caseNo": "6043540/2025",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-s-lambert-v-roof-maker-ltd-6043540-slash-2025",
-     "decisionDate": "2026-06-17",
-     "upliftPct": null,
-     "quote": "47.4 There was a failure to give reasons for dismissal in the letter from Manager D. An employee is entitled to know why they have been dismissed; 47.5 By conducting the disciplinary hearing, Manager D effectively deprived the Claimant of a more senior person to determine the appeal; 47.6 In coming to his decision Manager E relied on a conversation with Manager L. This discussion was not disclosed to the Claimant at the time."
     }
    ]
   },
   "DG2015-dismissal-appeal": {
-   "nJudgments": 78,
-   "nUplift": 44,
-   "p25": 10.0,
-   "median": 18.75,
+   "nJudgments": 37,
+   "nUplift": 21,
+   "p25": 15.0,
+   "median": 20.0,
    "p75": 25.0,
    "judgments": [
-    {
-     "judgmentId": "4b18fd4de962",
-     "caseNo": "2500286/2016",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-j-mustard-v-m-m-embroidery-newcastle-ltd-2500286-2016",
-     "decisionDate": "2016-06-22",
-     "upliftPct": 8.0,
-     "quote": "The claimant did have a disciplinary hearing and was offered an appeal and therefore the breach of the code was not a RESERVED JUDGMENT Case Number: 2500286/2016 complete breach and I consider that an increase of 8% is appropriate to reflect the breaches of the Code which occurred in this case."
-    },
-    {
-     "judgmentId": "2b0b56aaf79a",
-     "caseNo": "1401504/2016",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-m-suleyman-v-north-bristol-nhs-trust-1401504-2016",
-     "decisionDate": "2017-02-02",
-     "upliftPct": null,
-     "quote": "The defects include, (1) there was no investigation at all; (2) there was no invitation to any disciplinary meeting; (3) she was not told of her right to be accompanied; (4) there was no disciplinary meeting at which she could have advanced her views; (5) the claimant was not advised of her right of appeal; (6) there is no compliance with the ACAS Code of Conduct; (7) the same person investigated the matter and dealt with the matter and Manager E acknowledged in her cross examination that that was inappropriate; (8) the claimant was not told that the “letters of concern” were deemed by the respondent to be “warnings” and had a shelf life of some months."
-    },
     {
      "judgmentId": "74546123898e",
      "caseNo": "4104410/2016",
@@ -521,20 +263,20 @@
      "quote": "We accept that this grievance was not handled appropriately, but consider that it was a separate issue from the appeal process then under way, and whatever failings can be laid at the respondent's door are not failings in relation to provisions of the Code mandating how the dismissal process and 20 any appeal should be handled; not least for the reason that there are in this points made by Manager B about how the harassment grievance was handled, we conclude that the provisions of section 207A are simply not engaged, and we have no power to award an uplift."
     },
     {
+     "judgmentId": "524eba060fed",
+     "caseNo": "1301985/2016",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/miss-clara-jennings-v-ms-davinda-kaur-t-a-adhara-hair-and-beauty-1301985-2016",
+     "decisionDate": "2017-05-30",
+     "upliftPct": 15.0,
+     "quote": "This failure related to every stage of the process: there was no proper investigation (paragraph 5 of the Code), the claimant was not afforded the right to a hearing or to answer the allegations against her (paragraphs 9-17), and there was no right of appeal (paragraph 26-29)."
+    },
+    {
      "judgmentId": "a982b47dbc27",
      "caseNo": "1300500/2017",
      "url": "https://www.gov.uk/employment-tribunal-decisions/miss-e-brown-v-mr-s-kiyani-t-a-aprana-cafe-1300500-2017",
      "decisionDate": "2017-07-12",
      "upliftPct": 10.0,
      "quote": "The respondent did not carry out investigations to establish the facts of the case, he did not inform the claimant of the problem, he did not hold a meeting with the claimant, and did not therefore allow the claimant to be accompanied at any such meeting, he did not inform the claimant of the outcome in writing and he did not provide an opportunity to appeal."
-    },
-    {
-     "judgmentId": "be9e90372421",
-     "caseNo": "2601192/2016",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/miss-c-evans-v-springbank-house-ltd-t-a-cliff-house-care-home-2601192-2016",
-     "decisionDate": "2018-02-28",
-     "upliftPct": null,
-     "quote": "In coming to this conclusion we noted that the NMC, in their response to the highly partial and prejudicial referral by Manager O, categorically rejected any suggestion that the Claimant’s conduct could amount to a finding of misconduct, let alone gross misconduct. (vi) The failure to offer an appeal was another egregious failing, taking the dismissal outside the band of reasonable responses."
     },
     {
      "judgmentId": "b80e20fdb6df",
@@ -553,60 +295,12 @@
      "quote": "The claimant was not informed in writing in advance that her employment was at risk and she was not offered any right of appeal, even once it was apparent that she disputed her termination."
     },
     {
-     "judgmentId": "bab267bd2a2e",
-     "caseNo": "1600611/2016",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/miss-w-lewis-v-secretary-of-state-for-justice-1600611-2016",
-     "decisionDate": "2018-11-14",
-     "upliftPct": 10.0,
-     "quote": "There is no reduction for failure to follow ACAS Code (no appeal against dismissal) as a reduction was not pursued by the Respondent."
-    },
-    {
-     "judgmentId": "58fc0c30426a",
-     "caseNo": "2401005/2016",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-p-wrigley-v-bt-plc-2401005-2016",
-     "decisionDate": "2018-12-28",
-     "upliftPct": null,
-     "quote": "There was no suggestion that the respondent had otherwise failed to arrange for a formal meeting to be held without unreasonable delay; failed to allow the Claimant to be accompanied to that meeting or explain his concerns; failed to communicate decisions without unreasonable delay; or failed to deal with any appeal without unreasonable delay."
-    },
-    {
-     "judgmentId": "eebca9b08741",
-     "caseNo": "2602055/2018",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-rob-andrews-v-datatank-ltd-2602055-2018",
-     "decisionDate": "2019-05-16",
-     "upliftPct": null,
-     "quote": "Failure to offer him a right of appeal: the Respondent gave the Claimant three months’ notice of the termination of is employment by the email sent to him by Manager C on 29 January 2018 (page 22)."
-    },
-    {
      "judgmentId": "6effb080c2f7",
      "caseNo": "1303253/2018",
      "url": "https://www.gov.uk/employment-tribunal-decisions/mr-k-mirza-v-wm-morrison-supermarkets-ltd-1303253-2018",
      "decisionDate": "2019-06-17",
      "upliftPct": null,
      "quote": "40 Save for the failure to deal with the appeal, I am satisfied that the respondent adopted a conspicuously fair procedure which complied fully with the ACAS Code."
-    },
-    {
-     "judgmentId": "77a5e2c325e1",
-     "caseNo": "1601699/2018",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-h-taylor-davies-v-creative-hospitality-payroll-ltd-1601699-2018",
-     "decisionDate": "2019-06-26",
-     "upliftPct": 25.0,
-     "quote": "There was a lapse in process in that a dismissal letter was not sent to the Claimant notifying her of her right of appeal."
-    },
-    {
-     "judgmentId": "752079a6d8c6",
-     "caseNo": "2411580/2018",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-a-mundy-v-goyt-kitchen-fabrications-ltd-2411580-2018",
-     "decisionDate": "2019-08-22",
-     "upliftPct": 20.0,
-     "quote": "The claimant’s right to appeal was denied."
-    },
-    {
-     "judgmentId": "17aebfbc03e3",
-     "caseNo": "1601577/2018",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-j-summers-v-b-i-m-s-ltd-1601577-2018",
-     "decisionDate": "2019-09-16",
-     "upliftPct": null,
-     "quote": "In particular: (a) The respondent did not have a meeting or a telephone discussion with the claimant about the application; (b) The claimant was not offered the right to be accompanied by a trade union representative or work colleague; (c) The respondent did not check the claimant had received the letter notifying her the request had been rejected; (d) The claimant was not offered a right of appeal (even if it were back with Manager D)."
     },
     {
      "judgmentId": "315bc04b9cf4",
@@ -617,6 +311,14 @@
      "quote": "Ordinarily, the failure to deal with an appeal, as important as it is, is but one of a number of minimum procedural safeguards in the ACAS code."
     },
     {
+     "judgmentId": "864fb6c1b825",
+     "caseNo": "2500835/2019",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-jacqueline-longstaff-v-continental-contracting-ccl-ltd-2500835-2019-and-2501884-2019",
+     "decisionDate": "2019-11-14",
+     "upliftPct": null,
+     "quote": "Manager D or Manager E could have carried out an investigation; - Paragraph 9: it unreasonably failed to notify the Claimant of the allegations in writing depriving the Claimant of the opportunity to prepare answer the case at a disciplinary meeting; - Paragraph 10 & 13: it unreasonably failed to give the Claimant details of the time and venue for a disciplinary meeting and failed to advise the Claimant of her right to be accompanied at the disciplinary meeting; - Paragraph 11: it unreasonably failed to allow the Claimant time to prepare her case; - Paragraph 26; it unreasonably failed to afford the Claimant any opportunity to appeal the decision to terminate her employment."
+    },
+    {
      "judgmentId": "b316122cce13",
      "caseNo": "3200025/2018",
      "url": "https://www.gov.uk/employment-tribunal-decisions/mr-s-grewal-v-astha-ltd-and-ms-s-chakraborty-3200025-2018",
@@ -625,44 +327,12 @@
      "quote": "The failure to allow the Claimant an appeal (para 179.9) was a breach of para 26 of the Code."
     },
     {
-     "judgmentId": "fadb6fb534d1",
-     "caseNo": "2410363/2019",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-y-hough-v-lynn-pinder-t-a-the-bakeaway-2410363-2019",
-     "decisionDate": "2019-12-06",
-     "upliftPct": 25.0,
-     "quote": "The claimant was not offered any appeal and was merely left with the finding of dismissal."
-    },
-    {
      "judgmentId": "fcfd7a85483e",
      "caseNo": "1803586/2019",
      "url": "https://www.gov.uk/employment-tribunal-decisions/miss-r-duffill-v-greek-classic-gyros-ltd-1803586-2019",
      "decisionDate": "2020-01-07",
      "upliftPct": null,
      "quote": "There has been a total failure of every element of that: the claimant was not informed in writing of what the charges against her were; she was not given the opportunity of answering those charges at a meeting and she was not given a right of appeal."
-    },
-    {
-     "judgmentId": "991728b24d55",
-     "caseNo": "2602593/2019",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-r-hibbitt-v-the-catmose-club-acting-by-its-elected-officials-and-committee-2602593-2019",
-     "decisionDate": "2020-01-20",
-     "upliftPct": 17.5,
-     "quote": "In any case the club never told him of his right to appeal as they are required to do so."
-    },
-    {
-     "judgmentId": "0c7050c83e27",
-     "caseNo": "2206476/2018",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-d-wolfslag-v-atos-it-services-uk-ltd-2206476-2018",
-     "decisionDate": "2020-03-13",
-     "upliftPct": 15.0,
-     "quote": "I find that in relation to the lack of a right of appeal, the claimant was given a perfunctory answer by Manager I on 3 April 2018 that the matter was concluded and no further correspondence would take place."
-    },
-    {
-     "judgmentId": "29fcbe6a2a3e",
-     "caseNo": "2504249/2019",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-w-bradley-v-mr-j-o-brien-t-a-o-brien-mobility-2504250-2019-2504249-2019",
-     "decisionDate": "2020-03-25",
-     "upliftPct": 20.0,
-     "quote": "In this case the respondent did fail to comply with the Code, except that he offered the claimant an opportunity to appeal against his dismissal."
     },
     {
      "judgmentId": "c56f39e811be",
@@ -678,23 +348,7 @@
      "url": "https://www.gov.uk/employment-tribunal-decisions/miss-l-duggan-v-beechdale-care-ltd-2601990-slash-2019",
      "decisionDate": "2020-11-24",
      "upliftPct": null,
-     "quote": "I find that there was a breach of the Acas Code in that Manager H dealt with the appeal despite having been involved in the disciplinary decision making process and further and in any event, he failed to deal with the appeal impartially."
-    },
-    {
-     "judgmentId": "d1777719e5df",
-     "caseNo": "2500533/2020",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-s-beattie-v-limec-logistics-2500533-slash-2020",
-     "decisionDate": "2020-12-07",
-     "upliftPct": 15.0,
-     "quote": "The tribunal find that the claimant did not appeal, but also find that he was not told of his right of appeal."
-    },
-    {
-     "judgmentId": "2cd50aeb1b7a",
-     "caseNo": "1600389/2019",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-a-florczak-v-newmor-group-ltd-and-others-1600389-slash-2019-and-others",
-     "decisionDate": "2020-12-08",
-     "upliftPct": null,
-     "quote": "We were however concerned that the Respondent's failure to allow an appeal against the decision to dismiss was unfair."
+     "quote": "In respect of paragraph 22 of the Code, the Tribunal has not for the reasons set out in paragraphs 18 and 19 above found a breach of paragraph 22 of the Code."
     },
     {
      "judgmentId": "24775bc9f5be",
@@ -742,15 +396,15 @@
      "url": "https://www.gov.uk/employment-tribunal-decisions/p-whitbourn-and-others-v-key-people-ltd-and-just-recruit-group-ltd-in-administration-3303448-slash-2019-and-others",
      "decisionDate": "2021-03-16",
      "upliftPct": 10.0,
-     "quote": "She was not given advanced notice of the issue, was not given the opportunity to take a companion to the meeting, she was notified of her right to appeal, (not strictly a requirement) although she did in fact appeal, (her email of 27 September 2018) to Manager J, the reply came from Manager D who was one of the decision makers and therefore not independent."
+     "quote": "The Code applies in that case and has not been followed: she received no advance notice of the disciplinary hearing at which she was dismissed, no advanced warning of the allegations that she faced, nor an opportunity to prepare her defence, she was not allowed the opportunity of bringing a companion with her, her dismissal was not confirmed in writing and she was not provided with a right of appeal."
     },
     {
-     "judgmentId": "e62cc5a5676f",
-     "caseNo": "2500359/2019",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-s-b-reader-v-south-tyneside-council-2500359-2019",
-     "decisionDate": "2021-04-11",
-     "upliftPct": null,
-     "quote": "The failure to give the claimant the opportunity to appeal against that decision was a failure to comply with the AAS Code and was unreasonable."
+     "judgmentId": "8450bdef1a7b",
+     "caseNo": "3302021/2020",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/n-veselinova-v-fala-ltd-3302021-slash-2020",
+     "decisionDate": "2021-05-11",
+     "upliftPct": 25.0,
+     "quote": "The claimant was unfairly dismissed on the respondent’s failure to comply with the ACAS Code of Practice in that the investigation did not include interviewing the claimant and/or her husband for their accounts, if any such discussion took place 3302021.2020 in the meetings on 9 and 10 September it is not mentioned in the investigation record; no disciplinary hearing was arranged to allow the claimant to answer the allegations against her and the dismissal letter of 7 November did not comply with the ACAS sample letter in that it made no mention of notice status nor did it remind the claimant of her right to appeal her dismissal, the deadline by which it should be lodged and with whom."
     },
     {
      "judgmentId": "7f058e269717",
@@ -761,52 +415,12 @@
      "quote": "The various failures were serious particularly the failure to allow the claimant an appeal despite one being provided for in their policies and one being made by the claimant."
     },
     {
-     "judgmentId": "43bba437506c",
-     "caseNo": "2206042/2020",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-s-cohen-v-pastor-real-estate-ltd-2206042-slash-2020",
-     "decisionDate": "2021-09-23",
-     "upliftPct": null,
-     "quote": "The Court of Appeal has recently confirmed that in such cases the absence of an appeal or review procedure does not of itself make a dismissal for redundancy unfair and it would be wrong to find a redundancy dismissal unfair only because there was no appeal procedure."
-    },
-    {
      "judgmentId": "c8168bf1cb76",
      "caseNo": "3324882/2019",
      "url": "https://www.gov.uk/employment-tribunal-decisions/mr-p-marzejan-v-brown-sugar-bakery-ltd-in-voluntary-liquidation-and-mr-g-dabliz-3324882-slash-2019",
      "decisionDate": "2021-12-09",
      "upliftPct": 20.0,
      "quote": "The respondents failed to comply with the requirements under the Acas Code to hold a meeting with the claimant and to offer an appeal."
-    },
-    {
-     "judgmentId": "c0e9109b8303",
-     "caseNo": "3314397/2020",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-d-hulme-v-rustins-ltd-3314397-slash-2020",
-     "decisionDate": "2022-01-18",
-     "upliftPct": null,
-     "quote": "Finally I think the failure to offer an appeal was unfair."
-    },
-    {
-     "judgmentId": "8fcab2782611",
-     "caseNo": "2417269/2018",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/miss-c-thompson-v-lbs-worldwide-ltd-2417269-2018",
-     "decisionDate": "2022-03-11",
-     "upliftPct": 25.0,
-     "quote": "This latter submission had no merit given that the claimant had been dismissed without any due process based upon a pre-determined decision and was not informed of any right of appeal."
-    },
-    {
-     "judgmentId": "bb147c707a3d",
-     "caseNo": "1600050/2021",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-l-janicki-v-arcform-ltd-1600050-slash-2021",
-     "decisionDate": "2022-03-21",
-     "upliftPct": null,
-     "quote": "Instead he was sent a What’s App message to be told he would be “cut free”; • Afforded a right of appeal; • In addition, the Respondent employer went straight to “serious misconduct”, a disciplinary and termination after one day of absence of a very highly thought of employee."
-    },
-    {
-     "judgmentId": "308cdbd175f2",
-     "caseNo": "2603993/2020",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/miss-d-trench-v-mr-h-patel-and-performance-bar-ltd-2603993-slash-2020",
-     "decisionDate": "2022-06-05",
-     "upliftPct": 20.0,
-     "quote": "The claimant was not offered the right of appeal."
     },
     {
      "judgmentId": "5219d77bdf89",
@@ -817,14 +431,6 @@
      "quote": "Secondly, those facts also mean that the failure to inform the claimant about her right to appeal in the dismissal letter is not so serious as to render the overall dismissal unfair."
     },
     {
-     "judgmentId": "8273b9a154d7",
-     "caseNo": "1400368/2021",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-p-french-v-southpoint-films-ltd-1400368-slash-2021",
-     "decisionDate": "2022-08-01",
-     "upliftPct": null,
-     "quote": "The Claimant therefore had knowledge of his right to appeal and the timescale and had indicated his intention to do so but failed to appeal which I consider was unreasonable."
-    },
-    {
      "judgmentId": "a1cf202b4428",
      "caseNo": "2300010/2020",
      "url": "https://www.gov.uk/employment-tribunal-decisions/mr-m-g-j-shaw-v-new-generation-school-trust-2300010-slash-2020",
@@ -833,28 +439,12 @@
      "quote": "The Claimant was not notified of his right to appeal in Manager U letter dated 13 September 2017 or the Respondent’s notes of the Meeting on 3 October 2018 in breach of paragraph 40 of the ACAS Code."
     },
     {
-     "judgmentId": "354b5353b0e3",
-     "caseNo": "2417606/2020",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-k-puchalak-v-tg-norman-timber-ltd-2417606-slash-2020",
-     "decisionDate": "2022-08-05",
-     "upliftPct": 10.0,
-     "quote": "We do think that failure was unreasonable given he was fully aware of the right of appeal."
-    },
-    {
-     "judgmentId": "6c7a76a37fe0",
-     "caseNo": "1302132/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-s-hanson-v-fordbridge-town-council-1302132-slash-2022",
-     "decisionDate": "2022-08-16",
-     "upliftPct": 15.0,
-     "quote": "Thirdly, any appeal should be dealt with impartially and, wherever possible, by a decision maker who was not previously involved in the matter, and the involvement of Manager F in the previous decision meant that she should not have been involved in the appeal meeting."
-    },
-    {
-     "judgmentId": "5e670ed7ddd5",
-     "caseNo": "3201035/2021",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-k-suen-v-fisk-fire-group-ltd-3201035-slash-2021",
-     "decisionDate": "2022-09-16",
+     "judgmentId": "91cc8d373aec",
+     "caseNo": "3312730/2020",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-y-morgan-v-lactodorum-contracts-ltd-and-others-3312730-slash-2020",
+     "decisionDate": "2022-09-28",
      "upliftPct": null,
-     "quote": "The claimant was not told of his right to appeal."
+     "quote": "Many of the basic requirements of the ACAS Code of Practice were disregarded by the First Respondent: 48.1 the necessary investigations were not carried out, let alone an investigatory meeting with the Claimant; 48.2 the Claimant was not notified of the problem(s) or allowed an opportunity to prepare to answer the case at a disciplinary meeting; 48.3 no written evidence was provided to her; 48.4 there was no disciplinary meeting and the Claimant was not afforded her right to be accompanied at any meeting; 48.5 the Claimant was not allowed to set out her case and answer any allegations that had been made; 48.6 the Claimant was not informed in writing that she had been dismissed, nor the date of her dismissal; 48.7 the Claimant was not informed in writing as to the applicable period of notice and her right of appeal; and 48.8 the Claimant was not provided with an opportunity to appeal."
     },
     {
      "judgmentId": "ab1d4ba68976",
@@ -873,54 +463,6 @@
      "quote": "We conclude that this breached paragraph 40 of the Code in two ways: the delay in providing an outcome and the absence of a right of appeal at the time the outcome was provided."
     },
     {
-     "judgmentId": "307d5b6fc1db",
-     "caseNo": "2202141/2020",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-m-koh-v-japan-green-medical-centre-ltd-2202141-slash-2020",
-     "decisionDate": "2023-03-02",
-     "upliftPct": null,
-     "quote": "In light of the above and considering all the circumstances, the Tribunal concluded that the failure to provide the claimant with a right of appeal was unreasonable and rendered the claimant’s dismissal unfair."
-    },
-    {
-     "judgmentId": "ea3dd0d77fd8",
-     "caseNo": "2206593/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-l-okninski-v-johnsons-financial-management-ltd-2206593-slash-2022",
-     "decisionDate": "2023-03-31",
-     "upliftPct": null,
-     "quote": "She was not offered a right of appeal, and will have been unaware thought she could."
-    },
-    {
-     "judgmentId": "24cdb345de4a",
-     "caseNo": "1400843/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-a-piaszczynski-v-leakers-ltd-1400843-slash-2022",
-     "decisionDate": "2023-04-18",
-     "upliftPct": 25.0,
-     "quote": "He was not given advanced notice of the evidence that the Respondent was relying upon and he was not given any right of appeal."
-    },
-    {
-     "judgmentId": "0b1858dcd2b3",
-     "caseNo": "2600092/2023",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-a-woods-v-m-gallagher-t-slash-a-gcs-group-2600092-slash-2023",
-     "decisionDate": "2023-04-20",
-     "upliftPct": null,
-     "quote": "In these circumstances, it would not be because the Claimant did have a response and given his lack of engagement thereafter it is not clear what benefit holding a meeting or offering a right of appeal would have served."
-    },
-    {
-     "judgmentId": "69770b5fa46e",
-     "caseNo": "2601632/2021",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-whyley-v-gypsumtools-ltd-2601632-slash-2021",
-     "decisionDate": "2023-05-15",
-     "upliftPct": 25.0,
-     "quote": "There was a disregard for fairness as evidenced in the inadequate investigation, the failure to carry out further investigation, the refusal to offer an appeal, the rush to judgment and the ‘closed mind’ the decision makers retained throughout the process."
-    },
-    {
-     "judgmentId": "0f7509b21b81",
-     "caseNo": "2201123/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-e-belson-v-jewellery-validation-services-ltd-2201123-slash-2022",
-     "decisionDate": "2023-06-05",
-     "upliftPct": null,
-     "quote": "The Court of Appeal has confirmed that in such cases the absence of an appeal or review procedure does not of itself make a dismissal for redundancy unfair and it would be wrong to find a redundancy dismissal unfair only because there was no appeal procedure."
-    },
-    {
      "judgmentId": "a859fc7fec0e",
      "caseNo": "2305610/2021",
      "url": "https://www.gov.uk/employment-tribunal-decisions/ms-m-changleng-v-hertsmonceux-pre-school-ltd-2305610-slash-2021",
@@ -937,36 +479,12 @@
      "quote": "The Respondent accepted that they did not follow the Code, there were no warnings of misconduct of any kind or meetings before the dismissal and the Claimant was not told of a right of appeal against dismissal."
     },
     {
-     "judgmentId": "608210478ac7",
-     "caseNo": "1805327/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-e-marshall-v-doncaster-gymnastics-academy-ltd-1805327-slash-2022",
-     "decisionDate": "2023-08-08",
-     "upliftPct": 10.0,
-     "quote": "She was not offered the right of appeal."
-    },
-    {
      "judgmentId": "068100d9af51",
      "caseNo": "1306313/2020",
      "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-j-prodger-v-atn-marketing-ltd-1306313-slash-2020",
      "decisionDate": "2023-09-01",
      "upliftPct": 25.0,
-     "quote": "I have taken into account the respondents' admissions that it did not warn the claimant that the meeting on the 10/1/20 could result in a dismissal decision, that it did not inform her of the right to appeal against dismissal, did not consider alternative employment, or provide written confirmation of dismissal until the 8/3/20 e mail."
-    },
-    {
-     "judgmentId": "19fb822c1d9a",
-     "caseNo": "1302825/2023",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-g-price-v-fleet-express-and-logistics-ltd-1302825-slash-2023",
-     "decisionDate": "2023-09-20",
-     "upliftPct": 10.0,
-     "quote": "The failure to hold an appeal hearing in a timely fashion."
-    },
-    {
-     "judgmentId": "95649c572065",
-     "caseNo": "1401228/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/d-jacka-v-steren-surveyors-ltd-and-others-1401228-slash-2022",
-     "decisionDate": "2023-10-02",
-     "upliftPct": 20.0,
-     "quote": "However there was an unreasonable failure by the Respondents to establish the facts of the case, inform the Claimant of the problem, permit the Claimant to be accompanied, communicate the decision to the Claimant in writing, and give the Claimant an opportunity to appeal."
+     "quote": "The breaches of ACAS Code 1 Disciplinary and Grievance Procedures (2015) relate to paragraphs 9,10, 11, 12, 13, 18, 22 of the code."
     },
     {
      "judgmentId": "472d3d13b196",
@@ -974,23 +492,7 @@
      "url": "https://www.gov.uk/employment-tribunal-decisions/mr-c-mackay-v-pyramid-display-materials-ltd-2414360-slash-2021-and-others",
      "decisionDate": "2024-01-19",
      "upliftPct": 20.0,
-     "quote": "The claimant was not given a right of appeal against Manager J decision."
-    },
-    {
-     "judgmentId": "310fb29b1077",
-     "caseNo": "3312293/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/jkl-v-comfort-care-recruitment-and-training-ltd-3312293-slash-2022",
-     "decisionDate": "2024-02-06",
-     "upliftPct": 10.0,
-     "quote": "There was also a complete failure to offer an appeal against dismissal."
-    },
-    {
-     "judgmentId": "afca8b760a9f",
-     "caseNo": "2204688/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-p-birrell-v-bank-of-england-2204688-slash-2022",
-     "decisionDate": "2024-02-28",
-     "upliftPct": 4.5,
-     "quote": "It had given the Claimant an appeal hearing, with a manager not previously involved, and had given him a written outcome to the appeal, Code paragraphs [41] – [45]."
+     "quote": "We have addressed below the particular issues relating to the applicability of the ACAS code of practice and the implications of the Gallagher judgment (which we assumed to be the decision referred to in Manager J letter as explaining the lack of appeal process/hearing), but in any event in the circumstances of this case and considering the specific reason for which the claimant was dismissed, we found that the absence of a right of appeal or appeal hearing was a significant factor which (allied to the other factors), rendered this dismissal unfair; f."
     },
     {
      "judgmentId": "8a0600804fc0",
@@ -999,22 +501,6 @@
      "decisionDate": "2024-05-09",
      "upliftPct": 25.0,
      "quote": "The Respondent’s failure to carry out any procedure was a breach of the ACAS Code of Practice, namely carrying out necessary investigations, informing the Claimant about the problem, giving her the opportunity to put her case at a hearing with the right to be accompanied and allowing an appeal."
-    },
-    {
-     "judgmentId": "17e85445ca91",
-     "caseNo": "8000954/2024",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-a-briggs-v-the-trustees-of-the-national-museums-of-scotland-8000954-slash-2024",
-     "decisionDate": "2025-01-05",
-     "upliftPct": null,
-     "quote": "The claimant had the right of appeal; the right to be accompanied; she knew the case against her and had the right to put forward her views; the respondent carried out lengthy investigations and 25 there was no unreasonable delay and no evidence of any inconsistency."
-    },
-    {
-     "judgmentId": "165d4bb33cce",
-     "caseNo": "3309645/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/x-v-lanes-group-plc-3309645-slash-2022",
-     "decisionDate": "2025-01-16",
-     "upliftPct": 10.0,
-     "quote": "It is certainly true that the Respondent did not provide the Claimant with an opportunity to appeal."
     },
     {
      "judgmentId": "6ead995a0110",
@@ -1049,14 +535,6 @@
      "quote": "This was a breach of paragraph 22 of the ACAS Code, particularly “The employee should be informed as soon as possible of the reasons for the dismissal.”"
     },
     {
-     "judgmentId": "fd03d86b5e55",
-     "caseNo": "2304529/2023",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-a-leibrick-v-blue-square-marketing-ltd-2304529-slash-2023",
-     "decisionDate": "2025-11-05",
-     "upliftPct": null,
-     "quote": "The Respondent says that Manager R, Manager S and Manager O failed to comply with it by exercising their right of appeal. h."
-    },
-    {
      "judgmentId": "605c05e67044",
      "caseNo": "2401491/2024",
      "url": "https://www.gov.uk/employment-tribunal-decisions/miss-n-murray-v-rosehill-day-nursery-ltd-2401491-slash-2024",
@@ -1065,69 +543,21 @@
      "quote": "Given that the effect of the breach was (given the claimant’s disability) to effectively eliminate the right to appeal, we consider that an uplift at the higher end of the permissible band is appropriate."
     },
     {
-     "judgmentId": "7ba153f95725",
-     "caseNo": "3309014/2024",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/n-shaw-v-engage-health-systems-ltd-3309014-slash-2024",
-     "decisionDate": "2026-02-10",
-     "upliftPct": null,
-     "quote": "The respondent did not take action or provide an appeal but this failure cannot be said to be unreasonable as the claimant advised them she would be back in touch."
-    },
-    {
      "judgmentId": "bb4098cce1c6",
      "caseNo": "6027797/2025",
      "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-t-i-edafienene-v-linc-cymru-housing-association-ltd-and-codi-homes-and-communities-ltd-6027797-slash-2025",
      "decisionDate": "2026-04-20",
      "upliftPct": null,
      "quote": "Ground 9 – Error of Law, Failure to consider appeal defects and breach of ACAS Code 37."
-    },
-    {
-     "judgmentId": "07549e973ae8",
-     "caseNo": "4103831/2025",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-s-cohen-v-ross-and-liddell-ltd-4103831-slash-2025",
-     "decisionDate": "2026-05-15",
-     "upliftPct": 15.0,
-     "quote": "However, there is the fact that the claimant also failed to comply with the Code; he was given the opportunity to appeal and did not do so."
-    },
-    {
-     "judgmentId": "371658929c70",
-     "caseNo": "3311314/2024",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-d-suleiman-v-bamboo-connect-ltd-3311314-slash-2024",
-     "decisionDate": "2026-05-26",
-     "upliftPct": 25.0,
-     "quote": "The claimant was not notified in advance of the meeting on 14 June 2024 of the case against him, he was not given the right to be accompanied at any meeting, and he was not given a right of appeal."
-    },
-    {
-     "judgmentId": "0a0434dd01e2",
-     "caseNo": "3301251/2024",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-m-steward-v-oxfordshire-county-council-and-s-tomlin-3301251-slash-2024",
-     "decisionDate": "2026-07-06",
-     "upliftPct": null,
-     "quote": "The Claimant was not informed of his right to appeal."
-    },
-    {
-     "judgmentId": "20f9bf587ede",
-     "caseNo": "8000576/2026",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-k-manson-v-jlcom-ltd-8000576-slash-2026",
-     "decisionDate": "2026-08-18",
-     "upliftPct": 25.0,
-     "quote": "While there is no strict legal requirement that an employer must always offer an employee the right to appeal against a decision to dismiss, it is generally the case that where an employer fails to do so, an employer is likely to be regarded as failing to follow the ACAS Code of Practice on Disciplinary and Grievance Procedures and their doing so can make a dismissal unfair in terms of section 98 (4) of the ERA 1996."
-    },
-    {
-     "judgmentId": "d571c6fc4cc2",
-     "caseNo": "6015393/2026",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-e-dias-v-astypalaia-ltd-t-slash-a-artfix-6015393-slash-2026",
-     "decisionDate": "2026-10-13",
-     "upliftPct": 15.0,
-     "quote": "Further there was no procedure followed to provide for a fair dismissal, the Claimant was not given a right of appeal, nor was he provided with written reasons for the termination of his contract at the time or after."
     }
    ]
   },
   "DG2015-evidence": {
-   "nJudgments": 13,
-   "nUplift": 7,
-   "p25": 13.75,
-   "median": 15.0,
-   "p75": 22.5,
+   "nJudgments": 5,
+   "nUplift": 2,
+   "p25": 21.25,
+   "median": 22.5,
+   "p75": 23.75,
    "judgments": [
     {
      "judgmentId": "98cd73a2c627",
@@ -1135,39 +565,7 @@
      "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-s-brazil-v-the-royal-bank-of-scotland-plc-3200059-2017",
      "decisionDate": "2017-05-23",
      "upliftPct": 25.0,
-     "quote": "32 However, the Claimant was not provided with copies of the statements of Manager D and Manager J. The Claimant and her representative should have been given the opportunity to have this material to make the Claimant’s case on the Claimant’s behalf during the disciplinary process."
-    },
-    {
-     "judgmentId": "77a5e2c325e1",
-     "caseNo": "1601699/2018",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-h-taylor-davies-v-creative-hospitality-payroll-ltd-1601699-2018",
-     "decisionDate": "2019-06-26",
-     "upliftPct": 25.0,
-     "quote": "The Claimant was not provided with the evidence upon which the Respondent relied prior to the disciplinary hearing."
-    },
-    {
-     "judgmentId": "b3074e16c8eb",
-     "caseNo": "4104651/2016",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/professor-zygmunt-h-krukowski-v-grampian-health-board-4104651-2016",
-     "decisionDate": "2019-10-30",
-     "upliftPct": null,
-     "quote": "The claimant was not provided with written statements 10 “as soon as possible”."
-    },
-    {
-     "judgmentId": "6d0ef53bc5c3",
-     "caseNo": "3201536/2019",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-a-goodey-v-star-amusements-ltd-3201536-2019",
-     "decisionDate": "2019-12-04",
-     "upliftPct": 12.5,
-     "quote": "He was not provided with any of the evidence against him."
-    },
-    {
-     "judgmentId": "1bfd47188865",
-     "caseNo": "2413733/2019",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-j-thorpe-v-hi-spec-facilities-services-ltd-2413733-2019",
-     "decisionDate": "2020-04-06",
-     "upliftPct": null,
-     "quote": "The claimant was not given the notes taken by DB from a conversation with H until the disciplinary hearing itself, although Manager I had had the notes since 5 July."
+     "quote": "46 The ACAS code was breached by the failure to give the Claimant the statements of Mandy and Manager J, and by the Respondent delaying the whole process unduly."
     },
     {
      "judgmentId": "ea4412a10b7f",
@@ -1175,39 +573,7 @@
      "url": "https://www.gov.uk/employment-tribunal-decisions/mr-d-kairys-v-benchmark-fabrications-ltd-3315921-2019",
      "decisionDate": "2020-09-29",
      "upliftPct": 20.0,
-     "quote": "He was not given copies of the evidence against him."
-    },
-    {
-     "judgmentId": "24775bc9f5be",
-     "caseNo": "3303998/2018",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-rosalyn-king-v-the-surrey-park-clinic-ihg-ltd-3303998-slash-2018",
-     "decisionDate": "2020-12-23",
-     "upliftPct": null,
-     "quote": "190.14 (issue 26.18) We were not shown any evidence that the claimant requested a reference from the respondent or that the respondent failed to provide a reference."
-    },
-    {
-     "judgmentId": "8783a04229bb",
-     "caseNo": "2415213/2020",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-dariusz-drop-and-mrs-karen-drop-v-jintana-ltd-2415213-slash-2020-and-2415214-slash-2020",
-     "decisionDate": "2021-01-13",
-     "upliftPct": 15.0,
-     "quote": "The uplift is applied to the balance owing to the claimants excluding the award for failing to provide them with written statements of terms and conditions."
-    },
-    {
-     "judgmentId": "db485333d42c",
-     "caseNo": "1306840/2020",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/z-l-zhi-v-dynex-technologies-europe-ltd-1306840-slash-2020",
-     "decisionDate": "2022-05-10",
-     "upliftPct": 15.0,
-     "quote": "First of all the there was a failure to provide notes in a timely manner during the PIP process, and to allow the claimant additional time to prepare for the first PIP meeting."
-    },
-    {
-     "judgmentId": "153ae82aa2e6",
-     "caseNo": "2304188/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-v-anaele-v-signature-senior-lifestyle-operations-ltd-2304188-slash-2022",
-     "decisionDate": "2023-06-30",
-     "upliftPct": null,
-     "quote": "To the extent that there were could be said to be initial failings in the investigation (specifically the failure to obtain recordings and the error over the date in the letters sent to claimant) and the failure to provide the claimant with the investigation report, I am confident that when looked at as a whole the procedure was fair and such defects did not render it procedurally unfair."
+     "quote": "Failure to provide notes of the meeting; 17.23 The respondent did fail to provide the claimant with notes of the investigation meetings before the disciplinary."
     },
     {
      "judgmentId": "363b729c61f4",
@@ -1218,29 +584,29 @@
      "quote": "We were not provided with evidence that the Claimant’s complaint to ACAS included a complaint of breach of contract and so cannot reach a conclusion on the timing of any waiver with a view to establishing whether the claim was indeed outstanding on termination of employment."
     },
     {
-     "judgmentId": "69585052216e",
-     "caseNo": "2601074/2024",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-a-ward-v-dhl-international-uk-ltd-2601074-slash-2024",
-     "decisionDate": "2025-04-04",
+     "judgmentId": "acb4fa810c4a",
+     "caseNo": "4106638/2024",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-j-turner-v-allied-vehicles-ltd-4106638-slash-2024",
+     "decisionDate": "2025-04-01",
      "upliftPct": null,
-     "quote": "For completeness, I record that even if I had concluded the failure to provide evidence in advance was a significant procedural defect, I would have made a 100% Polkey reduction on the basis that it was clear on the claimant’s evidence that it would not have changed his approach during the dismissal or appeal meetings."
+     "quote": "The Tribunal considered that some of the failures in procedure leading to the 10 claimant’s dismissal breached the Acas Code of Conduct on Discipline and Grievance, specifically: the failure to adequately inform the claimant of the allegations against him; the failure to provide him with the evidence considered by the respondent; the failure to carry out the necessary investigation to establish the facts."
     },
     {
-     "judgmentId": "60ad83045662",
-     "caseNo": "2401328/2024",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/d-bagnall-v-bury-college-2401328-slash-2024",
-     "decisionDate": "2025-08-10",
-     "upliftPct": 10.0,
-     "quote": "However, the failure to provide the Claimant with the evidence for the comments obtained from student A was a significant failing given that the comments were directly relevant to the issues at the heart of the disciplinary case, namely what had been said, as well as also being relevant to the issue of impact."
+     "judgmentId": "0bad651f1a4c",
+     "caseNo": "2200448/2024",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-l-pagnello-v-barrow-hill-pre-school-2200448-slash-2024",
+     "decisionDate": "2025-04-11",
+     "upliftPct": null,
+     "quote": "The Respondent failed to follow the ACAS Code in respect of disciplinary hearing in respect of a delayed provision of the allegations to the Claimant, a delay in the investigation, a delay in the outcome of the disciplinary hearing and a failure to provide the relevant evidence to the Claimant ahead of the disciplinary hearing; l."
     }
    ]
   },
   "DG2015-g-appeal-independent": {
-   "nJudgments": 3,
-   "nUplift": 3,
-   "p25": 12.5,
-   "median": 15.0,
-   "p75": 20.0,
+   "nJudgments": 1,
+   "nUplift": 1,
+   "p25": 10.0,
+   "median": 10.0,
+   "p75": 10.0,
    "judgments": [
     {
      "judgmentId": "7bfac4c97a74",
@@ -1249,57 +615,16 @@
      "decisionDate": "2021-10-12",
      "upliftPct": 10.0,
      "quote": "The basic steps that the Acas Code of Practice says should be taken in respect of a grievance include holding a meeting with the employee to discuss the grievance, informing the employee of the right of appeal, and offering an impartial appeal where possible with a manager not previously involved in the case."
-    },
-    {
-     "judgmentId": "45368fe030ce",
-     "caseNo": "3202401/2020",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-p-mntonintshi-and-ms-u-jama-v-barking-havering-and-redbridge-university-hospital-nhs-trust-and-ms-c-beck-3202401-slash-2020-and-others",
-     "decisionDate": "2023-02-24",
-     "upliftPct": 15.0,
-     "quote": "Manager CC relies primarily on a breach of the requirement in the ACAS code to deal with grievances and appeals against grievance outcomes impartially and unreasonable delay."
-    },
-    {
-     "judgmentId": "0683711c5a2e",
-     "caseNo": "4105224/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-g-gallacher-v-joa-leisure-ltd-and-flip-out-ltd-4105224-slash-2022",
-     "decisionDate": "2023-08-01",
-     "upliftPct": 25.0,
-     "quote": "Furthermore, the Respondent failed to deal with the Claimant’s grievance appeal impartially as Manager D grievance appeal decision was pre-determined.”"
-    }
-   ]
-  },
-  "DG2015-g-appeal-result": {
-   "nJudgments": 1,
-   "nUplift": 1,
-   "p25": 5.0,
-   "median": 5.0,
-   "p75": 5.0,
-   "judgments": [
-    {
-     "judgmentId": "5751fd2c3d5c",
-     "caseNo": "4100336/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-c-v-thistle-communications-ltd-in-liquidation-c-slash-o-c-middlebrook-middlebrooks-business-recovery-and-advice-4100336-slash-2022",
-     "decisionDate": "2022-09-28",
-     "upliftPct": 5.0,
-     "quote": "On the evidence available to the Tribunal, we are satisfied that there was an unreasonable failure by the respondents to comply with the ACAS Code of Practice on Disciplinary and Grievance Procedures (2015), but at paragraph 45, rather than paragraphs 34 and 40, as stated by Manager F. Even then, we find that breach of 25 paragraph 45 was a minor failure, rather than wholescale disregard of the Code and its suggested best practice for employers and employees."
     }
    ]
   },
   "DG2015-g-decision": {
-   "nJudgments": 11,
+   "nJudgments": 7,
    "nUplift": 5,
    "p25": 10.0,
    "median": 15.0,
    "p75": 25.0,
    "judgments": [
-    {
-     "judgmentId": "75de0ade9190",
-     "caseNo": "2303056/2017",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/miss-m-thompson-v-thanet-district-council-2303056-2017",
-     "decisionDate": "2018-11-13",
-     "upliftPct": null,
-     "quote": "Grievance outcome 199 The Claimant has never received an outcome to the grievance she raised on 20 May 2017."
-    },
     {
      "judgmentId": "b3316f60b8b9",
      "caseNo": "2403412/2017",
@@ -1317,28 +642,12 @@
      "quote": "The respondent admits that there it gave no right of appeal on the grievance so this amounts to a failure to comply with paragraph 40 and 42 of the Code as well as bullet point six of paragraph 4."
     },
     {
-     "judgmentId": "76a23e09e825",
-     "caseNo": "1600334/2019",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-c-derosiare-v-monmouthshire-county-council-1600627-slash-2018-and-1600334-slash-2019",
-     "decisionDate": "2020-12-21",
-     "upliftPct": null,
-     "quote": "Detriments – Second Claim 20.5 failing to communicate its grievance appeal decision to the Claimant until 14 November 2018, over 2 months after the grievance appeal had been presented."
-    },
-    {
-     "judgmentId": "09ad4f2491b5",
-     "caseNo": "2415052/2018",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-m-prigmore-v-infor-uk-ltd-2415052-slash-2018",
-     "decisionDate": "2021-11-25",
-     "upliftPct": null,
-     "quote": "On the other hand, there may be a wholesale failure to respond to a grievance."
-    },
-    {
-     "judgmentId": "5751fd2c3d5c",
-     "caseNo": "4100336/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-c-v-thistle-communications-ltd-in-liquidation-c-slash-o-c-middlebrook-middlebrooks-business-recovery-and-advice-4100336-slash-2022",
-     "decisionDate": "2022-09-28",
-     "upliftPct": 5.0,
-     "quote": "On the evidence available to the Tribunal, we are satisfied that there was an unreasonable failure by the respondents to comply with the ACAS Code of Practice on Disciplinary and Grievance Procedures (2015), but at paragraph 45, rather than paragraphs 34 and 40, as stated by Manager F. Even then, we find that breach of 25 paragraph 45 was a minor failure, rather than wholescale disregard of the Code and its suggested best practice for employers and employees."
+     "judgmentId": "bf4f17d8db4f",
+     "caseNo": "2200982/2015",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-k-jhuti-v-royal-mail-group-ltd-2200982-2015",
+     "decisionDate": "2022-10-03",
+     "upliftPct": 0.5,
+     "quote": "The alleged breaches by the respondent are reflected in the fifth of the claimant’s successful detriment complaints, namely the “respondent’s deliberate failure to provide an outcome to the claimant’s grievance/appeal in a timely manner because it put the investigation in relation to that grievance/appeal on hold from early May 2015 until 5 August 2015”."
     },
     {
      "judgmentId": "b62a6bd7f0e2",
@@ -1371,32 +680,16 @@
      "decisionDate": "2025-07-21",
      "upliftPct": null,
      "quote": "Secondly, the Claimant did not give the Respondent a chance to deal with his grievances properly, as he went to the Employment Tribunal before he actually got a decision on his grievance; he could not have really decided to wait until he received the outcome before bringing a claim if he had not received a decision in respect of his grievance when he brought his second claim form."
-    },
-    {
-     "judgmentId": "8ec9b54f5160",
-     "caseNo": "3201728/2023",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-m-carruthers-v-transport-for-london-and-e-norman-3201728-slash-2023",
-     "decisionDate": "2025-07-23",
-     "upliftPct": null,
-     "quote": "The Respondents failed to communicate the outcome of the Claimant’s grievance appeal in writing without unreasonable delay."
     }
    ]
   },
   "DG2015-g-meeting": {
-   "nJudgments": 39,
-   "nUplift": 24,
+   "nJudgments": 21,
+   "nUplift": 12,
    "p25": 10.0,
-   "median": 15.0,
-   "p75": 21.25,
+   "median": 20.0,
+   "p75": 25.0,
    "judgments": [
-    {
-     "judgmentId": "14ae8e08b97a",
-     "caseNo": "3303500/2015",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/miss-j-gunning-v-mr-j-hussain-t-a-swift-one-hour-dry-cleaners-3303500-2015",
-     "decisionDate": "2017-04-04",
-     "upliftPct": 10.0,
-     "quote": "A failure to deal with a grievance during employment is much more serious than a failure to deal with one after the employee has left."
-    },
     {
      "judgmentId": "63ac05a66b46",
      "caseNo": "3200335/2016",
@@ -1414,12 +707,12 @@
      "quote": "Pursuant to s207A TULR( C)A 1992, the Claimants are entitled to a 25% uplift on their claims for unlawful deductions from wages and resulting interest/bank charges, for very significant failure to investigate their grievances."
     },
     {
-     "judgmentId": "6cfd67a81239",
-     "caseNo": "2405015/2017",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/miss-c-elliott-and-others-v-the-chief-constable-of-greater-manchester-police-2405015-2017",
-     "decisionDate": "2018-05-02",
-     "upliftPct": 12.5,
-     "quote": "There was no wholesale failure to address the grievances or to follow the Code."
+     "judgmentId": "7133ab60a760",
+     "caseNo": "2208469/2016",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-n-pasha-v-elaine-investment-management-ltd-and-elaine-zhang-2208469-2016",
+     "decisionDate": "2017-06-30",
+     "upliftPct": null,
+     "quote": "The ACAS Code of Conduct on Grievance and Disciplinary Procedures applied to the Manager Q dismissal and there was a breach of those procedures by the First Respondent, most notably the failure to hold a formal meeting with the Claimant prior to his dismissal and to put any allegations of poor performance to him."
     },
     {
      "judgmentId": "00527306d6d6",
@@ -1454,14 +747,6 @@
      "quote": "JD Coaches failed to comply with the code, no meeting was offered, Manager C reacted angrily to the written grievances culminating in dismissing the claimants by stating that they were off their shifts and closing the roller gate."
     },
     {
-     "judgmentId": "2af55f88836e",
-     "caseNo": "1803946/2019",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-stella-hanson-v-secretary-of-state-for-justice-1803946-2019",
-     "decisionDate": "2020-06-30",
-     "upliftPct": 10.0,
-     "quote": "The third grievance was not ignored and the Claimant received a response in writing but failed to hold a meeting or to advise of her right of representation."
-    },
-    {
      "judgmentId": "35afa54af625",
      "caseNo": "2410258/2019",
      "url": "https://www.gov.uk/employment-tribunal-decisions/mr-m-bradley-v-north-cumbria-integrated-care-nhs-foundation-trust-2410258-2019",
@@ -1486,52 +771,12 @@
      "quote": "The Claimant unreasonably refused to progress her grievance and compensation should be reduced under Section 207A of the Trade Union and Labour Relations (Consolidation) Act 2002 p. The Claimant cannot give new evidence in her submissions Discussion and decision 58. 'Dismissal' is defined in s 95(1) ERA 1996 to include ‘constructive dismissal’, which occurs where an employee terminates the contract under which they are employed (with or without notice) in circumstances in which they are entitled to terminate it without notice by reason of the employer's conduct (s 95(1)(c))."
     },
     {
-     "judgmentId": "42e768831f3b",
-     "caseNo": "2206291/2018",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-n-matar-v-imperial-college-healthcare-nhs-trust-and-mr-p-ziprin-2206291-slash-2018",
-     "decisionDate": "2021-05-06",
-     "upliftPct": 12.5,
-     "quote": "The first respondent failed to deal with these grievances."
-    },
-    {
-     "judgmentId": "018d2bcb4ae9",
-     "caseNo": "2414688/2019",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-e-ellis-v-st-helens-and-knowsley-teaching-hospitals-nhs-trust-2414688-slash-2019",
-     "decisionDate": "2021-05-12",
-     "upliftPct": 20.0,
-     "quote": "The respondent did fail to arrange the first grievance meeting without unreasonable delay."
-    },
-    {
-     "judgmentId": "2fbe559ab492",
-     "caseNo": "2201910/2020",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-f-dolcy-v-beautiful-body-company-uk-ltd-2201910-slash-2020",
-     "decisionDate": "2021-07-27",
-     "upliftPct": null,
-     "quote": "So far as the claimant’s second grievance was concerned, the claimant complained of the failure to hold a formal meeting in accordance with the ACAS Code."
-    },
-    {
      "judgmentId": "16111d2f5f78",
      "caseNo": "3324837/2019",
      "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-h-mcmahon-v-heron-financial-ltd-3324837-slash-2019",
      "decisionDate": "2021-07-28",
      "upliftPct": 10.0,
      "quote": "The claimant did however raise these matters as part of her grievance and the respondent replied in writing but without any meeting."
-    },
-    {
-     "judgmentId": "4f62da4e1ad5",
-     "caseNo": "4109840/2021",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/miss-m-misiak-v-la-vita-north-side-ltd-4109840-slash-2021",
-     "decisionDate": "2021-10-08",
-     "upliftPct": 25.0,
-     "quote": "I agreed with the Claimant and disagreed with Manager A. Manager C failure to acknowledge the Claimant’s grievance might not have been unreasonable if that had been the only occasion, but I have found that this was followed by a 30 second and third failure and that the grievance was simply ignored."
-    },
-    {
-     "judgmentId": "fcec70e83df1",
-     "caseNo": "1404530/2019",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/dr-s-mann-v-the-helios-trust-and-dr-f-mulder-and-mr-r-laver-t-a-helios-medical-centre-1404530-2019",
-     "decisionDate": "2022-05-03",
-     "upliftPct": null,
-     "quote": "It was the failure to address the grievance that was fundamental to both the detrimental treatment and the dismissal."
     },
     {
      "judgmentId": "90fed19cb276",
@@ -1550,36 +795,12 @@
      "quote": "The ACAS Code of Practice clearly applied to those circumstances and the failure to hold a grievance meeting is a serious breach of that code."
     },
     {
-     "judgmentId": "5751fd2c3d5c",
-     "caseNo": "4100336/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-c-v-thistle-communications-ltd-in-liquidation-c-slash-o-c-middlebrook-middlebrooks-business-recovery-and-advice-4100336-slash-2022",
-     "decisionDate": "2022-09-28",
-     "upliftPct": 5.0,
-     "quote": "On the evidence available to the Tribunal, we are satisfied that there was an unreasonable failure by the respondents to comply with the ACAS Code of Practice on Disciplinary and Grievance Procedures (2015), but at paragraph 45, rather than paragraphs 34 and 40, as stated by Manager F. Even then, we find that breach of 25 paragraph 45 was a minor failure, rather than wholescale disregard of the Code and its suggested best practice for employers and employees."
-    },
-    {
-     "judgmentId": "31ae545f3713",
-     "caseNo": "3301964/2020",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-e-holt-v-london-borough-of-haringey-3301964-slash-2020-and-3307354-slash-2020",
-     "decisionDate": "2022-10-12",
-     "upliftPct": null,
-     "quote": "28 b Refusal to hear grievance and disciplinary together 288."
-    },
-    {
      "judgmentId": "e967c384a4c4",
      "caseNo": "2300507/2021",
      "url": "https://www.gov.uk/employment-tribunal-decisions/mr-c-hagan-v-sky-retail-stores-ltd-2300507-slash-2021",
      "decisionDate": "2022-10-26",
      "upliftPct": 10.0,
      "quote": "The respondent accepted that it had breached the ACAS Code of Practice on Disciplinary and Grievance Procedures (the ACAS Code) by virtue of my earlier findings about the unreasonable delay."
-    },
-    {
-     "judgmentId": "45368fe030ce",
-     "caseNo": "3202401/2020",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-p-mntonintshi-and-ms-u-jama-v-barking-havering-and-redbridge-university-hospital-nhs-trust-and-ms-c-beck-3202401-slash-2020-and-others",
-     "decisionDate": "2023-02-24",
-     "upliftPct": 15.0,
-     "quote": "Manager CC relies primarily on a breach of the requirement in the ACAS code to deal with grievances and appeals against grievance outcomes impartially and unreasonable delay."
     },
     {
      "judgmentId": "4e17749b8301",
@@ -1606,36 +827,12 @@
      "quote": "I conclude that the wages due should be increased by 20% to reflect the respondent’s failure to engage with the grievance and so comply with the ACAS Code of Practice."
     },
     {
-     "judgmentId": "b4ec337dfcc1",
-     "caseNo": "2404796/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-d-woods-v-city-care-partnership-ltd-2404796-slash-2022",
-     "decisionDate": "2023-10-26",
-     "upliftPct": null,
-     "quote": "Step 2 which in effect was the investigation was subject to some delay over and above the usual 7-day period allowed by the procedure and was a provisional decision was reached without a hearing more than a month following the grievance letter being sent."
-    },
-    {
-     "judgmentId": "afca8b760a9f",
-     "caseNo": "2204688/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-p-birrell-v-bank-of-england-2204688-slash-2022",
-     "decisionDate": "2024-02-28",
-     "upliftPct": 4.5,
-     "quote": "The Tribunal had found that the grievance had not addressed some of the matters the Claimant had raised in the grievance and had not given a satisfactory outcome to them."
-    },
-    {
      "judgmentId": "d9f339b9a8ac",
      "caseNo": "2201252/2023",
      "url": "https://www.gov.uk/employment-tribunal-decisions/mr-m-sow-v-bidvest-noonan-uk-ltd-2201252-slash-2023",
      "decisionDate": "2024-04-11",
      "upliftPct": null,
      "quote": "On outrage and offence, while there was no offensive language to the claimants face, it was offensive to give him a persistent brush-off: not to find out who the correct line manager was, not to tell the claimant what to do when he was turned down, to direct him to a help desk which did not even reply, then fail to address written grievances, and fail to explore the issues with him direct when 10.2 Judgment - rule 61 he approached ACAS as the next stage."
-    },
-    {
-     "judgmentId": "4dddda768512",
-     "caseNo": "2402734/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/j-w-k-boggs-v-warrington-and-halton-teaching-hospitals-nhs-foundation-trust-and-ms-d-matthew-2402734-slash-2022",
-     "decisionDate": "2024-04-20",
-     "upliftPct": null,
-     "quote": "7.1.4 failure to address grievance or appeal in a timely manner 376."
     },
     {
      "judgmentId": "58158bdbf822",
@@ -1646,22 +843,6 @@
      "quote": "This is not a constructive unfair dismissal complaint where failure to address a grievance is relevant to whether the claimant was constructively dismissed."
     },
     {
-     "judgmentId": "c3f6bbaa3a53",
-     "caseNo": "6001118/2024",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/m-v-n-6001118-slash-2024",
-     "decisionDate": "2025-01-02",
-     "upliftPct": 15.0,
-     "quote": "A failure to investigate his grievance raised about same issue 38."
-    },
-    {
-     "judgmentId": "e1d3b902b8c1",
-     "caseNo": "3305388/2024",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-j-letch-v-atp-access-platforms-ltd-3305388-slash-2024",
-     "decisionDate": "2025-06-09",
-     "upliftPct": 15.0,
-     "quote": "The Respondent’s failure to arrange a Grievance meeting, or indeed any meeting whatsoever for a month after the Claimant’s Grievance was first raised, was unreasonable."
-    },
-    {
      "judgmentId": "1735ad337ed0",
      "caseNo": "8002150/2024",
      "url": "https://www.gov.uk/employment-tribunal-decisions/mr-ashe-v-claims-equilibrium-club-ltd-8002150-slash-2024",
@@ -1670,44 +851,20 @@
      "quote": "This position was based on the respondent’s failure to address the grievance."
     },
     {
-     "judgmentId": "8ec9b54f5160",
-     "caseNo": "3201728/2023",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-m-carruthers-v-transport-for-london-and-e-norman-3201728-slash-2023",
-     "decisionDate": "2025-07-23",
-     "upliftPct": null,
-     "quote": "The Respondents failed to communicate the outcome of the Claimant’s grievance appeal in writing without unreasonable delay."
-    },
-    {
-     "judgmentId": "69fca901d0e1",
-     "caseNo": "6016032/2024",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-p-lillie-v-the-big-dog-pub-co-ltd-6016032-slash-2024",
-     "decisionDate": "2026-02-06",
-     "upliftPct": 12.5,
-     "quote": "Failing to investigate his grievance, failing to meet with him to discuss his grievance, failing to appoint someone impartial to decide his grievance, reaching biased outcomes in the grievance."
-    },
-    {
      "judgmentId": "7ba153f95725",
      "caseNo": "3309014/2024",
      "url": "https://www.gov.uk/employment-tribunal-decisions/n-shaw-v-engage-health-systems-ltd-3309014-slash-2024",
      "decisionDate": "2026-02-10",
      "upliftPct": null,
      "quote": "No ACAS uplift can be awarded where there is no found cause of action to support the uplift but in any event in these circumstances this claim would also have failed as any failure to progress the grievance in these circumstances would not have been unreasonable."
-    },
-    {
-     "judgmentId": "0df3371e1867",
-     "caseNo": "2603272/2023",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/miss-a-chernysh-v-metropolitan-housing-trust-ltd-and-thames-valley-housing-association-ltd-2603272-slash-2023",
-     "decisionDate": "2026-06-06",
-     "upliftPct": null,
-     "quote": "While there was a delay both in dealing with grievance 1 and 2 and a delay from when Manager AI gave her view to a letter being sent out confirming that the grievance was not upheld, the Tribunal have considered matters holistically in terms of whether it is appropriate to draw an inference in the absence of direct evidence of victimisation, reminding itself that it must look at the totality of its findings of fact and decide whether they add up to a sufficient basis from which to draw an inference that the respondent has treated the complainant less favourably on the protected ground."
     }
    ]
   },
   "DG2015-hearing": {
-   "nJudgments": 45,
-   "nUplift": 30,
-   "p25": 16.25,
-   "median": 22.75,
+   "nJudgments": 41,
+   "nUplift": 28,
+   "p25": 15.0,
+   "median": 23.75,
    "p75": 25.0,
    "judgments": [
     {
@@ -1727,12 +884,28 @@
      "quote": "The tribunal has uplifted the award by 20% to also reflect the fact that although the claimant did attend an investigatory meeting on 18 August 2015 the claimant was not provided with full details of the cases in issue and further the inappropriate way in which the matter was dealt with at the meeting in breach of the ACAS Code (paragraphs 5, 7, 9, 11 and 12 of the ACAS Code).. a named person Dated 12 April 2017 Judgment sent to Parties on _________13 April 2017___"
     },
     {
-     "judgmentId": "21182eff2ca9",
-     "caseNo": "3302969/2015",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-c-degnan-v-bp-services-international-ltd-3302969-2015",
-     "decisionDate": "2017-06-19",
+     "judgmentId": "524eba060fed",
+     "caseNo": "1301985/2016",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/miss-clara-jennings-v-ms-davinda-kaur-t-a-adhara-hair-and-beauty-1301985-2016",
+     "decisionDate": "2017-05-30",
+     "upliftPct": 15.0,
+     "quote": "This failure related to every stage of the process: there was no proper investigation (paragraph 5 of the Code), the claimant was not afforded the right to a hearing or to answer the allegations against her (paragraphs 9-17), and there was no right of appeal (paragraph 26-29)."
+    },
+    {
+     "judgmentId": "1b246aed1bd4",
+     "caseNo": "3200904/2016",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/miss-s-misiri-v-new-generation-nursery-ltd-and-miss-chichi-ikenga-3200904-2016",
+     "decisionDate": "2017-06-13",
+     "upliftPct": 25.0,
+     "quote": "In that regard, we note that the Respondent failed to put any of the allegations to the Claimant, give her the opportunity to respond or put forward any mitigating factors."
+    },
+    {
+     "judgmentId": "7133ab60a760",
+     "caseNo": "2208469/2016",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-n-pasha-v-elaine-investment-management-ltd-and-elaine-zhang-2208469-2016",
+     "decisionDate": "2017-06-30",
      "upliftPct": null,
-     "quote": "Applying that to this case we have concluded that the failure to hold a meeting does not make the dismissal unfair even if it was on the grounds of SOSR."
+     "quote": "The ACAS Code of Conduct on Grievance and Disciplinary Procedures applied to the Manager Q dismissal and there was a breach of those procedures by the First Respondent, most notably the failure to hold a formal meeting with the Claimant prior to his dismissal and to put any allegations of poor performance to him."
     },
     {
      "judgmentId": "6263dc63f634",
@@ -1741,6 +914,14 @@
      "decisionDate": "2017-08-10",
      "upliftPct": 25.0,
      "quote": "The claimant was not given a fair opportunity to respond to the issues found against him."
+    },
+    {
+     "judgmentId": "b5a632ca6c50",
+     "caseNo": "4103392/2018",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-a-mcmahon-v-mr-w-finlayson-t-a-finlaysons-4103392-2018",
+     "decisionDate": "2019-02-18",
+     "upliftPct": 25.0,
+     "quote": "While the claimant was made aware of the allegation, there was no investigation, no disciplinary hearing and while the claimant was afforded an opportunity to appeal the respondent was not impartial in the appeal."
     },
     {
      "judgmentId": "77a5e2c325e1",
@@ -1767,14 +948,6 @@
      "quote": "The Tribunal finds the failure to arrange a formal meeting without unreasonable delay was unreasonable."
     },
     {
-     "judgmentId": "a3572d07c8a1",
-     "caseNo": "4106026/2019",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/anthony-shepherd-v-kw-contractors-ltd-4106026-2019",
-     "decisionDate": "2019-09-06",
-     "upliftPct": null,
-     "quote": "The Respondent did not inform the Claimant of the basis of the problem, did not give him an opportunity to put his case in response before any decisions was made, and did not afford him the opportunity to appeal against the decision to dismiss."
-    },
-    {
      "judgmentId": "71fc1f078757",
      "caseNo": "2205572/2018",
      "url": "https://www.gov.uk/employment-tribunal-decisions/mr-v-kapoor-v-globalgrange-ltd-and-mr-h-matharu-2205572-2018",
@@ -1783,12 +956,12 @@
      "quote": "There were breaches of the following paragraphs of the Code – paragraph 5 (It is important to carry out necessary investigations of potential disciplinary matters without unreasonable delay to establish the facts of the case), paragraph 8 (the period of suspension should be as brief as possible and should be kept under review), paragraph 9 (it would normally be appropriate to provide copies of any written evidence with the notification of the hearing), paragraph 12 (at the hearing the employee should be given a reasonable opportunity to ask questions, present evidence and call relevant witnesses) and paragraph 13 (the worker has the right to be accompanied by a companion)."
     },
     {
-     "judgmentId": "5a834ece6be1",
-     "caseNo": "2201616/2018",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-a-khan-v-govia-thameslink-railway-ltd-2201616-2018-and-2206651-2018",
-     "decisionDate": "2019-11-25",
-     "upliftPct": 10.0,
-     "quote": "FOR EMPLOYMENT TRIBUNALS EMPLOYMENT TRIBUNALS Claimant: the Claimant Respondent: Manager Y Railway Limited UPON a reconsideration of the judgment dated 25 November 2019 on the Tribunal’s own initiative under rule 73 of the Employment Tribunals Rules of Procedure 2013, and without a hearing, the judgment has been varied as set out below."
+     "judgmentId": "864fb6c1b825",
+     "caseNo": "2500835/2019",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-jacqueline-longstaff-v-continental-contracting-ccl-ltd-2500835-2019-and-2501884-2019",
+     "decisionDate": "2019-11-14",
+     "upliftPct": null,
+     "quote": "Manager D or Manager E could have carried out an investigation; - Paragraph 9: it unreasonably failed to notify the Claimant of the allegations in writing depriving the Claimant of the opportunity to prepare answer the case at a disciplinary meeting; - Paragraph 10 & 13: it unreasonably failed to give the Claimant details of the time and venue for a disciplinary meeting and failed to advise the Claimant of her right to be accompanied at the disciplinary meeting; - Paragraph 11: it unreasonably failed to allow the Claimant time to prepare her case; - Paragraph 26; it unreasonably failed to afford the Claimant any opportunity to appeal the decision to terminate her employment."
     },
     {
      "judgmentId": "438801a54130",
@@ -1799,28 +972,12 @@
      "quote": "This was a failure to inform the Claimant of the basis of the problem and give her an opportunity to put her case in response before any decisions were made."
     },
     {
-     "judgmentId": "ea4412a10b7f",
-     "caseNo": "3315921/2019",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-d-kairys-v-benchmark-fabrications-ltd-3315921-2019",
-     "decisionDate": "2020-09-29",
-     "upliftPct": 20.0,
-     "quote": "The claimant was not given the reasonable opportunity to state his case, ask questions or call witnesses."
-    },
-    {
      "judgmentId": "7b4c999ed8c8",
      "caseNo": "1306482/2019",
      "url": "https://www.gov.uk/employment-tribunal-decisions/miss-r-dovkants-v-cathedral-leasing-ltd-1306482-2019",
      "decisionDate": "2020-11-13",
      "upliftPct": 20.0,
      "quote": "This amounts to a failure to comply with the provisions of paragraphs 9, 10, 11, 13-17 of the ACAS Code."
-    },
-    {
-     "judgmentId": "26cabb6d511f",
-     "caseNo": "2601990/2019",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/miss-l-duggan-v-beechdale-care-ltd-2601990-slash-2019",
-     "decisionDate": "2020-11-24",
-     "upliftPct": null,
-     "quote": "The Tribunal do not find that there was a breach of paragraph 11 of the Code for the reasons set out in paraph 16 above in the findings."
     },
     {
      "judgmentId": "f493251e2fda",
@@ -1831,22 +988,6 @@
      "quote": "The Tribunal concluded there was a breach of the ACAS Code in that the claimant was not informed of the problems, a meeting was not held at which 30 those problems were discussed; and she was not accompanied at a meeting at which she was dismissed."
     },
     {
-     "judgmentId": "2cd50aeb1b7a",
-     "caseNo": "1600389/2019",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-a-florczak-v-newmor-group-ltd-and-others-1600389-slash-2019-and-others",
-     "decisionDate": "2020-12-08",
-     "upliftPct": null,
-     "quote": "We noted that the Claimant was notified of her right to appeal, and indeed filed an appeal, and that that appeal was considered, without any further input from the Claimant and without a hearing, by Manager M. However, the First Respondent's disciplinary procedure makes clear that an appeal hearing will be held, and the ACAS Code also indicates that holding an appeal hearing is part of the required process."
-    },
-    {
-     "judgmentId": "557bda42b05e",
-     "caseNo": "3333011/2018",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-l-murawiecki-v-securewais-uk-ltd-3333011-slash-2018",
-     "decisionDate": "2021-01-22",
-     "upliftPct": 23.0,
-     "quote": "No meeting was held with the claimant to discuss the problem."
-    },
-    {
      "judgmentId": "623c0e8b02d3",
      "caseNo": "3202199/2020",
      "url": "https://www.gov.uk/employment-tribunal-decisions/ms-h-dakibou-v-ioc-ltd-3202199-slash-2020",
@@ -1855,12 +996,20 @@
      "quote": "This was not an appropriate case for the disciplinary process to be concluded without a disciplinary hearing of some kind, even if that took place over the telephone in the light of restrictions to deal with the Covid-19 pandemic."
     },
     {
-     "judgmentId": "8c58df83f9b4",
-     "caseNo": "2500296/2020",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-p-stienlet-v-ppce-holdings-ltd-2500296-slash-2020",
-     "decisionDate": "2021-03-16",
-     "upliftPct": 25.0,
-     "quote": "Manager AA Judgment authorised by the Employment Judge on 16 March 2021 EMPLOYMENT TRIBUNALS Claimant Respondent Manager Z Ltd Manager AA 27 May 2021 COSTS JUDGMENT ( without a hearing) I grant the claimant’s application for a costs order to the limited extent set out in the reasons."
+     "judgmentId": "95899a669b44",
+     "caseNo": "1400964/2019",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-b-kamanga-v-woodland-manor-care-home-and-driskal-ltd-in-administration-1400964-2019",
+     "decisionDate": "2021-02-16",
+     "upliftPct": null,
+     "quote": "The Claimant was not given an opportunity to respond to the allegations before consideration was given as to whether a disciplinary hearing should be convened."
+    },
+    {
+     "judgmentId": "3bddba74d6b0",
+     "caseNo": "3320249/2019",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-s-page-v-cathedral-controls-ltd-3320249-slash-2019",
+     "decisionDate": "2021-05-07",
+     "upliftPct": 10.0,
+     "quote": "The failure to comply with the code meant that the claimant did not have a proper opportunity to respond to the allegations against him."
     },
     {
      "judgmentId": "8450bdef1a7b",
@@ -1868,23 +1017,15 @@
      "url": "https://www.gov.uk/employment-tribunal-decisions/n-veselinova-v-fala-ltd-3302021-slash-2020",
      "decisionDate": "2021-05-11",
      "upliftPct": 25.0,
-     "quote": "The respondent accepts a disciplinary hearing was not held."
+     "quote": "The claimant was unfairly dismissed on the respondent’s failure to comply with the ACAS Code of Practice in that the investigation did not include interviewing the claimant and/or her husband for their accounts, if any such discussion took place 3302021.2020 in the meetings on 9 and 10 September it is not mentioned in the investigation record; no disciplinary hearing was arranged to allow the claimant to answer the allegations against her and the dismissal letter of 7 November did not comply with the ACAS sample letter in that it made no mention of notice status nor did it remind the claimant of her right to appeal her dismissal, the deadline by which it should be lodged and with whom."
     },
     {
-     "judgmentId": "23957064bf55",
-     "caseNo": "3201800/2018",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-nikki-marie-roberts-and-miss-rachael-catherine-sweeney-v-effectual-ltd-and-mr-jimmy-holder-3201800-2018-and-3201801-2018",
-     "decisionDate": "2021-07-23",
+     "judgmentId": "575c29a56453",
+     "caseNo": "4101253/2020",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-j-sharp-v-kyowa-kirin-international-plc-4101253-slash-2020",
+     "decisionDate": "2021-08-04",
      "upliftPct": 15.0,
-     "quote": "A face-to-face hearing was not held because of the Coronavirus pandemic and the ensuing government restrictions."
-    },
-    {
-     "judgmentId": "2fbe559ab492",
-     "caseNo": "2201910/2020",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-f-dolcy-v-beautiful-body-company-uk-ltd-2201910-slash-2020",
-     "decisionDate": "2021-07-27",
-     "upliftPct": null,
-     "quote": "Ultimately no meeting was held but we did not conclude that there was an unreasonable failure by the respondent to hold such a meeting."
+     "quote": "We decided that this failure was not reasonable because the failure related to a 5 fundamental aspect of the disciplinary process, which meant that the claimant did not have the opportunity to put his case in response to the allegations before the decision to dismiss was made."
     },
     {
      "judgmentId": "e1530e7fe04b",
@@ -1893,14 +1034,6 @@
      "decisionDate": "2021-10-17",
      "upliftPct": 22.5,
      "quote": "In terms of the Acas uplift, the default was egregious; the Respondent did not hold an investigation meeting, there was no disciplinary hearing, the Claimants were suspended without pay and ultimately accused of having committed acts of misconduct without a right of reply, intimidated and their appeal and grievances ignored."
-    },
-    {
-     "judgmentId": "fc48d6c2d6c0",
-     "caseNo": "3313138/2020",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-n-quelch-v-courtiers-support-services-ltd-3313138-slash-2020",
-     "decisionDate": "2021-12-06",
-     "upliftPct": 25.0,
-     "quote": "Manager H insistence that the meeting could not be conducted remotely and her refusal to reschedule the meeting due to the claimant’s companion’s unavailability essentially deprived the claimant of an opportunity to put his case at a disciplinary hearing, given that it was clear that the claimant was not prepared to return to the office at that time."
     },
     {
      "judgmentId": "bafdfd00a41d",
@@ -1927,20 +1060,20 @@
      "quote": "5 It was unreasonable of the respondent not to have informed the claimant of the basis of the problem and given him an opportunity to put his case in response before any decision was made The Tribunal was persuaded that it would be just and equitable to increase the compensatory award made to the claimant by 10% to reflect the respondent’s failure to comply with the Code of Practice."
     },
     {
+     "judgmentId": "91cc8d373aec",
+     "caseNo": "3312730/2020",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-y-morgan-v-lactodorum-contracts-ltd-and-others-3312730-slash-2020",
+     "decisionDate": "2022-09-28",
+     "upliftPct": null,
+     "quote": "Many of the basic requirements of the ACAS Code of Practice were disregarded by the First Respondent: 48.1 the necessary investigations were not carried out, let alone an investigatory meeting with the Claimant; 48.2 the Claimant was not notified of the problem(s) or allowed an opportunity to prepare to answer the case at a disciplinary meeting; 48.3 no written evidence was provided to her; 48.4 there was no disciplinary meeting and the Claimant was not afforded her right to be accompanied at any meeting; 48.5 the Claimant was not allowed to set out her case and answer any allegations that had been made; 48.6 the Claimant was not informed in writing that she had been dismissed, nor the date of her dismissal; 48.7 the Claimant was not informed in writing as to the applicable period of notice and her right of appeal; and 48.8 the Claimant was not provided with an opportunity to appeal."
+    },
+    {
      "judgmentId": "ab1d4ba68976",
      "caseNo": "2604029/2020",
      "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-k-hill-v-9ine-accounting-ltd-2604029-slash-2020",
      "decisionDate": "2022-10-17",
      "upliftPct": 15.0,
      "quote": "The Respondent I conclude failed to comply with paragraph 9,10 and 11 of the Acas code: 9."
-    },
-    {
-     "judgmentId": "c104e1e4162f",
-     "caseNo": "2415306/2021",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/l-windram-v-rankin-travel-ltd-2415306-slash-2021",
-     "decisionDate": "2022-11-02",
-     "upliftPct": null,
-     "quote": "The main flaws in the procedure were that the respondent failed to inform the claimant of the basis of the problem and to give her an opportunity to put her case in response before any decision was made."
     },
     {
      "judgmentId": "6c5fce6d4d14",
@@ -1967,28 +1100,12 @@
      "quote": "To dismiss the Claimant without a meeting or warnings is not within the range of reasonable responses of an employer."
     },
     {
-     "judgmentId": "2c70711cfb32",
-     "caseNo": "2204610/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-y-kisheva-v-secure-frontline-services-ltd-2204610-slash-2022",
-     "decisionDate": "2023-08-09",
-     "upliftPct": 20.0,
-     "quote": "It was also agreed that no disciplinary meeting was held by the Respondent."
-    },
-    {
      "judgmentId": "068100d9af51",
      "caseNo": "1306313/2020",
      "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-j-prodger-v-atn-marketing-ltd-1306313-slash-2020",
      "decisionDate": "2023-09-01",
      "upliftPct": 25.0,
-     "quote": "She was not given an opportunity to put her case in person, in response to the e mail of the 24/7/19, before the respondent made the decision to place her on trial."
-    },
-    {
-     "judgmentId": "b4ec337dfcc1",
-     "caseNo": "2404796/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-d-woods-v-city-care-partnership-ltd-2404796-slash-2022",
-     "decisionDate": "2023-10-26",
-     "upliftPct": null,
-     "quote": "Step 2 which in effect was the investigation was subject to some delay over and above the usual 7-day period allowed by the procedure and was a provisional decision was reached without a hearing more than a month following the grievance letter being sent."
+     "quote": "The breaches of ACAS Code 1 Disciplinary and Grievance Procedures (2015) relate to paragraphs 9,10, 11, 12, 13, 18, 22 of the code."
     },
     {
      "judgmentId": "c82d0e4f7151",
@@ -2015,12 +1132,12 @@
      "quote": "79.2 It did not inform the claimant of the basis of the problem and give her an opportunity to put her case in response before the decision to suspend her without pay was made (again see conclusions above)."
     },
     {
-     "judgmentId": "d1df2c58585f",
-     "caseNo": "2302672/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-i-opalkova-v-signature-senior-lifestyle-operations-ltd-2302672-slash-2022",
-     "decisionDate": "2024-11-22",
-     "upliftPct": 25.0,
-     "quote": "6 of 9 (3) If the application has not been refused under paragraph (2), the Tribunal must send a notice to the parties specifying the period by which any written representations in respect of the application must be received by the Tribunal, and seeking the views of the parties on whether the application can be determined without a hearing."
+     "judgmentId": "92069ae0df13",
+     "caseNo": "3200663/2021",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-b-knight-v-off-broadway-ltd-3200663-slash-2021",
+     "decisionDate": "2024-09-03",
+     "upliftPct": null,
+     "quote": "In the light of my decision on procedure, I do consider here that the Respondent has failed to comply with several paragraphs of the Code: 122.1. paragraph 5 – reasonably investigating (as I set out above); 122.2. paragraph 9 informing of alleged misconduct; 122.3. paragraph 12 holding a meeting to explain, allow employee to state case with opportunity to give evidence/call witnesses; and 122.4. paragraph 4 – doing this before the decision was made."
     },
     {
      "judgmentId": "6ead995a0110",
@@ -2037,6 +1154,14 @@
      "decisionDate": "2025-05-23",
      "upliftPct": 3.0,
      "quote": "C was not notified in writing of the problem, and no disciplinary meeting was held."
+    },
+    {
+     "judgmentId": "27254f9062ed",
+     "caseNo": "2413027/2023",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/x-v-y-2413027-slash-2023",
+     "decisionDate": "2025-07-08",
+     "upliftPct": 25.0,
+     "quote": "There were numerous and varied unreasonable failures to comply with the Code, particularly paragraph 5 (establishing the facts in an investigatory stage/ meeting), paragraph 7(the investigatory meeting should not by itself result in any disciplinary action), paragraph 9 (notifying the employee of the case to answer), paragraph 10 (notifying of the disciplinary meeting time and venue – here it was misrepresented that there had been a hearing), paragraph 12 (allowing the employee the opportunity to set out their case, answer allegations and present evidence), and paragraph 27 (providing an impartial appeal)."
     },
     {
      "judgmentId": "332aaacf1cc7",
@@ -2063,20 +1188,20 @@
      "quote": "Nevertheless, failing to hold a meeting with the Claimant was a significant breach of the Code, and the Respondent did behave unreasonably by failing to comply with the Code."
     },
     {
-     "judgmentId": "56512afdb27a",
-     "caseNo": "8001751/2025",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-j-odonnell-v-hbos-plc-8001751-slash-2025",
-     "decisionDate": "2026-04-01",
+     "judgmentId": "b965c84c71be",
+     "caseNo": "3312595/2020",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/miss-v-williams-v-south-england-conference-3312595-slash-2020",
+     "decisionDate": "2026-07-01",
      "upliftPct": null,
-     "quote": "5 The Respondent confirms that they are content for the issue to be determined without a hearing.”"
+     "quote": "Specifically: i. no allegations were put to her in writing ii. no investigation was carried out iii. no disciplinary hearing was held iv. she was not permitted representation v. mitigation was not considered vi. the ACAS Code was not followed 283."
     }
    ]
   },
   "DG2015-investigate": {
-   "nJudgments": 93,
-   "nUplift": 56,
-   "p25": 12.5,
-   "median": 20.0,
+   "nJudgments": 61,
+   "nUplift": 40,
+   "p25": 11.88,
+   "median": 17.5,
    "p75": 25.0,
    "judgments": [
     {
@@ -2085,7 +1210,7 @@
      "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-j-mustard-v-m-m-embroidery-newcastle-ltd-2500286-2016",
      "decisionDate": "2016-06-22",
      "upliftPct": 8.0,
-     "quote": "The reason for that failure no doubt was that the systems in place in the respondent company to evidence the receipt of cash were so inadequate as to make any investigation into such matters almost impossible."
+     "quote": "The ACAS Code was breached in respect of paragraph 5 and paragraph 9."
     },
     {
      "judgmentId": "2b0b56aaf79a",
@@ -2104,20 +1229,12 @@
      "quote": "The tribunal has uplifted the award by 20% to also reflect the fact that although the claimant did attend an investigatory meeting on 18 August 2015 the claimant was not provided with full details of the cases in issue and further the inappropriate way in which the matter was dealt with at the meeting in breach of the ACAS Code (paragraphs 5, 7, 9, 11 and 12 of the ACAS Code).. a named person Dated 12 April 2017 Judgment sent to Parties on _________13 April 2017___"
     },
     {
-     "judgmentId": "e972da50c0e5",
-     "caseNo": "2302079/2016",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-a-joseph-v-wanstor-ltd-2302079-2016",
-     "decisionDate": "2017-04-14",
-     "upliftPct": 25.0,
-     "quote": "The matter proceeded straight to a formal disciplinary hearing; 63.1 The Claimant was not given the opportunity to hear in full the reason for the discipline, so that he could consider his response in accordance with clause 7.3, paragraph 5)."
-    },
-    {
-     "judgmentId": "63ac05a66b46",
-     "caseNo": "3200335/2016",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/miss-s-miah-v-mantra-recruitment-ltd-3200335-2016",
-     "decisionDate": "2017-06-06",
-     "upliftPct": 25.0,
-     "quote": "The Respondent failed to consider any investigation at the time, before reaching its conclusion, contrary to paragraph 34."
+     "judgmentId": "524eba060fed",
+     "caseNo": "1301985/2016",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/miss-clara-jennings-v-ms-davinda-kaur-t-a-adhara-hair-and-beauty-1301985-2016",
+     "decisionDate": "2017-05-30",
+     "upliftPct": 15.0,
+     "quote": "This failure related to every stage of the process: there was no proper investigation (paragraph 5 of the Code), the claimant was not afforded the right to a hearing or to answer the allegations against her (paragraphs 9-17), and there was no right of appeal (paragraph 26-29)."
     },
     {
      "judgmentId": "395830207b23",
@@ -2152,38 +1269,6 @@
      "quote": "Given that the respondent could not explain how these Codes of Conduct had been breached we find that their conclusions in this respect did not meet the BHS v RESERVED JUDGMENT Case No. 2405161/2016 Burchell test as they could not have a genuine belief and they had certainly not undertaken sufficient investigation."
     },
     {
-     "judgmentId": "af1a6a31bcd5",
-     "caseNo": "4105275/2016",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-d-miller-v-douglas-park-ltd-4105275-2016",
-     "decisionDate": "2017-10-19",
-     "upliftPct": null,
-     "quote": "The Tribunal noted that a failure to carry out a reasonable and proper procedure at each stage of the dismissal process, including the appeal stage is relevant to reasonableness of the whole dismissal process."
-    },
-    {
-     "judgmentId": "5b675126e295",
-     "caseNo": "4105290/2016",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-d-ritchie-v-wc-willis-and-co-ltd-4105290-slash-2016",
-     "decisionDate": "2017-12-12",
-     "upliftPct": 10.0,
-     "quote": "The respondent has failed to comply with the Code in respect of 30 failing to establish the facts in respect of the conduct which was relied on as being the reasons for dismissal (part 5 of the Code)."
-    },
-    {
-     "judgmentId": "be9e90372421",
-     "caseNo": "2601192/2016",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/miss-c-evans-v-springbank-house-ltd-t-a-cliff-house-care-home-2601192-2016",
-     "decisionDate": "2018-02-28",
-     "upliftPct": null,
-     "quote": "Our reasons are as follows:- (i) Manager F failed to carry out a reasonable investigation and in our judgment never had any intention of doing so."
-    },
-    {
-     "judgmentId": "e049ecb582ac",
-     "caseNo": "2420661/2017",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-p-foster-v-elsa-waste-paper-ltd-2420661-2017",
-     "decisionDate": "2018-04-12",
-     "upliftPct": null,
-     "quote": "It is the claimant’s case that the respondent failed to comply with paragraphs 5, 6 and 27."
-    },
-    {
      "judgmentId": "620c6036e9f0",
      "caseNo": "2303662/2015",
      "url": "https://www.gov.uk/employment-tribunal-decisions/x-v-y-2303662-2015",
@@ -2192,20 +1277,12 @@
      "quote": "The Tribunal finds unreasonable failures, in particular, of paragraphs 5, 9, and 11."
     },
     {
-     "judgmentId": "7248965deebe",
-     "caseNo": "2207318/2017",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-c-okiya-v-secretary-of-state-for-justice-2207318-2017",
-     "decisionDate": "2018-10-03",
-     "upliftPct": null,
-     "quote": "In other words, there should be: (a) Proper investigation/appraisal of the employee’s performance and identification of the problem; (b) Warning of the consequences of failing to improve; and (c) A reasonable chance to improve."
-    },
-    {
-     "judgmentId": "009b6f71dc1a",
-     "caseNo": "2403724/2017",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-j-gough-v-duckworth-wholesale-ltd-2403724-2017",
-     "decisionDate": "2018-10-18",
-     "upliftPct": null,
-     "quote": "The failure to investigate properly was replicated at the appeal stage."
+     "judgmentId": "b5a632ca6c50",
+     "caseNo": "4103392/2018",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-a-mcmahon-v-mr-w-finlayson-t-a-finlaysons-4103392-2018",
+     "decisionDate": "2019-02-18",
+     "upliftPct": 25.0,
+     "quote": "While the claimant was made aware of the allegation, there was no investigation, no disciplinary hearing and while the claimant was afforded an opportunity to appeal the respondent was not impartial in the appeal."
     },
     {
      "judgmentId": "0cbd0a981240",
@@ -2232,28 +1309,12 @@
      "quote": "As per paragraph (5) of our Judgment, we decided a 15% uplift was appropriate because : “The respondents having unreasonably failed to 30 comply with the ACAS Code of Practice on Disciplinary and Grievance Procedures, by the way they conducted the investigation, disciplinary and appeal meetings held with the claimant, and by their repeated failures to investigate the claimant’s mitigating circumstances, and his complaint about S/4104852/2017 Page 128 Manager A, the Tribunal finds that it is just and equitable in all the circumstances that the claimant’s compensatory award from the Tribunal be increased by 15%, in accordance with the Tribunal’s powers under Section 207A of the Trade Union and Labour Relations (Consolidation ) Act 5 1992.”"
     },
     {
-     "judgmentId": "6f6864f426f8",
-     "caseNo": "3400502/2016",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-b-plaistow-v-secretary-of-state-for-justice-3400502-2016",
-     "decisionDate": "2019-06-11",
-     "upliftPct": 20.0,
-     "quote": "The claimant points to the lengthy failings as set out in the merits Judgment, in particular the failure to follow the correct grievance procedure, failures during the investigation and the disciplinary hearing including the hiding and controlling of information, not following the correct procedure during the investigation process, an admission by the Investigating Officer that his investigation was flawed, a failure by the Commissioning Manager to review and consider the report, a failure to adhere to timescales for an investigation, the fact that the dismissal was clearly unfair, lack of impartiality of the decision makers, predetermination of the outcome and oppressive questioning of the claimant during the disciplinary process."
-    },
-    {
      "judgmentId": "c610130cd50f",
      "caseNo": "3330987/2018",
      "url": "https://www.gov.uk/employment-tribunal-decisions/ms-catherine-berrington-v-tesco-plc-3330987-2018",
      "decisionDate": "2019-06-14",
      "upliftPct": 5.0,
      "quote": "In this case the respondent had failed to carry out a reasonable investigation given the circumstances arising in this matter and on that basis I find there was an unreasonable failure to comply with the Code."
-    },
-    {
-     "judgmentId": "ad9d0788b3d5",
-     "caseNo": "2415341/2018",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-p-bennett-v-the-commissioners-for-hm-revenue-customs-2415341-2018",
-     "decisionDate": "2019-08-21",
-     "upliftPct": null,
-     "quote": "Para 5.21 of the Code of Practice, set out above, makes it clear that a link between a failure to put in place reasonable adjustments and the unfavourable treatment in issue under section 15(1)(a) of the EqA may be an important factor to be taken into account under section 15(1)(b) ."
     },
     {
      "judgmentId": "71fc1f078757",
@@ -2328,20 +1389,12 @@
      "quote": "There was no real investigation of the facts of the 35 case, the claimant was not clearly informed of the nature of the Case No.: 4113140/2019 (V) Page 19 perceived problems or given an opportunity to explain her side of the story before action was taken and she was not given an opportunity to be accompanied. c."
     },
     {
-     "judgmentId": "ea4412a10b7f",
-     "caseNo": "3315921/2019",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-d-kairys-v-benchmark-fabrications-ltd-3315921-2019",
-     "decisionDate": "2020-09-29",
-     "upliftPct": 20.0,
-     "quote": "There were multiple failures and some significant ones such as failing to carry out a reasonable investigation, using the same investigating officer and disciplinary officer and an appeal officer who was previously involved in the investigation."
-    },
-    {
      "judgmentId": "26cabb6d511f",
      "caseNo": "2601990/2019",
      "url": "https://www.gov.uk/employment-tribunal-decisions/miss-l-duggan-v-beechdale-care-ltd-2601990-slash-2019",
      "decisionDate": "2020-11-24",
      "upliftPct": null,
-     "quote": "Manager H therefore had not only had prior involvement in the case, he had crucially, failed to carry out the appeal process impartially and there was no reasonable explanation for that failure."
+     "quote": "The respondent was in breach of paragraph 5 of the Code in that it failed to carry out ‘necessary investigations’ to establish the facts of the case."
     },
     {
      "judgmentId": "2cd50aeb1b7a",
@@ -2350,30 +1403,6 @@
      "decisionDate": "2020-12-08",
      "upliftPct": null,
      "quote": "Manager C Failing to investigate her grievance in accordance with ACAS guidance 122."
-    },
-    {
-     "judgmentId": "17846986e5d9",
-     "caseNo": "3352944/2017",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-d-davidsen-v-ibm-uk-ltd-and-others-3352944-2017-and-others",
-     "decisionDate": "2020-12-18",
-     "upliftPct": null,
-     "quote": "The failure identified by Manager A Heard in his written submissions is delay, contrary to paras 40, 42 and 45 of the code, and a failure to conduct an appeal impartially (para 43)."
-    },
-    {
-     "judgmentId": "10f58b0d900a",
-     "caseNo": "4111314/2019",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-j-gilmour-v-ramsdens-financial-ltd-4111314-slash-2019",
-     "decisionDate": "2021-01-06",
-     "upliftPct": null,
-     "quote": "In Tarbuck the EAT commented that “whilst we accept that a failure to investigate may in principle amount to disability related discrimination, and such a conclusion would not be inconsistent with the Tarbuck case, that was not the conclusion which the Tribunal reached here.”"
-    },
-    {
-     "judgmentId": "76d42716868b",
-     "caseNo": "4103392/2020",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-fraser-rolley-v-eros-retail-ltd-4103392-slash-2020",
-     "decisionDate": "2021-01-20",
-     "upliftPct": null,
-     "quote": "No proper investigation was carried out and the decision making was throughout tainted by a complete lack of natural justice."
     },
     {
      "judgmentId": "f54adb8c1e1f",
@@ -2392,30 +1421,6 @@
      "quote": "The failure to identify the relevant facts was a breach of paragraph 5 of the ACAS code."
     },
     {
-     "judgmentId": "6b81bc04cd91",
-     "caseNo": "4111842/2019",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-s-smith-v-teleperformance-ltd-4111842-2019",
-     "decisionDate": "2021-05-19",
-     "upliftPct": 20.0,
-     "quote": "There was no justification for the failure to carry out the necessary investigations in this case."
-    },
-    {
-     "judgmentId": "54ac1e256e61",
-     "caseNo": "2201871/2018",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-l-portelli-v-london-legal-and-imaging-solutions-ltd-2201871-2018-and-2205855-2018",
-     "decisionDate": "2021-05-31",
-     "upliftPct": 25.0,
-     "quote": "It failed to investigate."
-    },
-    {
-     "judgmentId": "d09c8e1afc2a",
-     "caseNo": "4106122/2015",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-brian-f-gourlay-v-west-dunbartonshire-council-s-4106122-2015-and-others",
-     "decisionDate": "2021-09-17",
-     "upliftPct": 20.0,
-     "quote": "The core failure to investigate the claimant’s grievances 10 in advance of any misconduct process, or to investigate them at all in this case, to reduce the scope of the investigation are fundamental failures, indicative of a closed mind and denial of the claimant’s right to be properly heard and to defend himself."
-    },
-    {
      "judgmentId": "b83cec47f4bd",
      "caseNo": "1403940/2020",
      "url": "https://www.gov.uk/employment-tribunal-decisions/mr-n-tarry-v-niton-uk-ltd-1403940-slash-2020",
@@ -2430,14 +1435,6 @@
      "decisionDate": "2021-10-18",
      "upliftPct": 20.0,
      "quote": "The breaches involved not having a fair investigation process, not informing the claimant of the whole case that he was to face and not having suitably independent personnel involved in the decision-making."
-    },
-    {
-     "judgmentId": "3b497c95e5bc",
-     "caseNo": "4110870/2019",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-m-sudiye-v-oakminster-healthcare-ltd-4110870-slash-2019",
-     "decisionDate": "2021-11-30",
-     "upliftPct": null,
-     "quote": "The Tribunal concludes that the respondent has failed to carry out a reasonable investigation, the Tribunal 10 concludes that the decision to dismiss falls out with the band of reasonable responses."
     },
     {
      "judgmentId": "980aecd9c0c3",
@@ -2464,14 +1461,6 @@
      "quote": "9.3 ACAS Code of Practice The Tribunal concluded that the respondent had unreasonably delayed stages in its investigation and failed to carry out all necessary investigations before its ultimate decision to dismiss the claimant, thereby failing to comply with the Code in this regard."
     },
     {
-     "judgmentId": "d92e45e0499c",
-     "caseNo": "2500265/2021",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-v-bramble-v-birch-tree-northern-ltd-2500265-slash-2021",
-     "decisionDate": "2022-03-09",
-     "upliftPct": null,
-     "quote": "In all the circumstances, I find that the Respondent did not carry out a reasonable investigation, disciplinary process or appeal process and, as a result, the Respondent did not hold a reasonable belief in the Claimant’s guilt."
-    },
-    {
      "judgmentId": "e371266c7288",
      "caseNo": "2602698/2021",
      "url": "https://www.gov.uk/employment-tribunal-decisions/s-greatorex-v-presentation-sisters-care-centre-2602698-slash-2021",
@@ -2486,22 +1475,6 @@
      "decisionDate": "2022-05-16",
      "upliftPct": 12.5,
      "quote": "Manager H failed to carry out a grievance meeting in accordance with the provisions of the ACAS Code of Practice for disciplinaries and grievances (he did not discuss the concerns, there was no notice, no opportunity to bring a companion was given)."
-    },
-    {
-     "judgmentId": "90fed19cb276",
-     "caseNo": "4111486/2021",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-m-allinson-v-solway-transport-ltd-4111486-slash-2021",
-     "decisionDate": "2022-05-23",
-     "upliftPct": 20.0,
-     "quote": "However, the respondent was at fault in failing to carry out a fair disciplinary procedure."
-    },
-    {
-     "judgmentId": "308cdbd175f2",
-     "caseNo": "2603993/2020",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/miss-d-trench-v-mr-h-patel-and-performance-bar-ltd-2603993-slash-2020",
-     "decisionDate": "2022-06-05",
-     "upliftPct": 20.0,
-     "quote": "The respondent did not articulate a specific disciplinary charge and no investigation was carried out."
     },
     {
      "judgmentId": "ab1d4ba68976",
@@ -2536,44 +1509,12 @@
      "quote": "Paragraph 4 in that the investigating officer failed to carry out any necessary investigation so as to establish ‘whether or not’ the respondent had suffered financial loss."
     },
     {
-     "judgmentId": "fb9a73a38b5a",
-     "caseNo": "3307084/2020",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-s-dauvergne-v-metroline-travel-ltd-3307084-slash-2020",
-     "decisionDate": "2023-04-01",
-     "upliftPct": null,
-     "quote": "As I have concluded that the respondent had reasonable grounds for their belief that the claimant had committed an act of misconduct, that at the time the belief was formed the respondent had carried out a reasonable investigation; that the respondent otherwise acted in a procedurally fair manner and that the claimant’s dismissal was within the range of reasonable responses, the claimant’s claim for unfair dismissal therefore fails."
-    },
-    {
      "judgmentId": "24cdb345de4a",
      "caseNo": "1400843/2022",
      "url": "https://www.gov.uk/employment-tribunal-decisions/mr-a-piaszczynski-v-leakers-ltd-1400843-slash-2022",
      "decisionDate": "2023-04-18",
      "upliftPct": 25.0,
      "quote": "The Respondent was in breach of paragraphs 5, 9, 13 and 26 of the ACAS Code of Conduct."
-    },
-    {
-     "judgmentId": "8130c74d4b55",
-     "caseNo": "3323510/2021",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/m-davey-v-swans-day-nurseries-ltd-3323510-slash-2021",
-     "decisionDate": "2023-04-19",
-     "upliftPct": 25.0,
-     "quote": "Hence, the respondent did not establish the facts; it did not inform the employee of the problems; it did not investigate the matter; it did not tell her of her right to be accompanied."
-    },
-    {
-     "judgmentId": "34c61af57cd9",
-     "caseNo": "3314655/2021",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-l-naidoo-v-haringey-sixth-form-education-3314655-slash-2021",
-     "decisionDate": "2023-05-02",
-     "upliftPct": 25.0,
-     "quote": "There was no adequate investigation, not least because of the refusal of the Respondent to correspond substantively in writing in relation to the grievance, either by way of seeking clarification or further information or to provide a substantive response so as to elicit the Claimant’s comments in relation to it."
-    },
-    {
-     "judgmentId": "69770b5fa46e",
-     "caseNo": "2601632/2021",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-whyley-v-gypsumtools-ltd-2601632-slash-2021",
-     "decisionDate": "2023-05-15",
-     "upliftPct": 25.0,
-     "quote": "There was a disregard for fairness as evidenced in the inadequate investigation, the failure to carry out further investigation, the refusal to offer an appeal, the rush to judgment and the ‘closed mind’ the decision makers retained throughout the process."
     },
     {
      "judgmentId": "2982a2b2dbb5",
@@ -2592,14 +1533,6 @@
      "quote": "There has been a failure to follow the Code insofar as I have found that necessary investigations were not carried out, contrary to paragraphs 4 and 5 of the Code."
     },
     {
-     "judgmentId": "608210478ac7",
-     "caseNo": "1805327/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-e-marshall-v-doncaster-gymnastics-academy-ltd-1805327-slash-2022",
-     "decisionDate": "2023-08-08",
-     "upliftPct": 10.0,
-     "quote": "The respondent therefore fails on the third limb of the Burchell test, as it did not carry out a reasonable investigation."
-    },
-    {
      "judgmentId": "0666708db58d",
      "caseNo": "2201733/2021",
      "url": "https://www.gov.uk/employment-tribunal-decisions/mr-s-mawejje-v-atalian-servest-ltd-2201733-slash-2021",
@@ -2608,36 +1541,12 @@
      "quote": "I also find that this was in breach of paragraph 5 of the Code."
     },
     {
-     "judgmentId": "95649c572065",
-     "caseNo": "1401228/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/d-jacka-v-steren-surveyors-ltd-and-others-1401228-slash-2022",
-     "decisionDate": "2023-10-02",
-     "upliftPct": 20.0,
-     "quote": "However there was an unreasonable failure by the Respondents to establish the facts of the case, inform the Claimant of the problem, permit the Claimant to be accompanied, communicate the decision to the Claimant in writing, and give the Claimant an opportunity to appeal."
-    },
-    {
      "judgmentId": "c3e2aad5eb7a",
      "caseNo": "3204945/2021",
      "url": "https://www.gov.uk/employment-tribunal-decisions/mr-s-famojuro-v-boots-management-services-ltd-and-mrs-e-walker-3219822-slash-2020-and-3204945-slash-2021",
      "decisionDate": "2023-10-07",
      "upliftPct": null,
      "quote": "This is not a case where there was a wholesale failure to investigate (which might merit a higher uplift), but the failures were very serious."
-    },
-    {
-     "judgmentId": "81c60dc936f0",
-     "caseNo": "2302610/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-d-ajiboye-v-bouygues-e-and-s-solutions-ltd-2305639-slash-2021-and-2302610-slash-2022",
-     "decisionDate": "2023-11-09",
-     "upliftPct": null,
-     "quote": "That policy and procedure includes the following text, which the Tribunal has interpreted as addressing an investigating officer: “When a breach occurs (or is suspect), before considering a matter within the Disciplinary Procedure, it is your responsibility to establish the facts clearly and have available any documentary evidence that may be relevant."
-    },
-    {
-     "judgmentId": "edd4f2323c5f",
-     "caseNo": "3304558/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-f-amankwah-v-north-middlesex-university-hospital-nhs-trust-3304558-slash-2022",
-     "decisionDate": "2024-03-15",
-     "upliftPct": null,
-     "quote": "While it is not a breach of the duty to make reasonable adjustments to fail to undertake a consultation or assessment with the employee (Tarbuck v Sainsburys Supermarkets Ltd), it is best practice so to do."
     },
     {
      "judgmentId": "d3e23d29e135",
@@ -2680,12 +1589,12 @@
      "quote": "We conclude that the respondent failed to comply with the provisions set out at paragraphs 4 and 5 of the ACAS Code in that it: 79.1 Did not carry out any necessary investigations, to establish the facts of the case before deciding to take punitive action against the claimant in suspending her without pay (see our conclusions above)."
     },
     {
-     "judgmentId": "5b4a0f47b5bb",
-     "caseNo": "3311675/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-n-brabbins-v-sslp-group-ltd-3311675-slash-2022",
-     "decisionDate": "2024-10-11",
-     "upliftPct": 25.0,
-     "quote": "I found the Respondent failed to follow any fair investigation or procedure and that this was very unfair on the Claimant."
+     "judgmentId": "92069ae0df13",
+     "caseNo": "3200663/2021",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-b-knight-v-off-broadway-ltd-3200663-slash-2021",
+     "decisionDate": "2024-09-03",
+     "upliftPct": null,
+     "quote": "In the light of my decision on procedure, I do consider here that the Respondent has failed to comply with several paragraphs of the Code: 122.1. paragraph 5 – reasonably investigating (as I set out above); 122.2. paragraph 9 informing of alleged misconduct; 122.3. paragraph 12 holding a meeting to explain, allow employee to state case with opportunity to give evidence/call witnesses; and 122.4. paragraph 4 – doing this before the decision was made."
     },
     {
      "judgmentId": "c3f6bbaa3a53",
@@ -2693,7 +1602,15 @@
      "url": "https://www.gov.uk/employment-tribunal-decisions/m-v-n-6001118-slash-2024",
      "decisionDate": "2025-01-02",
      "upliftPct": 15.0,
-     "quote": "A failure to investigate his grievance raised about same issue 38."
+     "quote": "I was not satisfied that there was a breach of the Acas Code for those reasons but I did find that there was a significant breach of the Acas code – specifically paragraph 4 and the obligation to act fairly, which included carrying out all necessary investigations (also part of paragraph 5), for the reasons given in the original decision."
+    },
+    {
+     "judgmentId": "f9983dba91b0",
+     "caseNo": "6007401/2024",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-k-james-v-hunslet-ltd-and-mr-p-murray-6007401-slash-2024",
+     "decisionDate": "2025-01-23",
+     "upliftPct": null,
+     "quote": "Although the respondent made some effort to comply with the Code (which included conducting a reasonable investigation, putting the allegations to the claimant in a fact finding meeting, inviting the claimant to a disciplinary hearing, advising the claimant of his right to be accompanied, agreeing to rearrange the disciplinary hearing to give the claimant more time to prepare and providing written confirmation of its decision), the Tribunal concludes that the respondent failed to comply with parts of the Code as outlined above (paragraphs 108-109)."
     },
     {
      "judgmentId": "43d62b89d335",
@@ -2704,28 +1621,20 @@
      "quote": "The claimant is awarded an uplift of 25% to take into account the respondent’s unreasonable failure to follow the ACAS Code of Practice Disciplinary and Grievance Procedures in respect of the claimant's dismissal on 1 September 2023 and failing to investigate under its grievance process the concerns raised by the claimant in his letter to Manager B dated 14 September 2023."
     },
     {
-     "judgmentId": "b3a104c5db3b",
-     "caseNo": "2300230/2023",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/c-pinto-v-city-and-essex-ltd-2300230-slash-2023",
-     "decisionDate": "2025-04-11",
+     "judgmentId": "acb4fa810c4a",
+     "caseNo": "4106638/2024",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-j-turner-v-allied-vehicles-ltd-4106638-slash-2024",
+     "decisionDate": "2025-04-01",
      "upliftPct": null,
-     "quote": "The Equality and Human Rights Commission Code of Practice in paragraph 5.2.1 suggests that if a respondent has failed to make a reasonable adjustment it will be very difficult for it to show that its unfavourable treatment of a claimant is justified."
+     "quote": "The Tribunal considered that some of the failures in procedure leading to the 10 claimant’s dismissal breached the Acas Code of Conduct on Discipline and Grievance, specifically: the failure to adequately inform the claimant of the allegations against him; the failure to provide him with the evidence considered by the respondent; the failure to carry out the necessary investigation to establish the facts."
     },
     {
-     "judgmentId": "b88393444d26",
-     "caseNo": "1401280/2024",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-g-richards-v-openreach-ltd-1401280-slash-2024",
-     "decisionDate": "2025-06-02",
-     "upliftPct": null,
-     "quote": "In relation to the adjustments pleaded at paragraphs 5.5.3, 5.5.4, 5.5.5 and 5.5.6 (“offering alternative employment and/or restricted duties; providing the Claimant with a restricted capabilities support process - in one of the respondent’s policies; offering flexible working arrangements - for example, working from home; and/or allocating the Claimant additional support - a buddy system”), there was no express refusal to make the adjustments."
-    },
-    {
-     "judgmentId": "d9af360db0c4",
-     "caseNo": "2216895/2023",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-j-moretti-v-davide-leone-and-partners-investment-company-ltd-and-others-2216895-slash-2023-and-2225880-slash-2024",
-     "decisionDate": "2025-09-01",
-     "upliftPct": null,
-     "quote": "See Code of Practice at para 5.21: If an employer has failed to make a reasonable adjustment which would have prevented or minimised the unfavourable treatment, it will be very difficult for them to show that the treatment was objectively justified."
+     "judgmentId": "27254f9062ed",
+     "caseNo": "2413027/2023",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/x-v-y-2413027-slash-2023",
+     "decisionDate": "2025-07-08",
+     "upliftPct": 25.0,
+     "quote": "There were numerous and varied unreasonable failures to comply with the Code, particularly paragraph 5 (establishing the facts in an investigatory stage/ meeting), paragraph 7(the investigatory meeting should not by itself result in any disciplinary action), paragraph 9 (notifying the employee of the case to answer), paragraph 10 (notifying of the disciplinary meeting time and venue – here it was misrepresented that there had been a hearing), paragraph 12 (allowing the employee the opportunity to set out their case, answer allegations and present evidence), and paragraph 27 (providing an impartial appeal)."
     },
     {
      "judgmentId": "c81ab9f869eb",
@@ -2744,36 +1653,12 @@
      "quote": "The Respondent failed to carry out any of the steps set out in the ACAS Code of Practice or its own process, which is set out in the Claimant’s employment contract."
     },
     {
-     "judgmentId": "412ec4f97799",
-     "caseNo": "8001384/2025",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/n-blair-v-ah-uk-animal-health-pvt-ltd-t-slash-a-covetrus-8001384-slash-2025",
-     "decisionDate": "2025-10-15",
-     "upliftPct": null,
-     "quote": "The investigation was inadequate: • At the investigation stage, no evidence was provided to me, and the Respondent did not check the phone until after the first Disciplinary Hearing."
-    },
-    {
      "judgmentId": "cf0f74bac3a3",
      "caseNo": "6017849/2024",
      "url": "https://www.gov.uk/employment-tribunal-decisions/z-peveller-v-tlc-carers-ltd-6017849-slash-2024",
      "decisionDate": "2025-11-03",
      "upliftPct": 25.0,
      "quote": "The Respondent failed to comply with it by failing to investigate the Claimant’s grievance and failing to follow any form of disciplinary process."
-    },
-    {
-     "judgmentId": "f5a6f4c77484",
-     "caseNo": "3202544/2021",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-l-stone-v-regent-office-care-ltd-t-slash-a-samsic-uk-and-jpc-by-samsic-and-others-3202544-slash-2021",
-     "decisionDate": "2025-12-08",
-     "upliftPct": null,
-     "quote": "216 While it is not a breach of the duty to make reasonable adjustments to fail to undertake a consultation or assessment with the employee (Tarbuck v Sainsburys Supermarkets Ltd), it is best practice so to do."
-    },
-    {
-     "judgmentId": "87cba65e760b",
-     "caseNo": "2201559/2020",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-b-sritharan-v-deloitte-llp-and-mr-p-gooch-2201559-slash-2020",
-     "decisionDate": "2025-12-17",
-     "upliftPct": null,
-     "quote": "While it is not a breach of the duty to make reasonable adjustments to fail to undertake a consultation or assessment with the employee (Tarbuck v Sainsburys Supermarkets Ltd), it is best practice so to do."
     },
     {
      "judgmentId": "5dd434bc3c90",
@@ -2784,22 +1669,6 @@
      "quote": "This referred to matters of fairness, transparency, due process, lack of consultation process, events being paused while he applied for the internal Quality Control role. c) He also referred to email sent on 29 July 2024 and paragraph 5 where he referred to employee rights in relation to procedural fairness using the ACAS Code of Practice of (presumably) disciplinary and grievance procedures and/or redeployment."
     },
     {
-     "judgmentId": "69fca901d0e1",
-     "caseNo": "6016032/2024",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-p-lillie-v-the-big-dog-pub-co-ltd-6016032-slash-2024",
-     "decisionDate": "2026-02-06",
-     "upliftPct": 12.5,
-     "quote": "Failing to investigate his grievance, failing to meet with him to discuss his grievance, failing to appoint someone impartial to decide his grievance, reaching biased outcomes in the grievance."
-    },
-    {
-     "judgmentId": "371658929c70",
-     "caseNo": "3311314/2024",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-d-suleiman-v-bamboo-connect-ltd-3311314-slash-2024",
-     "decisionDate": "2026-05-26",
-     "upliftPct": 25.0,
-     "quote": "The respondent’s belief was not based on an investigation into his conduct or performance; no investigation was carried out before 14 June 2024."
-    },
-    {
      "judgmentId": "29e347eb2946",
      "caseNo": "2309587/2024",
      "url": "https://www.gov.uk/employment-tribunal-decisions/ms-a-conteh-v-transforming-support-south-london-ltd-2309587-slash-2024",
@@ -2808,12 +1677,12 @@
      "quote": "I do consider there was a breach of the Code in that there was a failure properly to investigate the disciplinary matters, in accordance with paragraph 5 of the Code."
     },
     {
-     "judgmentId": "c79b737bc987",
-     "caseNo": "2600893/2025",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/d-stevens-v-asda-stores-ltd-2600893-slash-2025",
-     "decisionDate": "2026-07-16",
-     "upliftPct": 5.0,
-     "quote": "For the reasons set out in the findings of fact, the Tribunal find that during the appeal stages there was a failure to carry out an investigation into his complaints around training which fell outside the band of reasonable responses and what was ‘necessary’."
+     "judgmentId": "b965c84c71be",
+     "caseNo": "3312595/2020",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/miss-v-williams-v-south-england-conference-3312595-slash-2020",
+     "decisionDate": "2026-07-01",
+     "upliftPct": null,
+     "quote": "Specifically: i. no allegations were put to her in writing ii. no investigation was carried out iii. no disciplinary hearing was held iv. she was not permitted representation v. mitigation was not considered vi. the ACAS Code was not followed 283."
     },
     {
      "judgmentId": "cbd9df03e86d",
@@ -2826,9 +1695,9 @@
    ]
   },
   "DG2015-right-accompanied": {
-   "nJudgments": 65,
-   "nUplift": 31,
-   "p25": 12.25,
+   "nJudgments": 41,
+   "nUplift": 22,
+   "p25": 13.12,
    "median": 20.0,
    "p75": 25.0,
    "judgments": [
@@ -2865,52 +1734,12 @@
      "quote": "The respondent went beyond the requirements of the Code in allowing the claimant to be accompanied by her husband on 20 January 2017, but otherwise failed to follow the Code in its handling of the claimant’s dismissal."
     },
     {
-     "judgmentId": "798d0aa5b151",
-     "caseNo": "3200709/2013",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-s-g-weerasinghe-v-basildon-thurrock-nhs-foundation-trust-3200773-2012-3200709-2013",
-     "decisionDate": "2018-12-15",
-     "upliftPct": 7.5,
-     "quote": "ACAS uplift and the statutory cap 20 At paragraph 13 of the Judgment sent on 12 October 2017, the Tribunal held that the basic award and loss of earnings for unfair dismissal should be uplifted by 7.5% because of the Respondent’s unreasonable failure to adhere to the ACAS Code."
-    },
-    {
-     "judgmentId": "58fc0c30426a",
-     "caseNo": "2401005/2016",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-p-wrigley-v-bt-plc-2401005-2016",
-     "decisionDate": "2018-12-28",
-     "upliftPct": null,
-     "quote": "There was no suggestion that the respondent had otherwise failed to arrange for a formal meeting to be held without unreasonable delay; failed to allow the Claimant to be accompanied to that meeting or explain his concerns; failed to communicate decisions without unreasonable delay; or failed to deal with any appeal without unreasonable delay."
-    },
-    {
      "judgmentId": "aaebabb179ce",
      "caseNo": "3200873/2018",
      "url": "https://www.gov.uk/employment-tribunal-decisions/ms-kathryn-ellis-v-james-moor-t-a-lime-tree-care-group-3200873-2018",
      "decisionDate": "2019-02-01",
      "upliftPct": null,
      "quote": "It did not tell the Claimant of her right to be accompanied."
-    },
-    {
-     "judgmentId": "9029b2cd0f3f",
-     "caseNo": "2201614/2018",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/dr-f-carpos-young-v-royal-academy-of-music-2201614-2018",
-     "decisionDate": "2019-02-28",
-     "upliftPct": 20.0,
-     "quote": "Failure to be Accompanied 98."
-    },
-    {
-     "judgmentId": "a0506a1c1358",
-     "caseNo": "2303145/2018",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-s-mortlock-v-clarion-housing-group-2303145-2018",
-     "decisionDate": "2019-05-02",
-     "upliftPct": null,
-     "quote": "Where I am troubled in this case is whether or not (a) the failure to follow up the meeting with Manager C with a letter that spelt out that the proposals made were the only alternatives to a dismissal; and (b) the failure to let the Claimant know in clear terms what was going to happen at her meeting with Manager U; and (c) the perfunctory manner in which that meeting was conducted (including the fact that no opportunity to be accompanied was offered even as a matter of good practice); and (d) the fact that Manager D in conducting the appeal was revisiting a decision she had made; gave rise to such unfairness that the process as a whole falls outside the band of reasonable responses."
-    },
-    {
-     "judgmentId": "1e49d1f1a23d",
-     "caseNo": "2415432/2018",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-p-lloyd-v-marston-holdings-ltd-and-others-2415432-2018",
-     "decisionDate": "2019-08-23",
-     "upliftPct": null,
-     "quote": "The claimant was not advised he could be accompanied to the investigation meeting on 9th May 2018, the respondent’s Policy did not provide for this."
     },
     {
      "judgmentId": "71fc1f078757",
@@ -2921,28 +1750,12 @@
      "quote": "There were breaches of the following paragraphs of the Code – paragraph 5 (It is important to carry out necessary investigations of potential disciplinary matters without unreasonable delay to establish the facts of the case), paragraph 8 (the period of suspension should be as brief as possible and should be kept under review), paragraph 9 (it would normally be appropriate to provide copies of any written evidence with the notification of the hearing), paragraph 12 (at the hearing the employee should be given a reasonable opportunity to ask questions, present evidence and call relevant witnesses) and paragraph 13 (the worker has the right to be accompanied by a companion)."
     },
     {
-     "judgmentId": "17aebfbc03e3",
-     "caseNo": "1601577/2018",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-j-summers-v-b-i-m-s-ltd-1601577-2018",
-     "decisionDate": "2019-09-16",
+     "judgmentId": "864fb6c1b825",
+     "caseNo": "2500835/2019",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-jacqueline-longstaff-v-continental-contracting-ccl-ltd-2500835-2019-and-2501884-2019",
+     "decisionDate": "2019-11-14",
      "upliftPct": null,
-     "quote": "In particular: (a) The respondent did not have a meeting or a telephone discussion with the claimant about the application; (b) The claimant was not offered the right to be accompanied by a trade union representative or work colleague; (c) The respondent did not check the claimant had received the letter notifying her the request had been rejected; (d) The claimant was not offered a right of appeal (even if it were back with Manager D)."
-    },
-    {
-     "judgmentId": "84e41bf9fe52",
-     "caseNo": "4102473/2019",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-k-lowe-v-shop-save-ltd-4102473-2019",
-     "decisionDate": "2019-09-26",
-     "upliftPct": null,
-     "quote": "He did not hear from the claimant at a disciplinary hearing, of which she had received advance notice and the 25 right to be accompanied by a fellow employee, or trade union representative."
-    },
-    {
-     "judgmentId": "05d49a4f370b",
-     "caseNo": "1303317/2017",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-a-britliff-v-birmingham-city-council-and-ms-s-manzie-1303317-2017",
-     "decisionDate": "2020-02-07",
-     "upliftPct": null,
-     "quote": "The Claimant’s Case 66 By reference to the details recorded by employment Manager K on 23/24 September 2018, the claimant puts his case as follows in respect of each of the factual matters identified and set out at paragraph 13 above: - (a) Complaints 1 – 3: Failure to make reasonable adjustments A PCP was applied to the claimant that he had to return to a substantive Social Worker post in either North or South Manager AL (rather than the City Centre)."
+     "quote": "Manager D or Manager E could have carried out an investigation; - Paragraph 9: it unreasonably failed to notify the Claimant of the allegations in writing depriving the Claimant of the opportunity to prepare answer the case at a disciplinary meeting; - Paragraph 10 & 13: it unreasonably failed to give the Claimant details of the time and venue for a disciplinary meeting and failed to advise the Claimant of her right to be accompanied at the disciplinary meeting; - Paragraph 11: it unreasonably failed to allow the Claimant time to prepare her case; - Paragraph 26; it unreasonably failed to afford the Claimant any opportunity to appeal the decision to terminate her employment."
     },
     {
      "judgmentId": "16f5fe7edb8f",
@@ -2977,28 +1790,12 @@
      "quote": "21 We conclude that the award should sit within the lower band of Vento, not because we do not take seriously the failure of the respondent in not allowing the claimant to be accompanied, but because this was essentially a one off failure relating to one meeting which took place on 24 July 2019."
     },
     {
-     "judgmentId": "26cabb6d511f",
-     "caseNo": "2601990/2019",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/miss-l-duggan-v-beechdale-care-ltd-2601990-slash-2019",
-     "decisionDate": "2020-11-24",
-     "upliftPct": null,
-     "quote": "This breach was unreasonable, no satisfactory explanation was put forward by the respondent for this treatment of the companion’s representations and it had a material impact on the fairness of the disciplinary process."
-    },
-    {
      "judgmentId": "f493251e2fda",
      "caseNo": "4101264/2020",
      "url": "https://www.gov.uk/employment-tribunal-decisions/ms-f-mcmillan-v-mcmillans-accountants-ltd-4101264-slash-2020",
      "decisionDate": "2020-11-25",
      "upliftPct": 25.0,
      "quote": "The Tribunal concluded there was a breach of the ACAS Code in that the claimant was not informed of the problems, a meeting was not held at which 30 those problems were discussed; and she was not accompanied at a meeting at which she was dismissed."
-    },
-    {
-     "judgmentId": "557bda42b05e",
-     "caseNo": "3333011/2018",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-l-murawiecki-v-securewais-uk-ltd-3333011-slash-2018",
-     "decisionDate": "2021-01-22",
-     "upliftPct": 23.0,
-     "quote": "It follows that he was not allowed any accompaniment at a disciplinary meeting and there was no opportunity of appeal."
     },
     {
      "judgmentId": "387aa1165528",
@@ -3014,15 +1811,7 @@
      "url": "https://www.gov.uk/employment-tribunal-decisions/p-whitbourn-and-others-v-key-people-ltd-and-just-recruit-group-ltd-in-administration-3303448-slash-2019-and-others",
      "decisionDate": "2021-03-16",
      "upliftPct": 10.0,
-     "quote": "She was not given advanced notice of the issue, was not given the opportunity to take a companion to the meeting, she was notified of her right to appeal, (not strictly a requirement) although she did in fact appeal, (her email of 27 September 2018) to Manager J, the reply came from Manager D who was one of the decision makers and therefore not independent."
-    },
-    {
-     "judgmentId": "acac66776d7a",
-     "caseNo": "3202333/2019",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-c-ojji-v-g4s-secure-solutions-uk-ltd-3202333-slash-2019",
-     "decisionDate": "2021-04-06",
-     "upliftPct": null,
-     "quote": "Further, that the Respondent improperly relied upon his SIA licence, did not permit him a companion of his choice and failed to consider any lesser sanction."
+     "quote": "The Code applies in that case and has not been followed: she received no advance notice of the disciplinary hearing at which she was dismissed, no advanced warning of the allegations that she faced, nor an opportunity to prepare her defence, she was not allowed the opportunity of bringing a companion with her, her dismissal was not confirmed in writing and she was not provided with a right of appeal."
     },
     {
      "judgmentId": "3bddba74d6b0",
@@ -3041,20 +1830,12 @@
      "quote": "It did not follow any guidelines in the Acas Code, for example, taking some of the headings from the Code: it did not hold a meeting with the employee to discuss the problem; it did not allow the employee to be accompanied at the meeting; as per paragraph 18 it did not “after the meeting decide whether or not disciplinary or any other actions is justified and inform the employee accordingly in writing”; it did not provide the employee with an opportunity to appeal."
     },
     {
-     "judgmentId": "f006b1fc5cfa",
-     "caseNo": "3312359/2020",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-m-farrukh-v-iceland-foods-ltd-3312359-slash-2020",
-     "decisionDate": "2021-10-04",
-     "upliftPct": 5.0,
-     "quote": "However, although the Claimant was offered the opportunity to be accompanied or represented at relevant stages through the process the Respondent’s failure to respond to his correspondence requesting assistance with this and/or to ensure the attendance of the person he named effectively deprived the Claimant of the opportunity for representation/accompaniment at the disciplinary hearing on 11th September 2020."
-    },
-    {
      "judgmentId": "9fdf58f1e6ce",
      "caseNo": "2300685/2020",
      "url": "https://www.gov.uk/employment-tribunal-decisions/mr-h-ouedraogo-v-abm-facility-services-uk-ltd-2300685-slash-2020",
      "decisionDate": "2021-10-10",
      "upliftPct": null,
-     "quote": "52 The Claimant refers to the fact that he was not notified of his right to be accompanied to the meeting as a further element of unfairness."
+     "quote": "Taking into account the circumstances of this case, the Tribunal did not consider that the failure to inform the Claimant of a right to be accompanied resulted in an unfair procedure being followed."
     },
     {
      "judgmentId": "02124c642f84",
@@ -3062,15 +1843,7 @@
      "url": "https://www.gov.uk/employment-tribunal-decisions/miss-l-edwards-v-shield-mechanical-and-electrical-services-ltd-1403076-slash-2019",
      "decisionDate": "2021-10-14",
      "upliftPct": 20.0,
-     "quote": "Further the claimant was given no prior warning that the meeting was a review meeting/ that her employment was at risk (d) paragraph 13 – failure to allow the claimant to be accompanied at the meeting."
-    },
-    {
-     "judgmentId": "807fa965559f",
-     "caseNo": "3323914/2016",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-t-mohammed-v-crown-prosecution-service-3323914-slash-2016-and-others",
-     "decisionDate": "2021-11-22",
-     "upliftPct": null,
-     "quote": "There was no evidence of any failure to allow the claimant to be accompanied."
+     "quote": "Further, it is clear from our findings of fact that the claimant, who was in the early stages of her pregnancy, was distressed by the respondent’s conduct of the review process including by the lack of any adequate warning time to prepare / arrange to be accompanied."
     },
     {
      "judgmentId": "fc48d6c2d6c0",
@@ -3081,28 +1854,12 @@
      "quote": "The claimant relied particularly 10.5 Reserved judgment with reasons – rule 62 March 2017 Case 3313138/2020 on the fact that the removal of his systems access and stoppage of pay amounted to a disciplinary sanction ahead of any disciplinary process, that the respondent had refused to reschedule the disciplinary hearing when the claimant’s companion was unavailable or to conduct it remotely and that the appeal process had not been considered impartially."
     },
     {
-     "judgmentId": "d92e45e0499c",
-     "caseNo": "2500265/2021",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-v-bramble-v-birch-tree-northern-ltd-2500265-slash-2021",
-     "decisionDate": "2022-03-09",
-     "upliftPct": null,
-     "quote": "With respect to the appeal process, whilst the appeals officer may have technically been correct in that the statutory right to be accompanied relates to a trade union representative or a fellow work colleague, I find that it was not reasonable, given that the Claimant had been allowed by the Respondent to be accompanied by a friend throughout the entirety of the process up to the appeal, for the appeal officer to then refuse to allow the Claimant to be accompanied by a friend."
-    },
-    {
      "judgmentId": "0355f903fce4",
      "caseNo": "3335051/2018",
      "url": "https://www.gov.uk/employment-tribunal-decisions/mr-j-sanderson-v-jagex-ltd-3335051-slash-2018",
      "decisionDate": "2022-03-11",
      "upliftPct": null,
      "quote": "The claimant claimed breach of the ACAS code on the basis he was refused a companion at the investigatory meeting."
-    },
-    {
-     "judgmentId": "50e2b090bb2e",
-     "caseNo": "4109293/2021",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-j-haddon-v-the-partnership-of-c-e-and-t-taylor-t-slash-a-the-portnellan-company-4109293-slash-2021-and-4110451-slash-2021",
-     "decisionDate": "2022-04-11",
-     "upliftPct": null,
-     "quote": "She was not given the right to be accompanied at any meeting."
     },
     {
      "judgmentId": "22fb7b194e20",
@@ -3113,20 +1870,12 @@
      "quote": "Manager H failed to carry out a grievance meeting in accordance with the provisions of the ACAS Code of Practice for disciplinaries and grievances (he did not discuss the concerns, there was no notice, no opportunity to bring a companion was given)."
     },
     {
-     "judgmentId": "815492fa51e7",
-     "caseNo": "2301646/2021",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/s-newton-v-country-court-care-homes-2-ltd-2301646-slash-2021",
-     "decisionDate": "2022-06-22",
+     "judgmentId": "91cc8d373aec",
+     "caseNo": "3312730/2020",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-y-morgan-v-lactodorum-contracts-ltd-and-others-3312730-slash-2020",
+     "decisionDate": "2022-09-28",
      "upliftPct": null,
-     "quote": "Although the claimant was refused an external companion at her disciplinary and appeal hearing, she was offered the opportunity to be accompanied in accordance with her statutory rights and indeed was so accompanied at her disciplinary hearing."
-    },
-    {
-     "judgmentId": "a1cf202b4428",
-     "caseNo": "2300010/2020",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-m-g-j-shaw-v-new-generation-school-trust-2300010-slash-2020",
-     "decisionDate": "2022-08-01",
-     "upliftPct": null,
-     "quote": "This letter did not notify the Claimant of his right to be accompanied to the Meeting on 3 October 2018."
+     "quote": "Many of the basic requirements of the ACAS Code of Practice were disregarded by the First Respondent: 48.1 the necessary investigations were not carried out, let alone an investigatory meeting with the Claimant; 48.2 the Claimant was not notified of the problem(s) or allowed an opportunity to prepare to answer the case at a disciplinary meeting; 48.3 no written evidence was provided to her; 48.4 there was no disciplinary meeting and the Claimant was not afforded her right to be accompanied at any meeting; 48.5 the Claimant was not allowed to set out her case and answer any allegations that had been made; 48.6 the Claimant was not informed in writing that she had been dismissed, nor the date of her dismissal; 48.7 the Claimant was not informed in writing as to the applicable period of notice and her right of appeal; and 48.8 the Claimant was not provided with an opportunity to appeal."
     },
     {
      "judgmentId": "d4ba7fdd6c3c",
@@ -3137,28 +1886,12 @@
      "quote": "It is a case brought by an employee denied their chosen companion, but it contains a careful consideration of the extent of the law which applies equally to companions."
     },
     {
-     "judgmentId": "ea3dd0d77fd8",
-     "caseNo": "2206593/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-l-okninski-v-johnsons-financial-management-ltd-2206593-slash-2022",
-     "decisionDate": "2023-03-31",
-     "upliftPct": null,
-     "quote": "She was not told that she could be accompanied."
-    },
-    {
      "judgmentId": "24cdb345de4a",
      "caseNo": "1400843/2022",
      "url": "https://www.gov.uk/employment-tribunal-decisions/mr-a-piaszczynski-v-leakers-ltd-1400843-slash-2022",
      "decisionDate": "2023-04-18",
      "upliftPct": 25.0,
      "quote": "The Respondent was in breach of paragraphs 5, 9, 13 and 26 of the ACAS Code of Conduct."
-    },
-    {
-     "judgmentId": "8130c74d4b55",
-     "caseNo": "3323510/2021",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/m-davey-v-swans-day-nurseries-ltd-3323510-slash-2021",
-     "decisionDate": "2023-04-19",
-     "upliftPct": 25.0,
-     "quote": "Hence, the respondent did not establish the facts; it did not inform the employee of the problems; it did not investigate the matter; it did not tell her of her right to be accompanied."
     },
     {
      "judgmentId": "2c70711cfb32",
@@ -3175,30 +1908,6 @@
      "decisionDate": "2023-09-01",
      "upliftPct": 25.0,
      "quote": "The breaches of ACAS Code 1 Disciplinary and Grievance Procedures (2015) relate to paragraphs 9,10, 11, 12, 13, 18, 22 of the code."
-    },
-    {
-     "judgmentId": "758d97072341",
-     "caseNo": "2203810/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/o-ajanaku-v-monsas-ltd-2203810-slash-2022",
-     "decisionDate": "2023-09-11",
-     "upliftPct": 5.0,
-     "quote": "These were: Paragraph 9 the failure to inform the claimant of the disciplinary case to answer, with sufficient information and identifying the possible consequences and Paragraph 13 the failure to allow him the right to be accompanied."
-    },
-    {
-     "judgmentId": "be5bd10acd90",
-     "caseNo": "4101932/2023",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-i-miller-v-macdonald-resorts-ltd-4101932-slash-2023",
-     "decisionDate": "2023-09-27",
-     "upliftPct": null,
-     "quote": "For the claimant the respondent is criticised for the lack of documentation accompanying the disciplinary process and the late provision of the Fire the SFRS August 2022 Letter there being no notice of same."
-    },
-    {
-     "judgmentId": "95649c572065",
-     "caseNo": "1401228/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/d-jacka-v-steren-surveyors-ltd-and-others-1401228-slash-2022",
-     "decisionDate": "2023-10-02",
-     "upliftPct": 20.0,
-     "quote": "However there was an unreasonable failure by the Respondents to establish the facts of the case, inform the Claimant of the problem, permit the Claimant to be accompanied, communicate the decision to the Claimant in writing, and give the Claimant an opportunity to appeal."
     },
     {
      "judgmentId": "363b729c61f4",
@@ -3249,28 +1958,20 @@
      "quote": "On this occasion, the claimant did not inform his parents of the disciplinary proceedings or the outcome and did not request to be accompanied by a family member or indeed make any request for representation or accompaniment."
     },
     {
-     "judgmentId": "17e85445ca91",
-     "caseNo": "8000954/2024",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-a-briggs-v-the-trustees-of-the-national-museums-of-scotland-8000954-slash-2024",
-     "decisionDate": "2025-01-05",
+     "judgmentId": "f9983dba91b0",
+     "caseNo": "6007401/2024",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-k-james-v-hunslet-ltd-and-mr-p-murray-6007401-slash-2024",
+     "decisionDate": "2025-01-23",
      "upliftPct": null,
-     "quote": "The claimant had the right of appeal; the right to be accompanied; she knew the case against her and had the right to put forward her views; the respondent carried out lengthy investigations and 25 there was no unreasonable delay and no evidence of any inconsistency."
+     "quote": "Although the respondent made some effort to comply with the Code (which included conducting a reasonable investigation, putting the allegations to the claimant in a fact finding meeting, inviting the claimant to a disciplinary hearing, advising the claimant of his right to be accompanied, agreeing to rearrange the disciplinary hearing to give the claimant more time to prepare and providing written confirmation of its decision), the Tribunal concludes that the respondent failed to comply with parts of the Code as outlined above (paragraphs 108-109)."
     },
     {
-     "judgmentId": "ea078bd5c4b6",
-     "caseNo": "2201532/2024",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-e-ayiya-v-the-commissioner-of-police-of-the-metropolis-2206280-slash-2023-and-2201532-slash-2024",
-     "decisionDate": "2025-03-19",
+     "judgmentId": "07a22c7f655f",
+     "caseNo": "1308908/2022",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-p-scott-v-change-grow-live-1308908-slash-2022",
+     "decisionDate": "2025-02-18",
      "upliftPct": null,
-     "quote": "My primary finding in relation to this matter is that the Claimant was not denied the right to accompaniment at any relevant meeting."
-    },
-    {
-     "judgmentId": "b88393444d26",
-     "caseNo": "1401280/2024",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-g-richards-v-openreach-ltd-1401280-slash-2024",
-     "decisionDate": "2025-06-02",
-     "upliftPct": null,
-     "quote": "I have found, based on the Claimant’s evidence that the Respondent refused twice to allow the Claimant undertake an adjusted job search “AJS”, the later occasion was on 28 September 2023 (paragraph 14)."
+     "quote": "158.1.35 On and or leading up to 27 May 2022 by Manager P failed to comply with the procedural safeguards and requirements set out in the ACAS code on disciplinary and grievance procedures specifically by giving the claimant short notice of the dismissal hearing/meeting, not holding a formal hearing and not permitting her to be accompanied to the dismissal hearing/meeting or failing to advise a claimant that she could be accompanied Comparator a hypothetical comparator This allegation concerned the claimant’s view that there should have been more notice given to her in respect of the disciplinary and outcome meetings."
     },
     {
      "judgmentId": "c0700f07c25c",
@@ -3281,12 +1982,12 @@
      "quote": "Further there is no legal right for an employee to be allowed to be accompanied at an investigation meeting. (iii) the respondent was entitled to refuse to hold separate investigation and disciplinary hearings."
     },
     {
-     "judgmentId": "29557a69e363",
-     "caseNo": "3200500/2025",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-s-manners-v-manchett-group-ltd-3200500-slash-2025",
-     "decisionDate": "2025-12-01",
+     "judgmentId": "90878b5d2e0a",
+     "caseNo": "3201203/2023",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-a-tejan-kella-v-gxo-logistics-uk-ltd-and-tesco-plc-3201203-slash-2023",
+     "decisionDate": "2025-11-18",
      "upliftPct": null,
-     "quote": "49 There can be no uplift for a failure to follow the ACAS Code of Practice in a redundancy dismissal and the claim under s10 Employment Relations Act 1999 (denial of right to be accompanied) is dismissed because the statutory right does not apply unless there is a disciplinary element to the dismissal, which there was not in this case."
+     "quote": "Allegation 25 – The invitation was in breach of GXO’s disciplinary policy and/or ACAS Code in that: it did not contain details of allegations; it did not give him the right to be accompanied; it did not advise of possible outcome; and it proposed to conduct the grievance and investigation at the same time (constructive dismissal)."
     },
     {
      "judgmentId": "e199de4addbc",
@@ -3321,45 +2022,21 @@
      "quote": "This would have avoided the respondent’s failure to comply with the ACAS Code and ensured that the claimant’s right to be accompanied was met."
     },
     {
-     "judgmentId": "371658929c70",
-     "caseNo": "3311314/2024",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-d-suleiman-v-bamboo-connect-ltd-3311314-slash-2024",
-     "decisionDate": "2026-05-26",
-     "upliftPct": 25.0,
-     "quote": "The claimant was not notified in advance of the meeting on 14 June 2024 of the case against him, he was not given the right to be accompanied at any meeting, and he was not given a right of appeal."
-    },
-    {
-     "judgmentId": "b965c84c71be",
-     "caseNo": "3312595/2020",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/miss-v-williams-v-south-england-conference-3312595-slash-2020",
-     "decisionDate": "2026-07-01",
+     "judgmentId": "0df3371e1867",
+     "caseNo": "2603272/2023",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/miss-a-chernysh-v-metropolitan-housing-trust-ltd-and-thames-valley-housing-association-ltd-2603272-slash-2023",
+     "decisionDate": "2026-06-06",
      "upliftPct": null,
-     "quote": "Nevertheless, the meeting was held although the Respondent did not allow the Claimant to be accompanied at that meeting."
-    },
-    {
-     "judgmentId": "3062f19bb238",
-     "caseNo": "4103568/2025",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-a-craib-v-the-hopeville-social-club-and-others-4103568-slash-2025",
-     "decisionDate": "2026-09-10",
-     "upliftPct": null,
-     "quote": "The fourth is that the claimant’s chosen companion was not permitted to attend the disciplinary hearing by the respondent."
-    },
-    {
-     "judgmentId": "8fa75fc42d0b",
-     "caseNo": "6019492/2024",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-d-woolley-v-the-secretary-of-state-for-justice-6019492-slash-2024",
-     "decisionDate": "2026-10-08",
-     "upliftPct": 15.0,
-     "quote": "I accept that a breach of the Employment Relations Act 1999 section 10 (right to be accompanied) in this way does not automatically make a dismissal unfair."
+     "quote": "If, which is denied, R applied the PCPS, the Respondent relies upon the following legitimate aims: 6.6.1 to enable reasonable scheduling of hearings within a reasonably prompt timescale in line with the ACAS Code of Practice whilst still giving employees and their companion reasonable time to prepare 6.6.2 to allow hearing managers to conduct a fair and thorough hearing including the ability to ask follow-up questions, observe demeaner and body language, and to provide employees with a meaningful opportunity to present their grievance/ respond to disciplinary allegations directly and engage in dialogue with decision makers, to ensure that the process is thorough and fair."
     }
    ]
   },
   "DG2015-separate-investigator": {
-   "nJudgments": 13,
-   "nUplift": 6,
-   "p25": 11.25,
-   "median": 17.5,
-   "p75": 23.75,
+   "nJudgments": 9,
+   "nUplift": 4,
+   "p25": 10.0,
+   "median": 12.5,
+   "p75": 17.5,
    "judgments": [
     {
      "judgmentId": "2b0b56aaf79a",
@@ -3368,14 +2045,6 @@
      "decisionDate": "2017-02-02",
      "upliftPct": null,
      "quote": "The defects include, (1) there was no investigation at all; (2) there was no invitation to any disciplinary meeting; (3) she was not told of her right to be accompanied; (4) there was no disciplinary meeting at which she could have advanced her views; (5) the claimant was not advised of her right of appeal; (6) there is no compliance with the ACAS Code of Conduct; (7) the same person investigated the matter and dealt with the matter and Manager E acknowledged in her cross examination that that was inappropriate; (8) the claimant was not told that the “letters of concern” were deemed by the respondent to be “warnings” and had a shelf life of some months."
-    },
-    {
-     "judgmentId": "e049ecb582ac",
-     "caseNo": "2420661/2017",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-p-foster-v-elsa-waste-paper-ltd-2420661-2017",
-     "decisionDate": "2018-04-12",
-     "upliftPct": null,
-     "quote": "It is the claimant’s case that the respondent failed to comply with paragraphs 5, 6 and 27."
     },
     {
      "judgmentId": "77a5e2c325e1",
@@ -3402,14 +2071,6 @@
      "quote": "Thus, post Equality Act, the purpose of the comparison with people who are not disabled is as stated in para 6.16 of the Code; to establish whether it is because of disability that a particular provision, criterion, practice or physical feature or the absence of an auxiliary aid disadvantages the disabled person in question."
     },
     {
-     "judgmentId": "ea4412a10b7f",
-     "caseNo": "3315921/2019",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-d-kairys-v-benchmark-fabrications-ltd-3315921-2019",
-     "decisionDate": "2020-09-29",
-     "upliftPct": 20.0,
-     "quote": "There were multiple failures and some significant ones such as failing to carry out a reasonable investigation, using the same investigating officer and disciplinary officer and an appeal officer who was previously involved in the investigation."
-    },
-    {
      "judgmentId": "26cabb6d511f",
      "caseNo": "2601990/2019",
      "url": "https://www.gov.uk/employment-tribunal-decisions/miss-l-duggan-v-beechdale-care-ltd-2601990-slash-2019",
@@ -3434,28 +2095,12 @@
      "quote": "In particular it breached the provisions of paragraphs 4, 5, 6, and 12 of the Code."
     },
     {
-     "judgmentId": "c041cad76243",
-     "caseNo": "1800092/2023",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-l-oscroft-v-apollo-home-healthcare-ltd-1800092-slash-2023",
-     "decisionDate": "2024-04-26",
-     "upliftPct": null,
-     "quote": "In the context of complaints of a failure to make reasonable adjustments, the Code (at paragraph 6.19) makes a similar point that an employer must do all they can reasonably be expected to do to find out whether a person has a disability."
-    },
-    {
      "judgmentId": "9cc6ba6b8a1e",
      "caseNo": "1405910/2023",
      "url": "https://www.gov.uk/employment-tribunal-decisions/mr-p-pitchell-v-jata-construction-ltd-1405910-slash-2023",
      "decisionDate": "2024-11-20",
      "upliftPct": 10.0,
      "quote": "Failure to have an independent investigator and decision maker, para 6 of ACAS."
-    },
-    {
-     "judgmentId": "015a649fd9ef",
-     "caseNo": "6009440/2024",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-s-gwiazda-v-royal-mail-group-ltd-6009440-slash-2024",
-     "decisionDate": "2025-09-23",
-     "upliftPct": 25.0,
-     "quote": "Whilst the Tribunal appreciates that the respondent’s concession at the liability stage was limited to its failure to serve a counternotice within 7 days of the claimant’s notice, the Tribunal agrees with the claimant that its ability to postpone her parental leave relied on compliance with all of sub-paragraphs 6(a) – (e) of the Maternity & Parental Leave etc Regulations 1999 Schedule 2."
     },
     {
      "judgmentId": "2afd7568ec49",
@@ -3468,8 +2113,8 @@
    ]
   },
   "DG2015-written-notice": {
-   "nJudgments": 41,
-   "nUplift": 29,
+   "nJudgments": 40,
+   "nUplift": 27,
    "p25": 10.0,
    "median": 20.0,
    "p75": 25.0,
@@ -3480,7 +2125,7 @@
      "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-j-mustard-v-m-m-embroidery-newcastle-ltd-2500286-2016",
      "decisionDate": "2016-06-22",
      "upliftPct": 8.0,
-     "quote": "The ACAS Code was breached in respect of paragraph 5 and paragraph 9."
+     "quote": "That resulted in the formulation of a disciplinary charge against the claimant which breached the requirements of paragraph 9 of the ACAS Code as it simply failed to contain sufficient information about the alleged misconduct to enable the claimant to prepare to answer the allegations against her."
     },
     {
      "judgmentId": "5679b8a92b21",
@@ -3523,6 +2168,14 @@
      "quote": "This was also in breach of paragraph 9 of the ACAS code and I do regard it as a serious omission and procedurally unfair."
     },
     {
+     "judgmentId": "524eba060fed",
+     "caseNo": "1301985/2016",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/miss-clara-jennings-v-ms-davinda-kaur-t-a-adhara-hair-and-beauty-1301985-2016",
+     "decisionDate": "2017-05-30",
+     "upliftPct": 15.0,
+     "quote": "This failure related to every stage of the process: there was no proper investigation (paragraph 5 of the Code), the claimant was not afforded the right to a hearing or to answer the allegations against her (paragraphs 9-17), and there was no right of appeal (paragraph 26-29)."
+    },
+    {
      "judgmentId": "a982b47dbc27",
      "caseNo": "1300500/2017",
      "url": "https://www.gov.uk/employment-tribunal-decisions/miss-e-brown-v-mr-s-kiyani-t-a-aprana-cafe-1300500-2017",
@@ -3552,7 +2205,15 @@
      "url": "https://www.gov.uk/employment-tribunal-decisions/professor-zygmunt-h-krukowski-v-grampian-health-board-4104651-2016",
      "decisionDate": "2019-10-30",
      "upliftPct": null,
-     "quote": "However, the failure to follow paragraph 9 was unreasonable."
+     "quote": "The respondent’s failure to provide the claimant with a sufficiently detailed list of allegations was also inconsistent with paragraph 9 of the ACAS Code."
+    },
+    {
+     "judgmentId": "864fb6c1b825",
+     "caseNo": "2500835/2019",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-jacqueline-longstaff-v-continental-contracting-ccl-ltd-2500835-2019-and-2501884-2019",
+     "decisionDate": "2019-11-14",
+     "upliftPct": null,
+     "quote": "Manager D or Manager E could have carried out an investigation; - Paragraph 9: it unreasonably failed to notify the Claimant of the allegations in writing depriving the Claimant of the opportunity to prepare answer the case at a disciplinary meeting; - Paragraph 10 & 13: it unreasonably failed to give the Claimant details of the time and venue for a disciplinary meeting and failed to advise the Claimant of her right to be accompanied at the disciplinary meeting; - Paragraph 11: it unreasonably failed to allow the Claimant time to prepare her case; - Paragraph 26; it unreasonably failed to afford the Claimant any opportunity to appeal the decision to terminate her employment."
     },
     {
      "judgmentId": "16f5fe7edb8f",
@@ -3643,14 +2304,6 @@
      "quote": "I found that (a) there had been failures by the respondent to comply with paragraphs 9 and 12 of the Code, (b) those failures were unreasonable and 15 (c) it was just and equitable for there to be an uplift in compensation by reason of those failures."
     },
     {
-     "judgmentId": "308cdbd175f2",
-     "caseNo": "2603993/2020",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/miss-d-trench-v-mr-h-patel-and-performance-bar-ltd-2603993-slash-2020",
-     "decisionDate": "2022-06-05",
-     "upliftPct": 20.0,
-     "quote": "The claimant was not notified in writing of the disciplinary case to answer."
-    },
-    {
      "judgmentId": "ab1d4ba68976",
      "caseNo": "2604029/2020",
      "url": "https://www.gov.uk/employment-tribunal-decisions/mrs-k-hill-v-9ine-accounting-ltd-2604029-slash-2020",
@@ -3665,14 +2318,6 @@
      "decisionDate": "2022-12-12",
      "upliftPct": 10.0,
      "quote": "In particular the respondent failed to: 100.1 Inform the claimant of the problem."
-    },
-    {
-     "judgmentId": "c26c04a4e39f",
-     "caseNo": "1401958/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-k-snarska-v-finanspol-group-ltd-1401958-slash-2022",
-     "decisionDate": "2023-01-08",
-     "upliftPct": 25.0,
-     "quote": "It failed to notify the claimant of the case against her before dismissing her. c."
     },
     {
      "judgmentId": "24cdb345de4a",
@@ -3707,30 +2352,6 @@
      "quote": "The breaches of ACAS Code 1 Disciplinary and Grievance Procedures (2015) relate to paragraphs 9,10, 11, 12, 13, 18, 22 of the code."
     },
     {
-     "judgmentId": "758d97072341",
-     "caseNo": "2203810/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/o-ajanaku-v-monsas-ltd-2203810-slash-2022",
-     "decisionDate": "2023-09-11",
-     "upliftPct": 5.0,
-     "quote": "These were: Paragraph 9 the failure to inform the claimant of the disciplinary case to answer, with sufficient information and identifying the possible consequences and Paragraph 13 the failure to allow him the right to be accompanied."
-    },
-    {
-     "judgmentId": "be5bd10acd90",
-     "caseNo": "4101932/2023",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-i-miller-v-macdonald-resorts-ltd-4101932-slash-2023",
-     "decisionDate": "2023-09-27",
-     "upliftPct": null,
-     "quote": "For the claimant the respondent is criticised for the lack of documentation accompanying the disciplinary process and the late provision of the Fire the SFRS August 2022 Letter there being no notice of same."
-    },
-    {
-     "judgmentId": "95649c572065",
-     "caseNo": "1401228/2022",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/d-jacka-v-steren-surveyors-ltd-and-others-1401228-slash-2022",
-     "decisionDate": "2023-10-02",
-     "upliftPct": 20.0,
-     "quote": "However there was an unreasonable failure by the Respondents to establish the facts of the case, inform the Claimant of the problem, permit the Claimant to be accompanied, communicate the decision to the Claimant in writing, and give the Claimant an opportunity to appeal."
-    },
-    {
      "judgmentId": "d42f43be546b",
      "caseNo": "1304610/2023",
      "url": "https://www.gov.uk/employment-tribunal-decisions/mr-k-wood-v-halesowen-college-1304610-slash-2023",
@@ -3747,6 +2368,14 @@
      "quote": "Further no notes are available of the matters considered at the appeal, and the Respondent has failed to provide any evidence at all that the appeal was carried out in accordance with paragraphs 9 and 10 of the ACAS Code."
     },
     {
+     "judgmentId": "92069ae0df13",
+     "caseNo": "3200663/2021",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-b-knight-v-off-broadway-ltd-3200663-slash-2021",
+     "decisionDate": "2024-09-03",
+     "upliftPct": null,
+     "quote": "In the light of my decision on procedure, I do consider here that the Respondent has failed to comply with several paragraphs of the Code: 122.1. paragraph 5 – reasonably investigating (as I set out above); 122.2. paragraph 9 informing of alleged misconduct; 122.3. paragraph 12 holding a meeting to explain, allow employee to state case with opportunity to give evidence/call witnesses; and 122.4. paragraph 4 – doing this before the decision was made."
+    },
+    {
      "judgmentId": "e9591c93c9e1",
      "caseNo": "2216796/2023",
      "url": "https://www.gov.uk/employment-tribunal-decisions/mr-k-smith-v-amadeo-systems-ltd-and-mr-a-aydan-2216796-slash-2023",
@@ -3755,12 +2384,12 @@
      "quote": "The Claimant was not informed of the charge and there was do disciplinary process."
     },
     {
-     "judgmentId": "0d02d3f8bf83",
-     "caseNo": "2215789/2023",
-     "url": "https://www.gov.uk/employment-tribunal-decisions/ms-h-r-poveda-v-mar-facilities-support-services-ltd-2215789-slash-2023",
-     "decisionDate": "2025-03-27",
+     "judgmentId": "acb4fa810c4a",
+     "caseNo": "4106638/2024",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/mr-j-turner-v-allied-vehicles-ltd-4106638-slash-2024",
+     "decisionDate": "2025-04-01",
      "upliftPct": null,
-     "quote": "The claimant relies on a breach of paragraphs 9 -17 of the Code."
+     "quote": "The Tribunal considered that some of the failures in procedure leading to the 10 claimant’s dismissal breached the Acas Code of Conduct on Discipline and Grievance, specifically: the failure to adequately inform the claimant of the allegations against him; the failure to provide him with the evidence considered by the respondent; the failure to carry out the necessary investigation to establish the facts."
     },
     {
      "judgmentId": "69585052216e",
@@ -3769,6 +2398,14 @@
      "decisionDate": "2025-04-04",
      "upliftPct": null,
      "quote": "If I am wrong about that and the ACAS Code does apply, I find that the requirement to provide copies of written evidence in advance is not in any event mandatory under paragraph 9 and in the circumstances of leaving open the possibility of retrieving a relationship breakdown, providing that information during the course of the meeting and giving the claimant the opportunity to take adjournment to consider it does not constitute a breach of the Code."
+    },
+    {
+     "judgmentId": "27254f9062ed",
+     "caseNo": "2413027/2023",
+     "url": "https://www.gov.uk/employment-tribunal-decisions/x-v-y-2413027-slash-2023",
+     "decisionDate": "2025-07-08",
+     "upliftPct": 25.0,
+     "quote": "There were numerous and varied unreasonable failures to comply with the Code, particularly paragraph 5 (establishing the facts in an investigatory stage/ meeting), paragraph 7(the investigatory meeting should not by itself result in any disciplinary action), paragraph 9 (notifying the employee of the case to answer), paragraph 10 (notifying of the disciplinary meeting time and venue – here it was misrepresented that there had been a hearing), paragraph 12 (allowing the employee the opportunity to set out their case, answer allegations and present evidence), and paragraph 27 (providing an impartial appeal)."
     },
     {
      "judgmentId": "93a163005e25",

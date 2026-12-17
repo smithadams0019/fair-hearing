@@ -26,11 +26,11 @@ export function WhyPanel({ rule }: { rule: Rule }) {
         {stat && stat.nUplift > 0 && stat.p25 !== null && stat.p75 !== null ? (
           <>
             <p className={styles.p}>
-              In {stat.nUplift} of {stat.nJudgments} published judgments that found this failure, the tribunal added{' '}
-              {stat.p25 === stat.p75 ? `${stat.p25}%` : `${Math.round(stat.p25)}–${Math.round(stat.p75)}%`} to the award
-              {stat.median !== null ? `, typically ${Math.round(stat.median)}%` : ''}.
+              In {stat.nUplift} of {stat.nJudgments} published judgments that found this failure, the tribunal raised the award
+              {stat.median !== null ? `, by ${Math.round(stat.median)}% at the median` : ''}
+              {stat.nUplift > 1 && stat.p25 !== stat.p75 ? ` (the middle half of those uplifts: ${Math.round(stat.p25)}–${Math.round(stat.p75)}%)` : ''}.
             </p>
-            <div className={styles.band} role="img" aria-label={`Uplifts between ${Math.round(stat.p25)} and ${Math.round(stat.p75)} per cent of a possible 25`}>
+            <div className={styles.band} role="img" aria-label={`The middle half of uplifts, ${Math.round(stat.p25)} to ${Math.round(stat.p75)} per cent of a possible 25`}>
               <div className={styles.bandTrack}>
                 <span className={styles.bandRange} style={{ left: `${(stat.p25 / 25) * 100}%`, width: `${Math.max(2, ((stat.p75 - stat.p25) / 25) * 100)}%` }} />
                 {stat.median !== null ? <span className={styles.bandMedian} style={{ left: `${(stat.median / 25) * 100}%` }} /> : null}

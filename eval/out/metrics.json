@@ -1,0 +1,2425 @@
+{
+ "training": {
+  "judgments": 2273,
+  "withExtraction": 2273,
+  "upliftApplied": 403,
+  "judgmentsWithFoundBreach": 186,
+  "breachesFound": 290,
+  "breachesRejected": 40,
+  "labelQuotes": {
+   "total": 733,
+   "ok": 733
+  },
+  "masker": {
+   "factsSentences": 723507,
+   "removed": 14065,
+   "share": 0.0194
+  },
+  "events": {
+   "masked": 12940,
+   "unmasked": 13254
+  },
+  "masked": {
+   "engine": {
+    "judgments": 2273,
+    "addressedPairs": 330,
+    "scoredPairs": 76,
+    "scoredCoverage": {
+     "k": 76,
+     "n": 330,
+     "rate": 0.2303,
+     "ci95": [
+      0.1881,
+      0.2787
+     ]
+    },
+    "unaddressedFlags": {
+     "count": 147,
+     "perJudgment": 0.065
+    },
+    "recallScored": {
+     "k": 6,
+     "n": 67,
+     "rate": 0.0896,
+     "ci95": [
+      0.0417,
+      0.1819
+     ]
+    },
+    "recallAllFound": {
+     "k": 6,
+     "n": 290,
+     "rate": 0.0207,
+     "ci95": [
+      0.0095,
+      0.0444
+     ]
+    },
+    "precision": {
+     "k": 6,
+     "n": 6,
+     "rate": 1,
+     "ci95": [
+      0.6097,
+      1
+     ]
+    },
+    "f1Scored": 0.1645,
+    "perFamily": {
+     "notice": {
+      "addressedPairs": 99,
+      "scoredPairs": 22,
+      "scoredCoverage": {
+       "k": 22,
+       "n": 99,
+       "rate": 0.2222,
+       "ci95": [
+        0.1516,
+        0.3136
+       ]
+      },
+      "recallScored": {
+       "k": 1,
+       "n": 21,
+       "rate": 0.0476,
+       "ci95": [
+        0.0085,
+        0.2267
+       ]
+      },
+      "recallAllFound": {
+       "k": 1,
+       "n": 86,
+       "rate": 0.0116,
+       "ci95": [
+        0.0021,
+        0.063
+       ]
+      },
+      "precision": {
+       "k": 1,
+       "n": 1,
+       "rate": 1,
+       "ci95": [
+        0.2065,
+        1
+       ]
+      },
+      "f1Scored": 0.0909,
+      "unaddressedFlags": 45
+     },
+     "hearing": {
+      "addressedPairs": 45,
+      "scoredPairs": 10,
+      "scoredCoverage": {
+       "k": 10,
+       "n": 45,
+       "rate": 0.2222,
+       "ci95": [
+        0.1254,
+        0.3627
+       ]
+      },
+      "recallScored": {
+       "k": 1,
+       "n": 9,
+       "rate": 0.1111,
+       "ci95": [
+        0.0199,
+        0.435
+       ]
+      },
+      "recallAllFound": {
+       "k": 1,
+       "n": 41,
+       "rate": 0.0244,
+       "ci95": [
+        0.0043,
+        0.126
+       ]
+      },
+      "precision": {
+       "k": 1,
+       "n": 1,
+       "rate": 1,
+       "ci95": [
+        0.2065,
+        1
+       ]
+      },
+      "f1Scored": 0.2,
+      "unaddressedFlags": 30
+     },
+     "companion": {
+      "addressedPairs": 0,
+      "scoredPairs": 0,
+      "scoredCoverage": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "recallScored": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "recallAllFound": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "precision": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "f1Scored": null,
+      "unaddressedFlags": 0
+     },
+     "investigation": {
+      "addressedPairs": 76,
+      "scoredPairs": 11,
+      "scoredCoverage": {
+       "k": 11,
+       "n": 76,
+       "rate": 0.1447,
+       "ci95": [
+        0.0828,
+        0.2409
+       ]
+      },
+      "recallScored": {
+       "k": 1,
+       "n": 10,
+       "rate": 0.1,
+       "ci95": [
+        0.0179,
+        0.4042
+       ]
+      },
+      "recallAllFound": {
+       "k": 1,
+       "n": 70,
+       "rate": 0.0143,
+       "ci95": [
+        0.0025,
+        0.0766
+       ]
+      },
+      "precision": {
+       "k": 1,
+       "n": 1,
+       "rate": 1,
+       "ci95": [
+        0.2065,
+        1
+       ]
+      },
+      "f1Scored": 0.1818,
+      "unaddressedFlags": 32
+     },
+     "decision": {
+      "addressedPairs": 5,
+      "scoredPairs": 1,
+      "scoredCoverage": {
+       "k": 1,
+       "n": 5,
+       "rate": 0.2,
+       "ci95": [
+        0.0362,
+        0.6245
+       ]
+      },
+      "recallScored": {
+       "k": 0,
+       "n": 1,
+       "rate": 0,
+       "ci95": [
+        0,
+        0.7935
+       ]
+      },
+      "recallAllFound": {
+       "k": 0,
+       "n": 5,
+       "rate": 0,
+       "ci95": [
+        0,
+        0.4345
+       ]
+      },
+      "precision": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "f1Scored": null,
+      "unaddressedFlags": 0
+     },
+     "appeal": {
+      "addressedPairs": 54,
+      "scoredPairs": 27,
+      "scoredCoverage": {
+       "k": 27,
+       "n": 54,
+       "rate": 0.5,
+       "ci95": [
+        0.3711,
+        0.6289
+       ]
+      },
+      "recallScored": {
+       "k": 3,
+       "n": 21,
+       "rate": 0.1429,
+       "ci95": [
+        0.0498,
+        0.3464
+       ]
+      },
+      "recallAllFound": {
+       "k": 3,
+       "n": 42,
+       "rate": 0.0714,
+       "ci95": [
+        0.0246,
+        0.1901
+       ]
+      },
+      "precision": {
+       "k": 3,
+       "n": 3,
+       "rate": 1,
+       "ci95": [
+        0.4385,
+        1
+       ]
+      },
+      "f1Scored": 0.2501,
+      "unaddressedFlags": 23
+     },
+     "independence": {
+      "addressedPairs": 20,
+      "scoredPairs": 2,
+      "scoredCoverage": {
+       "k": 2,
+       "n": 20,
+       "rate": 0.1,
+       "ci95": [
+        0.0279,
+        0.301
+       ]
+      },
+      "recallScored": {
+       "k": 0,
+       "n": 2,
+       "rate": 0,
+       "ci95": [
+        0,
+        0.6576
+       ]
+      },
+      "recallAllFound": {
+       "k": 0,
+       "n": 18,
+       "rate": 0,
+       "ci95": [
+        0,
+        0.1759
+       ]
+      },
+      "precision": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "f1Scored": null,
+      "unaddressedFlags": 11
+     },
+     "grievance": {
+      "addressedPairs": 31,
+      "scoredPairs": 3,
+      "scoredCoverage": {
+       "k": 3,
+       "n": 31,
+       "rate": 0.0968,
+       "ci95": [
+        0.0335,
+        0.249
+       ]
+      },
+      "recallScored": {
+       "k": 0,
+       "n": 3,
+       "rate": 0,
+       "ci95": [
+        0,
+        0.5615
+       ]
+      },
+      "recallAllFound": {
+       "k": 0,
+       "n": 28,
+       "rate": 0,
+       "ci95": [
+        0,
+        0.1206
+       ]
+      },
+      "precision": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "f1Scored": null,
+      "unaddressedFlags": 6
+     }
+    },
+    "upliftExposure": {
+     "accuracy": {
+      "k": 1817,
+      "n": 2273,
+      "rate": 0.7994,
+      "ci95": [
+       0.7824,
+       0.8153
+      ]
+     },
+     "sensitivity": {
+      "k": 45,
+      "n": 403,
+      "rate": 0.1117,
+      "ci95": [
+       0.0845,
+       0.1462
+      ]
+     },
+     "specificity": {
+      "k": 1772,
+      "n": 1870,
+      "rate": 0.9476,
+      "ci95": [
+       0.9365,
+       0.9568
+      ]
+     },
+     "tp": 45,
+     "fp": 98,
+     "tn": 1772,
+     "fn": 358
+    },
+    "bandCalibration": null,
+    "leadTimeWorkingDays": {
+     "n": 3,
+     "median": 0,
+     "p25": 0,
+     "p75": 0
+    },
+    "misses": 284,
+    "unaddressed": 147
+   },
+   "baselineSlaTimer": {
+    "judgments": 2273,
+    "addressedPairs": 330,
+    "scoredPairs": 12,
+    "scoredCoverage": {
+     "k": 12,
+     "n": 330,
+     "rate": 0.0364,
+     "ci95": [
+      0.0209,
+      0.0625
+     ]
+    },
+    "unaddressedFlags": {
+     "count": 1344,
+     "perJudgment": 0.591
+    },
+    "recallScored": {
+     "k": 8,
+     "n": 8,
+     "rate": 1,
+     "ci95": [
+      0.6756,
+      1
+     ]
+    },
+    "recallAllFound": {
+     "k": 8,
+     "n": 290,
+     "rate": 0.0276,
+     "ci95": [
+      0.014,
+      0.0535
+     ]
+    },
+    "precision": {
+     "k": 8,
+     "n": 12,
+     "rate": 0.6667,
+     "ci95": [
+      0.3906,
+      0.8619
+     ]
+    },
+    "f1Scored": 0.8,
+    "perFamily": {
+     "notice": {
+      "addressedPairs": 99,
+      "scoredPairs": 0,
+      "scoredCoverage": {
+       "k": 0,
+       "n": 99,
+       "rate": 0,
+       "ci95": [
+        0,
+        0.0374
+       ]
+      },
+      "recallScored": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "recallAllFound": {
+       "k": 0,
+       "n": 86,
+       "rate": 0,
+       "ci95": [
+        0,
+        0.0428
+       ]
+      },
+      "precision": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "f1Scored": null,
+      "unaddressedFlags": 0
+     },
+     "hearing": {
+      "addressedPairs": 45,
+      "scoredPairs": 9,
+      "scoredCoverage": {
+       "k": 9,
+       "n": 45,
+       "rate": 0.2,
+       "ci95": [
+        0.109,
+        0.3382
+       ]
+      },
+      "recallScored": {
+       "k": 6,
+       "n": 6,
+       "rate": 1,
+       "ci95": [
+        0.6097,
+        1
+       ]
+      },
+      "recallAllFound": {
+       "k": 6,
+       "n": 41,
+       "rate": 0.1463,
+       "ci95": [
+        0.0688,
+        0.2844
+       ]
+      },
+      "precision": {
+       "k": 6,
+       "n": 9,
+       "rate": 0.6667,
+       "ci95": [
+        0.3542,
+        0.8794
+       ]
+      },
+      "f1Scored": 0.8,
+      "unaddressedFlags": 723
+     },
+     "companion": {
+      "addressedPairs": 0,
+      "scoredPairs": 0,
+      "scoredCoverage": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "recallScored": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "recallAllFound": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "precision": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "f1Scored": null,
+      "unaddressedFlags": 0
+     },
+     "investigation": {
+      "addressedPairs": 76,
+      "scoredPairs": 0,
+      "scoredCoverage": {
+       "k": 0,
+       "n": 76,
+       "rate": 0,
+       "ci95": [
+        0,
+        0.0481
+       ]
+      },
+      "recallScored": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "recallAllFound": {
+       "k": 0,
+       "n": 70,
+       "rate": 0,
+       "ci95": [
+        0,
+        0.052
+       ]
+      },
+      "precision": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "f1Scored": null,
+      "unaddressedFlags": 0
+     },
+     "decision": {
+      "addressedPairs": 5,
+      "scoredPairs": 0,
+      "scoredCoverage": {
+       "k": 0,
+       "n": 5,
+       "rate": 0,
+       "ci95": [
+        0,
+        0.4345
+       ]
+      },
+      "recallScored": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "recallAllFound": {
+       "k": 0,
+       "n": 5,
+       "rate": 0,
+       "ci95": [
+        0,
+        0.4345
+       ]
+      },
+      "precision": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "f1Scored": null,
+      "unaddressedFlags": 0
+     },
+     "appeal": {
+      "addressedPairs": 54,
+      "scoredPairs": 3,
+      "scoredCoverage": {
+       "k": 3,
+       "n": 54,
+       "rate": 0.0556,
+       "ci95": [
+        0.0191,
+        0.1511
+       ]
+      },
+      "recallScored": {
+       "k": 2,
+       "n": 2,
+       "rate": 1,
+       "ci95": [
+        0.3424,
+        1
+       ]
+      },
+      "recallAllFound": {
+       "k": 2,
+       "n": 42,
+       "rate": 0.0476,
+       "ci95": [
+        0.0132,
+        0.1579
+       ]
+      },
+      "precision": {
+       "k": 2,
+       "n": 3,
+       "rate": 0.6667,
+       "ci95": [
+        0.2077,
+        0.9385
+       ]
+      },
+      "f1Scored": 0.8,
+      "unaddressedFlags": 445
+     },
+     "independence": {
+      "addressedPairs": 20,
+      "scoredPairs": 0,
+      "scoredCoverage": {
+       "k": 0,
+       "n": 20,
+       "rate": 0,
+       "ci95": [
+        0,
+        0.1611
+       ]
+      },
+      "recallScored": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "recallAllFound": {
+       "k": 0,
+       "n": 18,
+       "rate": 0,
+       "ci95": [
+        0,
+        0.1759
+       ]
+      },
+      "precision": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "f1Scored": null,
+      "unaddressedFlags": 0
+     },
+     "grievance": {
+      "addressedPairs": 31,
+      "scoredPairs": 0,
+      "scoredCoverage": {
+       "k": 0,
+       "n": 31,
+       "rate": 0,
+       "ci95": [
+        0,
+        0.1103
+       ]
+      },
+      "recallScored": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "recallAllFound": {
+       "k": 0,
+       "n": 28,
+       "rate": 0,
+       "ci95": [
+        0,
+        0.1206
+       ]
+      },
+      "precision": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "f1Scored": null,
+      "unaddressedFlags": 176
+     }
+    },
+    "upliftExposure": {
+     "accuracy": {
+      "k": 1074,
+      "n": 2273,
+      "rate": 0.4725,
+      "ci95": [
+       0.452,
+       0.4931
+      ]
+     },
+     "sensitivity": {
+      "k": 101,
+      "n": 403,
+      "rate": 0.2506,
+      "ci95": [
+       0.2108,
+       0.2952
+      ]
+     },
+     "specificity": {
+      "k": 973,
+      "n": 1870,
+      "rate": 0.5203,
+      "ci95": [
+       0.4977,
+       0.5429
+      ]
+     },
+     "tp": 101,
+     "fp": 897,
+     "tn": 973,
+     "fn": 302
+    },
+    "bandCalibration": null,
+    "leadTimeWorkingDays": {
+     "n": 0,
+     "median": null,
+     "p25": null,
+     "p75": null
+    }
+   },
+   "baselineKeyword": {
+    "judgments": 2273,
+    "addressedPairs": 330,
+    "scoredPairs": 198,
+    "scoredCoverage": {
+     "k": 198,
+     "n": 330,
+     "rate": 0.6,
+     "ci95": [
+      0.5463,
+      0.6514
+     ]
+    },
+    "unaddressedFlags": {
+     "count": 11041,
+     "perJudgment": 4.857
+    },
+    "recallScored": {
+     "k": 175,
+     "n": 175,
+     "rate": 1,
+     "ci95": [
+      0.9785,
+      1
+     ]
+    },
+    "recallAllFound": {
+     "k": 175,
+     "n": 290,
+     "rate": 0.6034,
+     "ci95": [
+      0.5461,
+      0.658
+     ]
+    },
+    "precision": {
+     "k": 175,
+     "n": 198,
+     "rate": 0.8838,
+     "ci95": [
+      0.8317,
+      0.9213
+     ]
+    },
+    "f1Scored": 0.9383,
+    "perFamily": {
+     "notice": {
+      "addressedPairs": 99,
+      "scoredPairs": 74,
+      "scoredCoverage": {
+       "k": 74,
+       "n": 99,
+       "rate": 0.7475,
+       "ci95": [
+        0.6538,
+        0.8227
+       ]
+      },
+      "recallScored": {
+       "k": 66,
+       "n": 66,
+       "rate": 1,
+       "ci95": [
+        0.945,
+        1
+       ]
+      },
+      "recallAllFound": {
+       "k": 66,
+       "n": 86,
+       "rate": 0.7674,
+       "ci95": [
+        0.6679,
+        0.8441
+       ]
+      },
+      "precision": {
+       "k": 66,
+       "n": 74,
+       "rate": 0.8919,
+       "ci95": [
+        0.8009,
+        0.9442
+       ]
+      },
+      "f1Scored": 0.9429,
+      "unaddressedFlags": 5075
+     },
+     "hearing": {
+      "addressedPairs": 45,
+      "scoredPairs": 36,
+      "scoredCoverage": {
+       "k": 36,
+       "n": 45,
+       "rate": 0.8,
+       "ci95": [
+        0.6618,
+        0.891
+       ]
+      },
+      "recallScored": {
+       "k": 32,
+       "n": 32,
+       "rate": 1,
+       "ci95": [
+        0.8928,
+        1
+       ]
+      },
+      "recallAllFound": {
+       "k": 32,
+       "n": 41,
+       "rate": 0.7805,
+       "ci95": [
+        0.6329,
+        0.88
+       ]
+      },
+      "precision": {
+       "k": 32,
+       "n": 36,
+       "rate": 0.8889,
+       "ci95": [
+        0.7469,
+        0.9559
+       ]
+      },
+      "f1Scored": 0.9412,
+      "unaddressedFlags": 1988
+     },
+     "companion": {
+      "addressedPairs": 0,
+      "scoredPairs": 0,
+      "scoredCoverage": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "recallScored": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "recallAllFound": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "precision": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "f1Scored": null,
+      "unaddressedFlags": 36
+     },
+     "investigation": {
+      "addressedPairs": 76,
+      "scoredPairs": 43,
+      "scoredCoverage": {
+       "k": 43,
+       "n": 76,
+       "rate": 0.5658,
+       "ci95": [
+        0.4539,
+        0.6714
+       ]
+      },
+      "recallScored": {
+       "k": 40,
+       "n": 40,
+       "rate": 1,
+       "ci95": [
+        0.9124,
+        1
+       ]
+      },
+      "recallAllFound": {
+       "k": 40,
+       "n": 70,
+       "rate": 0.5714,
+       "ci95": [
+        0.4548,
+        0.6806
+       ]
+      },
+      "precision": {
+       "k": 40,
+       "n": 43,
+       "rate": 0.9302,
+       "ci95": [
+        0.8139,
+        0.976
+       ]
+      },
+      "f1Scored": 0.9638,
+      "unaddressedFlags": 1377
+     },
+     "decision": {
+      "addressedPairs": 5,
+      "scoredPairs": 1,
+      "scoredCoverage": {
+       "k": 1,
+       "n": 5,
+       "rate": 0.2,
+       "ci95": [
+        0.0362,
+        0.6245
+       ]
+      },
+      "recallScored": {
+       "k": 1,
+       "n": 1,
+       "rate": 1,
+       "ci95": [
+        0.2065,
+        1
+       ]
+      },
+      "recallAllFound": {
+       "k": 1,
+       "n": 5,
+       "rate": 0.2,
+       "ci95": [
+        0.0362,
+        0.6245
+       ]
+      },
+      "precision": {
+       "k": 1,
+       "n": 1,
+       "rate": 1,
+       "ci95": [
+        0.2065,
+        1
+       ]
+      },
+      "f1Scored": 1,
+      "unaddressedFlags": 54
+     },
+     "appeal": {
+      "addressedPairs": 54,
+      "scoredPairs": 33,
+      "scoredCoverage": {
+       "k": 33,
+       "n": 54,
+       "rate": 0.6111,
+       "ci95": [
+        0.4779,
+        0.7296
+       ]
+      },
+      "recallScored": {
+       "k": 25,
+       "n": 25,
+       "rate": 1,
+       "ci95": [
+        0.8668,
+        1
+       ]
+      },
+      "recallAllFound": {
+       "k": 25,
+       "n": 42,
+       "rate": 0.5952,
+       "ci95": [
+        0.4449,
+        0.7296
+       ]
+      },
+      "precision": {
+       "k": 25,
+       "n": 33,
+       "rate": 0.7576,
+       "ci95": [
+        0.5898,
+        0.8717
+       ]
+      },
+      "f1Scored": 0.8621,
+      "unaddressedFlags": 1596
+     },
+     "independence": {
+      "addressedPairs": 20,
+      "scoredPairs": 3,
+      "scoredCoverage": {
+       "k": 3,
+       "n": 20,
+       "rate": 0.15,
+       "ci95": [
+        0.0524,
+        0.3604
+       ]
+      },
+      "recallScored": {
+       "k": 3,
+       "n": 3,
+       "rate": 1,
+       "ci95": [
+        0.4385,
+        1
+       ]
+      },
+      "recallAllFound": {
+       "k": 3,
+       "n": 18,
+       "rate": 0.1667,
+       "ci95": [
+        0.0584,
+        0.3922
+       ]
+      },
+      "precision": {
+       "k": 3,
+       "n": 3,
+       "rate": 1,
+       "ci95": [
+        0.4385,
+        1
+       ]
+      },
+      "f1Scored": 1,
+      "unaddressedFlags": 205
+     },
+     "grievance": {
+      "addressedPairs": 31,
+      "scoredPairs": 8,
+      "scoredCoverage": {
+       "k": 8,
+       "n": 31,
+       "rate": 0.2581,
+       "ci95": [
+        0.137,
+        0.4325
+       ]
+      },
+      "recallScored": {
+       "k": 8,
+       "n": 8,
+       "rate": 1,
+       "ci95": [
+        0.6756,
+        1
+       ]
+      },
+      "recallAllFound": {
+       "k": 8,
+       "n": 28,
+       "rate": 0.2857,
+       "ci95": [
+        0.1525,
+        0.4706
+       ]
+      },
+      "precision": {
+       "k": 8,
+       "n": 8,
+       "rate": 1,
+       "ci95": [
+        0.6756,
+        1
+       ]
+      },
+      "f1Scored": 1,
+      "unaddressedFlags": 710
+     }
+    },
+    "upliftExposure": {
+     "accuracy": {
+      "k": 408,
+      "n": 2273,
+      "rate": 0.1795,
+      "ci95": [
+       0.1643,
+       0.1958
+      ]
+     },
+     "sensitivity": {
+      "k": 392,
+      "n": 403,
+      "rate": 0.9727,
+      "ci95": [
+       0.9518,
+       0.9847
+      ]
+     },
+     "specificity": {
+      "k": 16,
+      "n": 1870,
+      "rate": 0.0086,
+      "ci95": [
+       0.0053,
+       0.0139
+      ]
+     },
+     "tp": 392,
+     "fp": 1854,
+     "tn": 16,
+     "fn": 11
+    },
+    "bandCalibration": null,
+    "leadTimeWorkingDays": {
+     "n": 0,
+     "median": null,
+     "p25": null,
+     "p75": null
+    }
+   }
+  },
+  "unmasked": {
+   "engine": {
+    "judgments": 2273,
+    "addressedPairs": 330,
+    "scoredPairs": 77,
+    "scoredCoverage": {
+     "k": 77,
+     "n": 330,
+     "rate": 0.2333,
+     "ci95": [
+      0.1909,
+      0.2819
+     ]
+    },
+    "unaddressedFlags": {
+     "count": 153,
+     "perJudgment": 0.067
+    },
+    "recallScored": {
+     "k": 7,
+     "n": 68,
+     "rate": 0.1029,
+     "ci95": [
+      0.0508,
+      0.1976
+     ]
+    },
+    "recallAllFound": {
+     "k": 7,
+     "n": 290,
+     "rate": 0.0241,
+     "ci95": [
+      0.0117,
+      0.049
+     ]
+    },
+    "precision": {
+     "k": 7,
+     "n": 7,
+     "rate": 1,
+     "ci95": [
+      0.6457,
+      1
+     ]
+    },
+    "f1Scored": 0.1866,
+    "perFamily": {
+     "notice": {
+      "addressedPairs": 99,
+      "scoredPairs": 22,
+      "scoredCoverage": {
+       "k": 22,
+       "n": 99,
+       "rate": 0.2222,
+       "ci95": [
+        0.1516,
+        0.3136
+       ]
+      },
+      "recallScored": {
+       "k": 1,
+       "n": 21,
+       "rate": 0.0476,
+       "ci95": [
+        0.0085,
+        0.2267
+       ]
+      },
+      "recallAllFound": {
+       "k": 1,
+       "n": 86,
+       "rate": 0.0116,
+       "ci95": [
+        0.0021,
+        0.063
+       ]
+      },
+      "precision": {
+       "k": 1,
+       "n": 1,
+       "rate": 1,
+       "ci95": [
+        0.2065,
+        1
+       ]
+      },
+      "f1Scored": 0.0909,
+      "unaddressedFlags": 46
+     },
+     "hearing": {
+      "addressedPairs": 45,
+      "scoredPairs": 11,
+      "scoredCoverage": {
+       "k": 11,
+       "n": 45,
+       "rate": 0.2444,
+       "ci95": [
+        0.1424,
+        0.3867
+       ]
+      },
+      "recallScored": {
+       "k": 2,
+       "n": 10,
+       "rate": 0.2,
+       "ci95": [
+        0.0567,
+        0.5098
+       ]
+      },
+      "recallAllFound": {
+       "k": 2,
+       "n": 41,
+       "rate": 0.0488,
+       "ci95": [
+        0.0135,
+        0.1614
+       ]
+      },
+      "precision": {
+       "k": 2,
+       "n": 2,
+       "rate": 1,
+       "ci95": [
+        0.3424,
+        1
+       ]
+      },
+      "f1Scored": 0.3333,
+      "unaddressedFlags": 30
+     },
+     "companion": {
+      "addressedPairs": 0,
+      "scoredPairs": 0,
+      "scoredCoverage": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "recallScored": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "recallAllFound": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "precision": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "f1Scored": null,
+      "unaddressedFlags": 0
+     },
+     "investigation": {
+      "addressedPairs": 76,
+      "scoredPairs": 11,
+      "scoredCoverage": {
+       "k": 11,
+       "n": 76,
+       "rate": 0.1447,
+       "ci95": [
+        0.0828,
+        0.2409
+       ]
+      },
+      "recallScored": {
+       "k": 1,
+       "n": 10,
+       "rate": 0.1,
+       "ci95": [
+        0.0179,
+        0.4042
+       ]
+      },
+      "recallAllFound": {
+       "k": 1,
+       "n": 70,
+       "rate": 0.0143,
+       "ci95": [
+        0.0025,
+        0.0766
+       ]
+      },
+      "precision": {
+       "k": 1,
+       "n": 1,
+       "rate": 1,
+       "ci95": [
+        0.2065,
+        1
+       ]
+      },
+      "f1Scored": 0.1818,
+      "unaddressedFlags": 35
+     },
+     "decision": {
+      "addressedPairs": 5,
+      "scoredPairs": 1,
+      "scoredCoverage": {
+       "k": 1,
+       "n": 5,
+       "rate": 0.2,
+       "ci95": [
+        0.0362,
+        0.6245
+       ]
+      },
+      "recallScored": {
+       "k": 0,
+       "n": 1,
+       "rate": 0,
+       "ci95": [
+        0,
+        0.7935
+       ]
+      },
+      "recallAllFound": {
+       "k": 0,
+       "n": 5,
+       "rate": 0,
+       "ci95": [
+        0,
+        0.4345
+       ]
+      },
+      "precision": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "f1Scored": null,
+      "unaddressedFlags": 0
+     },
+     "appeal": {
+      "addressedPairs": 54,
+      "scoredPairs": 27,
+      "scoredCoverage": {
+       "k": 27,
+       "n": 54,
+       "rate": 0.5,
+       "ci95": [
+        0.3711,
+        0.6289
+       ]
+      },
+      "recallScored": {
+       "k": 3,
+       "n": 21,
+       "rate": 0.1429,
+       "ci95": [
+        0.0498,
+        0.3464
+       ]
+      },
+      "recallAllFound": {
+       "k": 3,
+       "n": 42,
+       "rate": 0.0714,
+       "ci95": [
+        0.0246,
+        0.1901
+       ]
+      },
+      "precision": {
+       "k": 3,
+       "n": 3,
+       "rate": 1,
+       "ci95": [
+        0.4385,
+        1
+       ]
+      },
+      "f1Scored": 0.2501,
+      "unaddressedFlags": 25
+     },
+     "independence": {
+      "addressedPairs": 20,
+      "scoredPairs": 2,
+      "scoredCoverage": {
+       "k": 2,
+       "n": 20,
+       "rate": 0.1,
+       "ci95": [
+        0.0279,
+        0.301
+       ]
+      },
+      "recallScored": {
+       "k": 0,
+       "n": 2,
+       "rate": 0,
+       "ci95": [
+        0,
+        0.6576
+       ]
+      },
+      "recallAllFound": {
+       "k": 0,
+       "n": 18,
+       "rate": 0,
+       "ci95": [
+        0,
+        0.1759
+       ]
+      },
+      "precision": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "f1Scored": null,
+      "unaddressedFlags": 11
+     },
+     "grievance": {
+      "addressedPairs": 31,
+      "scoredPairs": 3,
+      "scoredCoverage": {
+       "k": 3,
+       "n": 31,
+       "rate": 0.0968,
+       "ci95": [
+        0.0335,
+        0.249
+       ]
+      },
+      "recallScored": {
+       "k": 0,
+       "n": 3,
+       "rate": 0,
+       "ci95": [
+        0,
+        0.5615
+       ]
+      },
+      "recallAllFound": {
+       "k": 0,
+       "n": 28,
+       "rate": 0,
+       "ci95": [
+        0,
+        0.1206
+       ]
+      },
+      "precision": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "f1Scored": null,
+      "unaddressedFlags": 6
+     }
+    },
+    "upliftExposure": {
+     "accuracy": {
+      "k": 1818,
+      "n": 2273,
+      "rate": 0.7998,
+      "ci95": [
+       0.7829,
+       0.8158
+      ]
+     },
+     "sensitivity": {
+      "k": 49,
+      "n": 403,
+      "rate": 0.1216,
+      "ci95": [
+       0.0932,
+       0.1571
+      ]
+     },
+     "specificity": {
+      "k": 1769,
+      "n": 1870,
+      "rate": 0.946,
+      "ci95": [
+       0.9348,
+       0.9554
+      ]
+     },
+     "tp": 49,
+     "fp": 101,
+     "tn": 1769,
+     "fn": 354
+    },
+    "bandCalibration": null,
+    "leadTimeWorkingDays": {
+     "n": 3,
+     "median": 0,
+     "p25": 0,
+     "p75": 0
+    },
+    "misses": 283,
+    "unaddressed": 153
+   },
+   "baselineSlaTimer": {
+    "judgments": 2273,
+    "addressedPairs": 330,
+    "scoredPairs": 12,
+    "scoredCoverage": {
+     "k": 12,
+     "n": 330,
+     "rate": 0.0364,
+     "ci95": [
+      0.0209,
+      0.0625
+     ]
+    },
+    "unaddressedFlags": {
+     "count": 1381,
+     "perJudgment": 0.608
+    },
+    "recallScored": {
+     "k": 8,
+     "n": 8,
+     "rate": 1,
+     "ci95": [
+      0.6756,
+      1
+     ]
+    },
+    "recallAllFound": {
+     "k": 8,
+     "n": 290,
+     "rate": 0.0276,
+     "ci95": [
+      0.014,
+      0.0535
+     ]
+    },
+    "precision": {
+     "k": 8,
+     "n": 12,
+     "rate": 0.6667,
+     "ci95": [
+      0.3906,
+      0.8619
+     ]
+    },
+    "f1Scored": 0.8,
+    "perFamily": {
+     "notice": {
+      "addressedPairs": 99,
+      "scoredPairs": 0,
+      "scoredCoverage": {
+       "k": 0,
+       "n": 99,
+       "rate": 0,
+       "ci95": [
+        0,
+        0.0374
+       ]
+      },
+      "recallScored": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "recallAllFound": {
+       "k": 0,
+       "n": 86,
+       "rate": 0,
+       "ci95": [
+        0,
+        0.0428
+       ]
+      },
+      "precision": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "f1Scored": null,
+      "unaddressedFlags": 0
+     },
+     "hearing": {
+      "addressedPairs": 45,
+      "scoredPairs": 9,
+      "scoredCoverage": {
+       "k": 9,
+       "n": 45,
+       "rate": 0.2,
+       "ci95": [
+        0.109,
+        0.3382
+       ]
+      },
+      "recallScored": {
+       "k": 6,
+       "n": 6,
+       "rate": 1,
+       "ci95": [
+        0.6097,
+        1
+       ]
+      },
+      "recallAllFound": {
+       "k": 6,
+       "n": 41,
+       "rate": 0.1463,
+       "ci95": [
+        0.0688,
+        0.2844
+       ]
+      },
+      "precision": {
+       "k": 6,
+       "n": 9,
+       "rate": 0.6667,
+       "ci95": [
+        0.3542,
+        0.8794
+       ]
+      },
+      "f1Scored": 0.8,
+      "unaddressedFlags": 732
+     },
+     "companion": {
+      "addressedPairs": 0,
+      "scoredPairs": 0,
+      "scoredCoverage": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "recallScored": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "recallAllFound": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "precision": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "f1Scored": null,
+      "unaddressedFlags": 0
+     },
+     "investigation": {
+      "addressedPairs": 76,
+      "scoredPairs": 0,
+      "scoredCoverage": {
+       "k": 0,
+       "n": 76,
+       "rate": 0,
+       "ci95": [
+        0,
+        0.0481
+       ]
+      },
+      "recallScored": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "recallAllFound": {
+       "k": 0,
+       "n": 70,
+       "rate": 0,
+       "ci95": [
+        0,
+        0.052
+       ]
+      },
+      "precision": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "f1Scored": null,
+      "unaddressedFlags": 0
+     },
+     "decision": {
+      "addressedPairs": 5,
+      "scoredPairs": 0,
+      "scoredCoverage": {
+       "k": 0,
+       "n": 5,
+       "rate": 0,
+       "ci95": [
+        0,
+        0.4345
+       ]
+      },
+      "recallScored": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "recallAllFound": {
+       "k": 0,
+       "n": 5,
+       "rate": 0,
+       "ci95": [
+        0,
+        0.4345
+       ]
+      },
+      "precision": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "f1Scored": null,
+      "unaddressedFlags": 0
+     },
+     "appeal": {
+      "addressedPairs": 54,
+      "scoredPairs": 3,
+      "scoredCoverage": {
+       "k": 3,
+       "n": 54,
+       "rate": 0.0556,
+       "ci95": [
+        0.0191,
+        0.1511
+       ]
+      },
+      "recallScored": {
+       "k": 2,
+       "n": 2,
+       "rate": 1,
+       "ci95": [
+        0.3424,
+        1
+       ]
+      },
+      "recallAllFound": {
+       "k": 2,
+       "n": 42,
+       "rate": 0.0476,
+       "ci95": [
+        0.0132,
+        0.1579
+       ]
+      },
+      "precision": {
+       "k": 2,
+       "n": 3,
+       "rate": 0.6667,
+       "ci95": [
+        0.2077,
+        0.9385
+       ]
+      },
+      "f1Scored": 0.8,
+      "unaddressedFlags": 461
+     },
+     "independence": {
+      "addressedPairs": 20,
+      "scoredPairs": 0,
+      "scoredCoverage": {
+       "k": 0,
+       "n": 20,
+       "rate": 0,
+       "ci95": [
+        0,
+        0.1611
+       ]
+      },
+      "recallScored": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "recallAllFound": {
+       "k": 0,
+       "n": 18,
+       "rate": 0,
+       "ci95": [
+        0,
+        0.1759
+       ]
+      },
+      "precision": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "f1Scored": null,
+      "unaddressedFlags": 0
+     },
+     "grievance": {
+      "addressedPairs": 31,
+      "scoredPairs": 0,
+      "scoredCoverage": {
+       "k": 0,
+       "n": 31,
+       "rate": 0,
+       "ci95": [
+        0,
+        0.1103
+       ]
+      },
+      "recallScored": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "recallAllFound": {
+       "k": 0,
+       "n": 28,
+       "rate": 0,
+       "ci95": [
+        0,
+        0.1206
+       ]
+      },
+      "precision": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "f1Scored": null,
+      "unaddressedFlags": 188
+     }
+    },
+    "upliftExposure": {
+     "accuracy": {
+      "k": 1063,
+      "n": 2273,
+      "rate": 0.4677,
+      "ci95": [
+       0.4472,
+       0.4882
+      ]
+     },
+     "sensitivity": {
+      "k": 104,
+      "n": 403,
+      "rate": 0.2581,
+      "ci95": [
+       0.2178,
+       0.3029
+      ]
+     },
+     "specificity": {
+      "k": 959,
+      "n": 1870,
+      "rate": 0.5128,
+      "ci95": [
+       0.4902,
+       0.5354
+      ]
+     },
+     "tp": 104,
+     "fp": 911,
+     "tn": 959,
+     "fn": 299
+    },
+    "bandCalibration": null,
+    "leadTimeWorkingDays": {
+     "n": 0,
+     "median": null,
+     "p25": null,
+     "p75": null
+    }
+   },
+   "baselineKeyword": {
+    "judgments": 2273,
+    "addressedPairs": 330,
+    "scoredPairs": 203,
+    "scoredCoverage": {
+     "k": 203,
+     "n": 330,
+     "rate": 0.6152,
+     "ci95": [
+      0.5616,
+      0.666
+     ]
+    },
+    "unaddressedFlags": {
+     "count": 11246,
+     "perJudgment": 4.948
+    },
+    "recallScored": {
+     "k": 179,
+     "n": 179,
+     "rate": 1,
+     "ci95": [
+      0.979,
+      1
+     ]
+    },
+    "recallAllFound": {
+     "k": 179,
+     "n": 290,
+     "rate": 0.6172,
+     "ci95": [
+      0.5601,
+      0.6713
+     ]
+    },
+    "precision": {
+     "k": 179,
+     "n": 203,
+     "rate": 0.8818,
+     "ci95": [
+      0.8301,
+      0.9193
+     ]
+    },
+    "f1Scored": 0.9372,
+    "perFamily": {
+     "notice": {
+      "addressedPairs": 99,
+      "scoredPairs": 76,
+      "scoredCoverage": {
+       "k": 76,
+       "n": 99,
+       "rate": 0.7677,
+       "ci95": [
+        0.6754,
+        0.8399
+       ]
+      },
+      "recallScored": {
+       "k": 68,
+       "n": 68,
+       "rate": 1,
+       "ci95": [
+        0.9465,
+        1
+       ]
+      },
+      "recallAllFound": {
+       "k": 68,
+       "n": 86,
+       "rate": 0.7907,
+       "ci95": [
+        0.6932,
+        0.8633
+       ]
+      },
+      "precision": {
+       "k": 68,
+       "n": 76,
+       "rate": 0.8947,
+       "ci95": [
+        0.8058,
+        0.9457
+       ]
+      },
+      "f1Scored": 0.9444,
+      "unaddressedFlags": 5122
+     },
+     "hearing": {
+      "addressedPairs": 45,
+      "scoredPairs": 37,
+      "scoredCoverage": {
+       "k": 37,
+       "n": 45,
+       "rate": 0.8222,
+       "ci95": [
+        0.6867,
+        0.9071
+       ]
+      },
+      "recallScored": {
+       "k": 33,
+       "n": 33,
+       "rate": 1,
+       "ci95": [
+        0.8957,
+        1
+       ]
+      },
+      "recallAllFound": {
+       "k": 33,
+       "n": 41,
+       "rate": 0.8049,
+       "ci95": [
+        0.6599,
+        0.8977
+       ]
+      },
+      "precision": {
+       "k": 33,
+       "n": 37,
+       "rate": 0.8919,
+       "ci95": [
+        0.7529,
+        0.9571
+       ]
+      },
+      "f1Scored": 0.9429,
+      "unaddressedFlags": 2002
+     },
+     "companion": {
+      "addressedPairs": 0,
+      "scoredPairs": 0,
+      "scoredCoverage": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "recallScored": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "recallAllFound": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "precision": {
+       "k": 0,
+       "n": 0,
+       "rate": null,
+       "ci95": null
+      },
+      "f1Scored": null,
+      "unaddressedFlags": 36
+     },
+     "investigation": {
+      "addressedPairs": 76,
+      "scoredPairs": 44,
+      "scoredCoverage": {
+       "k": 44,
+       "n": 76,
+       "rate": 0.5789,
+       "ci95": [
+        0.4668,
+        0.6835
+       ]
+      },
+      "recallScored": {
+       "k": 41,
+       "n": 41,
+       "rate": 1,
+       "ci95": [
+        0.9143,
+        1
+       ]
+      },
+      "recallAllFound": {
+       "k": 41,
+       "n": 70,
+       "rate": 0.5857,
+       "ci95": [
+        0.4688,
+        0.6937
+       ]
+      },
+      "precision": {
+       "k": 41,
+       "n": 44,
+       "rate": 0.9318,
+       "ci95": [
+        0.8177,
+        0.9765
+       ]
+      },
+      "f1Scored": 0.9647,
+      "unaddressedFlags": 1404
+     },
+     "decision": {
+      "addressedPairs": 5,
+      "scoredPairs": 1,
+      "scoredCoverage": {
+       "k": 1,
+       "n": 5,
+       "rate": 0.2,
+       "ci95": [
+        0.0362,
+        0.6245
+       ]
+      },
+      "recallScored": {
+       "k": 1,
+       "n": 1,
+       "rate": 1,
+       "ci95": [
+        0.2065,
+        1
+       ]
+      },
+      "recallAllFound": {
+       "k": 1,
+       "n": 5,
+       "rate": 0.2,
+       "ci95": [
+        0.0362,
+        0.6245
+       ]
+      },
+      "precision": {
+       "k": 1,
+       "n": 1,
+       "rate": 1,
+       "ci95": [
+        0.2065,
+        1
+       ]
+      },
+      "f1Scored": 1,
+      "unaddressedFlags": 54
+     },
+     "appeal": {
+      "addressedPairs": 54,
+      "scoredPairs": 34,
+      "scoredCoverage": {
+       "k": 34,
+       "n": 54,
+       "rate": 0.6296,
+       "ci95": [
+        0.4963,
+        0.7458
+       ]
+      },
+      "recallScored": {
+       "k": 25,
+       "n": 25,
+       "rate": 1,
+       "ci95": [
+        0.8668,
+        1
+       ]
+      },
+      "recallAllFound": {
+       "k": 25,
+       "n": 42,
+       "rate": 0.5952,
+       "ci95": [
+        0.4449,
+        0.7296
+       ]
+      },
+      "precision": {
+       "k": 25,
+       "n": 34,
+       "rate": 0.7353,
+       "ci95": [
+        0.5688,
+        0.854
+       ]
+      },
+      "f1Scored": 0.8475,
+      "unaddressedFlags": 1642
+     },
+     "independence": {
+      "addressedPairs": 20,
+      "scoredPairs": 3,
+      "scoredCoverage": {
+       "k": 3,
+       "n": 20,
+       "rate": 0.15,
+       "ci95": [
+        0.0524,
+        0.3604
+       ]
+      },
+      "recallScored": {
+       "k": 3,
+       "n": 3,
+       "rate": 1,
+       "ci95": [
+        0.4385,
+        1
+       ]
+      },
+      "recallAllFound": {
+       "k": 3,
+       "n": 18,
+       "rate": 0.1667,
+       "ci95": [
+        0.0584,
+        0.3922
+       ]
+      },
+      "precision": {
+       "k": 3,
+       "n": 3,
+       "rate": 1,
+       "ci95": [
+        0.4385,
+        1
+       ]
+      },
+      "f1Scored": 1,
+      "unaddressedFlags": 241
+     },
+     "grievance": {
+      "addressedPairs": 31,
+      "scoredPairs": 8,
+      "scoredCoverage": {
+       "k": 8,
+       "n": 31,
+       "rate": 0.2581,
+       "ci95": [
+        0.137,
+        0.4325
+       ]
+      },
+      "recallScored": {
+       "k": 8,
+       "n": 8,
+       "rate": 1,
+       "ci95": [
+        0.6756,
+        1
+       ]
+      },
+      "recallAllFound": {
+       "k": 8,
+       "n": 28,
+       "rate": 0.2857,
+       "ci95": [
+        0.1525,
+        0.4706
+       ]
+      },
+      "precision": {
+       "k": 8,
+       "n": 8,
+       "rate": 1,
+       "ci95": [
+        0.6756,
+        1
+       ]
+      },
+      "f1Scored": 1,
+      "unaddressedFlags": 745
+     }
+    },
+    "upliftExposure": {
+     "accuracy": {
+      "k": 404,
+      "n": 2273,
+      "rate": 0.1777,
+      "ci95": [
+       0.1626,
+       0.194
+      ]
+     },
+     "sensitivity": {
+      "k": 392,
+      "n": 403,
+      "rate": 0.9727,
+      "ci95": [
+       0.9518,
+       0.9847
+      ]
+     },
+     "specificity": {
+      "k": 12,
+      "n": 1870,
+      "rate": 0.0064,
+      "ci95": [
+       0.0037,
+       0.0112
+      ]
+     },
+     "tp": 392,
+     "fp": 1858,
+     "tn": 12,
+     "fn": 11
+    },
+    "bandCalibration": null,
+    "leadTimeWorkingDays": {
+     "n": 0,
+     "median": null,
+     "p25": null,
+     "p75": null
+    }
+   }
+  }
+ }
+}

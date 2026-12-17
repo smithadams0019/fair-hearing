@@ -1,6 +1,6 @@
 """Corpus bands for the uplift meter, from the TRAINING split only -> src/engine/corpusStats.json.
 
-Per 2015 Code rule id: the training judgments whose tribunal found that failure (gold label rules-v1, with its
+Per 2015 Code rule id: the training judgments whose tribunal found that failure (gold labels from the rule-based labeller, with its
 verified quote), how many of them had an uplift applied, and the 25th / 50th / 75th percentiles of the applied
 percentage (linear interpolation, as numpy's default). Real counts only; a rule with no judgment gets no entry.
 """
