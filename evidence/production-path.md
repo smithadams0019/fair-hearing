@@ -14,3 +14,13 @@ production version (3.2.0) installed from the shared installation link and no de
 
 The site had earlier carried a development install whose guard was still on the HR workflow. Opening a case now removes a
 guard left by another environment before adding this install's own, so step 3 returns only Fair Hearing's refusal.
+
+Continued on the same install, 01:16 to 01:19 GMT:
+
+5. FAIRH-20's Procedure panel: Blocked, "There's no written invitation on record." Record the invitation (Save) → "No meeting
+   has been held yet, so there can't be a decision." Record the meeting → "The dismissal letter doesn't tell the employee they
+   can appeal." Record the right of appeal: Save does nothing until the statement "The outcome letter gave the reasons and told
+   the employee they can appeal, how and by when." is ticked; ticked, it saves and the panel reads "Nothing is due right now".
+6. The same move to Outcome Determination: **HTTP 204**, status Outcome Determination.
+7. FAIRH-21 (replay of 1601699/2018, opened from Learn from tribunal cases), Choose myself as appeal manager: "This appeal needs
+   someone who wasn't involved. You carried out the investigation on Tue 24 Nov, so you shouldn't hear the appeal."
