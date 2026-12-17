@@ -75,6 +75,8 @@
 }
 .label {
   font: var(--ds-font-body-small, 400 12px/16px ui-sans-serif, sans-serif);
+  font-size: 13px;
+  line-height: 18px;
   color: var(--fh-subtle);
   white-space: nowrap;
   padding: 0 2px;
@@ -91,8 +93,13 @@
   color: var(--fh-danger);
 }
 .date {
-  font: var(--ds-font-body-small, 400 11px/14px ui-sans-serif, sans-serif);
+  font: var(--ds-font-body-small, 400 12px/16px ui-sans-serif, sans-serif);
   color: var(--fh-subtle);
+  white-space: nowrap;
+}
+.early {
+  color: var(--fh-warning);
+  font-weight: 600;
 }
 .large {
   --dot: 32px;

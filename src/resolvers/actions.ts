@@ -52,8 +52,11 @@ export async function nextStep(payload: ActionPayload): Promise<string> {
   try {
     const { stored } = await caseFor(str(payload, 'issueKey'));
     const e = evaluateTransition(stored.facts, 'close', londonToday()).evaluation;
-    const when = e.nextDate ? ` Date: ${formatDay(e.nextDate)}.` : '';
-    return `${e.statusLabel}. ${e.nextAction ?? 'No step is due.'}${when} Rule set: ${getRuleSet(stored.facts.ruleSetId).instrument}.`;
+    const when = e.nextDate ? ` Date to keep for that step: ${formatDay(e.nextDate)}.` : '';
+    // the steps already on record, each with its own date, so an answer never has to guess when something happened
+    const done = e.stations.filter((x) => x.state === 'done' && x.on).map((x) => `${x.label} ${formatDay(x.on as string)}`);
+    const record = done.length ? ` Steps on record: ${done.join('; ')}.` : ' No steps are on record yet.';
+    return `${e.statusLabel}. ${e.nextAction ?? 'No step is due.'}${when}${record} Rule set: ${getRuleSet(stored.facts.ruleSetId).instrument}.`;
   } catch (err) {
     return fail(err);
   }

@@ -12,6 +12,7 @@ import type { Nation, Rule, RuleSet, StationId } from '../../engine/types';
 import { verifyChain, type AuditEntry, type ChainCheck } from '../../engine/auditChain';
 import { call } from '../bridge';
 import { download, verifyPage } from '../verifyExport';
+import { wordDiff } from '../wordDiff';
 import styles from './RuleBook.module.css';
 
 /** Settings: the one choice an admin makes, what Fair Hearing checks, and the tamper-evident record. */
@@ -122,7 +123,8 @@ function Checks({ set, compareTo }: { set: RuleSet; compareTo?: RuleSet }) {
   const row = (r: Rule) => {
     const key = r.id;
     const isNew = compareTo && !r.sameAs;
-    const changed = compareTo && r.sameAs && compareTo.rules.find((x) => x.id === r.sameAs?.[compareTo.ruleSetId])?.citation.quote !== r.citation.quote;
+    const before = compareTo && r.sameAs ? compareTo.rules.find((x) => x.id === r.sameAs?.[compareTo.ruleSetId])?.citation.quote : undefined;
+    const changed = Boolean(compareTo && r.sameAs && before !== r.citation.quote);
     return (
       <li key={key} className={styles.rule}>
         <button type="button" className={styles.ruleRow} aria-expanded={open === key} onClick={() => setOpen(open === key ? null : key)}>
@@ -143,7 +145,20 @@ function Checks({ set, compareTo }: { set: RuleSet; compareTo?: RuleSet }) {
         </button>
         {open === key ? (
           <div className={styles.source}>
-            <blockquote>{r.citation.quote}</blockquote>
+            {changed && before ? (
+              <>
+                <p className={styles.diffKey}>
+                  Changes from 2015: <del>struck out</del> words are gone, <ins>marked</ins> words are new.
+                </p>
+                <blockquote className={styles.diff}>
+                  {wordDiff(before, r.citation.quote).map((p, i) =>
+                    p.kind === 'same' ? <span key={i}>{p.text} </span> : p.kind === 'gone' ? <del key={i}>{p.text} </del> : <ins key={i}>{p.text} </ins>,
+                  )}
+                </blockquote>
+              </>
+            ) : (
+              <blockquote>{r.citation.quote}</blockquote>
+            )}
             <p>
               <a href={r.citation.url} target="_blank" rel="noreferrer">
                 {r.citation.instrument}
@@ -303,7 +318,6 @@ function Record() {
                 <th scope="col">When</th>
                 {chosen ? null : <th scope="col">Case</th>}
                 <th scope="col">What</th>
-                <th scope="col">Fingerprint</th>
               </tr>
             </thead>
             <tbody>
@@ -312,7 +326,6 @@ function Record() {
                   <td>{new Date(e.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</td>
                   {chosen ? null : <td>{keyOf.get(e.issueId) ?? '—'}</td>}
                   <td>{describe(e)}</td>
-                  <td className={styles.hash}>{e.sha256.slice(0, 12)}</td>
                 </tr>
               ))}
             </tbody>

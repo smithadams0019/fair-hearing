@@ -1,0 +1,4049 @@
+{
+ "training/masked": {
+  "misses": [
+   {
+    "judgmentId": "00527306d6d6",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "009b6f71dc1a",
+    "ruleId": "DG2015-appeal-delay",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "02124c642f84",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "02124c642f84",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "0355f903fce4",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "0666708db58d",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "0666708db58d",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "068100d9af51",
+    "ruleId": "DG2015-decision-writing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "068100d9af51",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "068100d9af51",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "068100d9af51",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "068100d9af51",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "07549e973ae8",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "07a22c7f655f",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "0887819ffd1a",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "0887819ffd1a",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "0bad651f1a4c",
+    "ruleId": "DG2015-evidence",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "0c7050c83e27",
+    "ruleId": "DG2015-g-decision",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "0c7050c83e27",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "0cbd0a981240",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "0df3371e1867",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "10b9c4e466cf",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "16111d2f5f78",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "163d2eabe415",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "16f5fe7edb8f",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "16f5fe7edb8f",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "16f5fe7edb8f",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "1735ad337ed0",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "1b246aed1bd4",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "1bfd47188865",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "1f82f7fdf230",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "22fb7b194e20",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "22fb7b194e20",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "24cdb345de4a",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "24cdb345de4a",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "24cdb345de4a",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "26cabb6d511f",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "26cabb6d511f",
+    "ruleId": "DG2015-decision-writing",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "26cabb6d511f",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "26cabb6d511f",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "26cabb6d511f",
+    "ruleId": "DG2015-separate-investigator",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "26cabb6d511f",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "27254f9062ed",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "27254f9062ed",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "27254f9062ed",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "27254f9062ed",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "2982a2b2dbb5",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "29e347eb2946",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "2afd7568ec49",
+    "ruleId": "DG2015-separate-investigator",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "2afd7568ec49",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "2b086eebd98c",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "2b0b56aaf79a",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "2b0b56aaf79a",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "2b0b56aaf79a",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "2b0b56aaf79a",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "2b0b56aaf79a",
+    "ruleId": "DG2015-separate-investigator",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "2b0b56aaf79a",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "2c70711cfb32",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "2c70711cfb32",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "2cd50aeb1b7a",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "2cd50aeb1b7a",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "315bc04b9cf4",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "332aaacf1cc7",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "332aaacf1cc7",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "35afa54af625",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "363b729c61f4",
+    "ruleId": "DG2015-evidence",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "363b729c61f4",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "3711427d7dfc",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "3711427d7dfc",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "387aa1165528",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "395830207b23",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "395830207b23",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "3bddba74d6b0",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "3bddba74d6b0",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "3bddba74d6b0",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "438801a54130",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "43d62b89d335",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "43db2838bc2f",
+    "ruleId": "DG2015-separate-investigator",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "44e2bb48d994",
+    "ruleId": "DG2015-g-decision",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "472d3d13b196",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "48df4c2a5064",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "4b18fd4de962",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "4b18fd4de962",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "4e17749b8301",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "5219d77bdf89",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "524eba060fed",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "524eba060fed",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "524eba060fed",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "524eba060fed",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "54121986368c",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "54ac1e256e61",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "5538ef64aec1",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "5679b8a92b21",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "5679b8a92b21",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "575c29a56453",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "58158bdbf822",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "58dc4b3031e5",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "5a834ece6be1",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "5b675126e295",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "5dd434bc3c90",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "5edbaca69f01",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "605c05e67044",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "60ad83045662",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "610a2e041060",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "610a2e041060",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "620c6036e9f0",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "620c6036e9f0",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "623c0e8b02d3",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "6263dc63f634",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "639bd54b526b",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "63ac05a66b46",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "69585052216e",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "6bae58b16832",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "6c5fce6d4d14",
+    "ruleId": "DG2015-appeal-delay",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "6c5fce6d4d14",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "6ead995a0110",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "6ead995a0110",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "6effb080c2f7",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "7133ab60a760",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "7133ab60a760",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "71fc1f078757",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "71fc1f078757",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "71fc1f078757",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "71fc1f078757",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "74546123898e",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "7565b2bb9884",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "76038a2ddf10",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "76038a2ddf10",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "76038a2ddf10",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "77a5e2c325e1",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "77a5e2c325e1",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "77a5e2c325e1",
+    "ruleId": "DG2015-separate-investigator",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "7b4c999ed8c8",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "7b4c999ed8c8",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "7b4c999ed8c8",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "7ba153f95725",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "7bfac4c97a74",
+    "ruleId": "DG2015-g-appeal-independent",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "7ccee71035d6",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "7f058e269717",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "7fb5b9102d1f",
+    "ruleId": "DG2015-appeal-delay",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "81b36fc6bc9b",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "81b36fc6bc9b",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "81b36fc6bc9b",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "8439eac1dabe",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "8450bdef1a7b",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "8450bdef1a7b",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "849c6bbf6845",
+    "ruleId": "DG2015-decision-writing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "8607bf258e02",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "864fb6c1b825",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "864fb6c1b825",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "864fb6c1b825",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "864fb6c1b825",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "864fb6c1b825",
+    "ruleId": "DG2015-separate-investigator",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "864fb6c1b825",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "86853b763894",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "8a0600804fc0",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "8a0600804fc0",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "8a0600804fc0",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "8a0600804fc0",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "8cc9c5400c6c",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "8cc9c5400c6c",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "90878b5d2e0a",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "90fed19cb276",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "918fb3c23911",
+    "ruleId": "DG2015-decision-writing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "91cc8d373aec",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "91cc8d373aec",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "91cc8d373aec",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "92069ae0df13",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "92069ae0df13",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "92069ae0df13",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "924d7666e3e2",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "9269aa1f2333",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "93a163005e25",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "95899a669b44",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "95af0be8c88e",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "95af0be8c88e",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "980aecd9c0c3",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "98cd73a2c627",
+    "ruleId": "DG2015-evidence",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "98cd73a2c627",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "996d5db586c2",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "9c539f49c34a",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "9cc6ba6b8a1e",
+    "ruleId": "DG2015-separate-investigator",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "9fdf58f1e6ce",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "a1cf202b4428",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "a256ad0227ae",
+    "ruleId": "DG2015-g-decision",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "a375cb6e3352",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "a859fc7fec0e",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "a859fc7fec0e",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "a982b47dbc27",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "a982b47dbc27",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "a982b47dbc27",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "a982b47dbc27",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "a9aefb36409e",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "aaebabb179ce",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "ab1d4ba68976",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "ab1d4ba68976",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "ab1d4ba68976",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "ab1d4ba68976",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "acb4fa810c4a",
+    "ruleId": "DG2015-evidence",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "acb4fa810c4a",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "acb4fa810c4a",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "afca8b760a9f",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "b1f362bb8d07",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "b3074e16c8eb",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "b316122cce13",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "b3316f60b8b9",
+    "ruleId": "DG2015-g-decision",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "b3316f60b8b9",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "b413fad27e15",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "b4ba413f232a",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "b5a632ca6c50",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "b5a632ca6c50",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "b5a632ca6c50",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "b62a6bd7f0e2",
+    "ruleId": "DG2015-g-decision",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "b80e20fdb6df",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "b83cec47f4bd",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "b8594d7b4035",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "b965c84c71be",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "b965c84c71be",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "ba1e9e53afc3",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "ba1e9e53afc3",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "bafdfd00a41d",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "bafdfd00a41d",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "bb4098cce1c6",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "bd952a456f66",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "bd952a456f66",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "be9e90372421",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "bf4f17d8db4f",
+    "ruleId": "DG2015-g-decision",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "c0700f07c25c",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "c1f8a15163dc",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "c26c04a4e39f",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "c3e2aad5eb7a",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "c3f6bbaa3a53",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "c56f39e811be",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "c610130cd50f",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "c61eae4e605b",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "c8168bf1cb76",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "c81ab9f869eb",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "c82d0e4f7151",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "c82d0e4f7151",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "cbd9df03e86d",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "ce05e9707ed1",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "cf0f74bac3a3",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "d09c8e1afc2a",
+    "ruleId": "DG2015-appeal-delay",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "d2224273fc0c",
+    "ruleId": "DG2015-decision-writing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "d2224273fc0c",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "d3e23d29e135",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "d3e23d29e135",
+    "ruleId": "DG2015-separate-investigator",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "d42f43be546b",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "d4ba7fdd6c3c",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "d682bda0cfc9",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "d9f339b9a8ac",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "dc5a61535f69",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "dd7cf3d5afcf",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "df2fd6b58a24",
+    "ruleId": "DG2015-g-decision",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "e1530e7fe04b",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "e199de4addbc",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "e371266c7288",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "e7eb94b8a974",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "e7eb94b8a974",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "e9591c93c9e1",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "e967c384a4c4",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "ea4412a10b7f",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "ea4412a10b7f",
+    "ruleId": "DG2015-evidence",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "ea4412a10b7f",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "eaec8d29a03c",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "ec79ed7cef4d",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "edd4f2323c5f",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "f493251e2fda",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "f493251e2fda",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "f493251e2fda",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "f54adb8c1e1f",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "f54adb8c1e1f",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "f70c49f7e65f",
+    "ruleId": "DG2015-appeal-delay",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "f70c49f7e65f",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "f77c5b9c53eb",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "f9983dba91b0",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "f9983dba91b0",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "fa23139ef70a",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "fa23139ef70a",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "fc48d6c2d6c0",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "fc48d6c2d6c0",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "fcfd7a85483e",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "fe739bfd566e",
+    "ruleId": "DG2015-separate-investigator",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "ff02107ba8cf",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   }
+  ],
+  "unaddressed": [
+   {
+    "judgmentId": "00b1f0ecd050",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "015e1d4765e5",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "01e6e9b37b11",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "028d18104d8e",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "0547d709ad7e",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "0666708db58d",
+    "ruleId": "DG2015-evidence"
+   },
+   {
+    "judgmentId": "075d4ad6af4b",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "07cdc952c3f4",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "09103fdf1cf6",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "0aca31c82e25",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "0d80970c3ee7",
+    "ruleId": "DG2015-appeal-independent"
+   },
+   {
+    "judgmentId": "0f7509b21b81",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "11c45819e58e",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "1273efe695cf",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "153ae82aa2e6",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "16111d2f5f78",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "163d2eabe415",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "167d0d826c44",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "16bec5fd68b6",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "17d8f7bda871",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "19a09df8d552",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "1af392744f4a",
+    "ruleId": "DG2015-appeal-independent"
+   },
+   {
+    "judgmentId": "1f80a660ab64",
+    "ruleId": "DG2015-written-notice"
+   },
+   {
+    "judgmentId": "20c4531948e7",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "218a6a7595ea",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "223b8a2ce855",
+    "ruleId": "DG2015-written-notice"
+   },
+   {
+    "judgmentId": "225f001e09bf",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "22b91985807d",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "23a6e0fe71cb",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "281271983f20",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "2982a2b2dbb5",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "2aac3a98513d",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "2c6c04e65015",
+    "ruleId": "DG2015-appeal-independent"
+   },
+   {
+    "judgmentId": "2da1bb577871",
+    "ruleId": "DG2015-appeal-independent"
+   },
+   {
+    "judgmentId": "2df1f4c56f0b",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "2e2b66bb8e33",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "30119b812e36",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "308cdbd175f2",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "308cdbd175f2",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "331d3c6e2b20",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "33ed70697684",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "35afa54af625",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "36b662bc8e96",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "371658929c70",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "3750b93c2b06",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "39aaccf32d38",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "43bba437506c",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "43f34374d36e",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "45497f497c91",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "48c96381b07c",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "4c672684b769",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "4d56496967f8",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "5028f99745e8",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "50470f7a1f36",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "515b3f5228fd",
+    "ruleId": "DG2015-written-notice"
+   },
+   {
+    "judgmentId": "5219d77bdf89",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "5375b6bb43b6",
+    "ruleId": "DG2015-evidence"
+   },
+   {
+    "judgmentId": "54ac1e256e61",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "5a834ece6be1",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "5b030f0dda57",
+    "ruleId": "DG2015-written-notice"
+   },
+   {
+    "judgmentId": "5b030f0dda57",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "5b1be7c17bd3",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "5b8eeb00f85e",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "5c84bef99dd9",
+    "ruleId": "DG2015-written-notice"
+   },
+   {
+    "judgmentId": "5cafcb1d5893",
+    "ruleId": "DG2015-written-notice"
+   },
+   {
+    "judgmentId": "608210478ac7",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "61468a795c9e",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "636794c2835b",
+    "ruleId": "DG2015-appeal-independent"
+   },
+   {
+    "judgmentId": "652d08a371de",
+    "ruleId": "DG2015-evidence"
+   },
+   {
+    "judgmentId": "652d08a371de",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "65db1ed110e1",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "69770b5fa46e",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "6b5590ed2016",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "6b5590ed2016",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "6b5b2789bff0",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "6bae58b16832",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "6bae58b16832",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "6bd9b26918cb",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "6ed02f8fe204",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "6f771f476cb9",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "708507e8f70e",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "7155658dd78e",
+    "ruleId": "DG2015-g-meeting"
+   },
+   {
+    "judgmentId": "752079a6d8c6",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "7534cd51554b",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "75de0ade9190",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "767b09d16d11",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "7c688c8102ea",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "7fa582050e91",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "7fa582050e91",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "7fb5b9102d1f",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "850785eeb086",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "89423b2e5441",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "8a451a9c5c10",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "8a451a9c5c10",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "8c495fb76852",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "8e9bdbabb942",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "8fcab2782611",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "910debd7eff4",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "93671b4f72d3",
+    "ruleId": "DG2015-g-meeting"
+   },
+   {
+    "judgmentId": "93dd1b76ee32",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "9518faf02717",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "97d901a6b514",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "991728b24d55",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "9dbd75cb4a83",
+    "ruleId": "DG2015-separate-investigator"
+   },
+   {
+    "judgmentId": "9dbd75cb4a83",
+    "ruleId": "DG2015-appeal-independent"
+   },
+   {
+    "judgmentId": "a3cb75967c62",
+    "ruleId": "DG2015-appeal-independent"
+   },
+   {
+    "judgmentId": "a4b78288f479",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "a6a5ab0beb4a",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "ad1faba73fa9",
+    "ruleId": "DG2015-appeal-independent"
+   },
+   {
+    "judgmentId": "adc3f72c1051",
+    "ruleId": "DG2015-g-meeting"
+   },
+   {
+    "judgmentId": "ae1c41019494",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "b084acb6d7ef",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "b09dbc2bfd5a",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "b2a7af45a832",
+    "ruleId": "DG2015-written-notice"
+   },
+   {
+    "judgmentId": "b8c460773fda",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "bab267bd2a2e",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "bc0509f3f98a",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "bcd8f5ac985b",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "c0700f07c25c",
+    "ruleId": "DG2015-appeal-independent"
+   },
+   {
+    "judgmentId": "c17a1cbd9030",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "c25ef308cf33",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "c84b5d61c90a",
+    "ruleId": "DG2015-appeal-independent"
+   },
+   {
+    "judgmentId": "c92935a9ec08",
+    "ruleId": "DG2015-g-meeting"
+   },
+   {
+    "judgmentId": "d0cdaeceb101",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "d7e2a3bfec8e",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "db9108161ffe",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "e11caeac8f74",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "e11caeac8f74",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "e1530e7fe04b",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "e39656cea62a",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "e79ce7a11b3c",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "ea3dd0d77fd8",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "edbdf10314e6",
+    "ruleId": "DG2015-written-notice"
+   },
+   {
+    "judgmentId": "ee1d75b2927e",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "f0dd976774c2",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "f2e6f650164b",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "f4ed452426dc",
+    "ruleId": "DG2015-written-notice"
+   },
+   {
+    "judgmentId": "f625a42873b5",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "f76f92f0e892",
+    "ruleId": "DG2015-g-meeting"
+   },
+   {
+    "judgmentId": "f8652d7f73b7",
+    "ruleId": "DG2015-appeal-independent"
+   },
+   {
+    "judgmentId": "fac5fd48b50e",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "fadb6fb534d1",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "fb0ce394d199",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "fb462ca5c3e0",
+    "ruleId": "DG2015-g-meeting"
+   },
+   {
+    "judgmentId": "fcec70e83df1",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "ff8bf8abe0f3",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "ffa88ed1f81c",
+    "ruleId": "DG2015-hearing"
+   }
+  ]
+ },
+ "training/unmasked": {
+  "misses": [
+   {
+    "judgmentId": "00527306d6d6",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "009b6f71dc1a",
+    "ruleId": "DG2015-appeal-delay",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "02124c642f84",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "02124c642f84",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "0355f903fce4",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "0666708db58d",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "0666708db58d",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "068100d9af51",
+    "ruleId": "DG2015-decision-writing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "068100d9af51",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "068100d9af51",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "068100d9af51",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "068100d9af51",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "07549e973ae8",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "07a22c7f655f",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "0887819ffd1a",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "0887819ffd1a",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "0bad651f1a4c",
+    "ruleId": "DG2015-evidence",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "0c7050c83e27",
+    "ruleId": "DG2015-g-decision",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "0c7050c83e27",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "0cbd0a981240",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "0df3371e1867",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "10b9c4e466cf",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "16111d2f5f78",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "163d2eabe415",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "16f5fe7edb8f",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "16f5fe7edb8f",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "16f5fe7edb8f",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "1735ad337ed0",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "1b246aed1bd4",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "1bfd47188865",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "1f82f7fdf230",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "22fb7b194e20",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "22fb7b194e20",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "24cdb345de4a",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "24cdb345de4a",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "24cdb345de4a",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "26cabb6d511f",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "26cabb6d511f",
+    "ruleId": "DG2015-decision-writing",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "26cabb6d511f",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "26cabb6d511f",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "26cabb6d511f",
+    "ruleId": "DG2015-separate-investigator",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "26cabb6d511f",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "27254f9062ed",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "27254f9062ed",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "27254f9062ed",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "27254f9062ed",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "2982a2b2dbb5",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "29e347eb2946",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "2afd7568ec49",
+    "ruleId": "DG2015-separate-investigator",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "2afd7568ec49",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "2b086eebd98c",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "2b0b56aaf79a",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "2b0b56aaf79a",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "2b0b56aaf79a",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "2b0b56aaf79a",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "2b0b56aaf79a",
+    "ruleId": "DG2015-separate-investigator",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "2b0b56aaf79a",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "2c70711cfb32",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "2c70711cfb32",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "2cd50aeb1b7a",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "2cd50aeb1b7a",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "315bc04b9cf4",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "332aaacf1cc7",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "332aaacf1cc7",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "35afa54af625",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "363b729c61f4",
+    "ruleId": "DG2015-evidence",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "363b729c61f4",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "3711427d7dfc",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "3711427d7dfc",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "387aa1165528",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "395830207b23",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "395830207b23",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "3bddba74d6b0",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "3bddba74d6b0",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "3bddba74d6b0",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "438801a54130",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "43d62b89d335",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "43db2838bc2f",
+    "ruleId": "DG2015-separate-investigator",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "44e2bb48d994",
+    "ruleId": "DG2015-g-decision",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "472d3d13b196",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "48df4c2a5064",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "4b18fd4de962",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "4b18fd4de962",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "4e17749b8301",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "5219d77bdf89",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "524eba060fed",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "524eba060fed",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "524eba060fed",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "524eba060fed",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "54121986368c",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "54ac1e256e61",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "5538ef64aec1",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "5679b8a92b21",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "5679b8a92b21",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "575c29a56453",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "58158bdbf822",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "58dc4b3031e5",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "5a834ece6be1",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "5b675126e295",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "5dd434bc3c90",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "5edbaca69f01",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "605c05e67044",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "60ad83045662",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "610a2e041060",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "610a2e041060",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "620c6036e9f0",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "620c6036e9f0",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "623c0e8b02d3",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "6263dc63f634",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "639bd54b526b",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "63ac05a66b46",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "69585052216e",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "6bae58b16832",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "6c5fce6d4d14",
+    "ruleId": "DG2015-appeal-delay",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "6c5fce6d4d14",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "6ead995a0110",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "6ead995a0110",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "6effb080c2f7",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "7133ab60a760",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "7133ab60a760",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "71fc1f078757",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "71fc1f078757",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "71fc1f078757",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "71fc1f078757",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "74546123898e",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "7565b2bb9884",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "76038a2ddf10",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "76038a2ddf10",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "76038a2ddf10",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "77a5e2c325e1",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "77a5e2c325e1",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "77a5e2c325e1",
+    "ruleId": "DG2015-separate-investigator",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "7b4c999ed8c8",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "7b4c999ed8c8",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "7b4c999ed8c8",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "7ba153f95725",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "7bfac4c97a74",
+    "ruleId": "DG2015-g-appeal-independent",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "7ccee71035d6",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "7f058e269717",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "7fb5b9102d1f",
+    "ruleId": "DG2015-appeal-delay",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "81b36fc6bc9b",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "81b36fc6bc9b",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "81b36fc6bc9b",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "8439eac1dabe",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "8450bdef1a7b",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "849c6bbf6845",
+    "ruleId": "DG2015-decision-writing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "8607bf258e02",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "864fb6c1b825",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "864fb6c1b825",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "864fb6c1b825",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "864fb6c1b825",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "864fb6c1b825",
+    "ruleId": "DG2015-separate-investigator",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "864fb6c1b825",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "86853b763894",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "8a0600804fc0",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "8a0600804fc0",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "8a0600804fc0",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "8a0600804fc0",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "8cc9c5400c6c",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "8cc9c5400c6c",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "90878b5d2e0a",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "90fed19cb276",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "918fb3c23911",
+    "ruleId": "DG2015-decision-writing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "91cc8d373aec",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "91cc8d373aec",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "91cc8d373aec",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "92069ae0df13",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "92069ae0df13",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "92069ae0df13",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "924d7666e3e2",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "9269aa1f2333",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "93a163005e25",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "95899a669b44",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "95af0be8c88e",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "95af0be8c88e",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "980aecd9c0c3",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "98cd73a2c627",
+    "ruleId": "DG2015-evidence",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "98cd73a2c627",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "996d5db586c2",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "9c539f49c34a",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "9cc6ba6b8a1e",
+    "ruleId": "DG2015-separate-investigator",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "9fdf58f1e6ce",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "a1cf202b4428",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "a256ad0227ae",
+    "ruleId": "DG2015-g-decision",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "a375cb6e3352",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "a859fc7fec0e",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "a859fc7fec0e",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "a982b47dbc27",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "a982b47dbc27",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "a982b47dbc27",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "a982b47dbc27",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "a9aefb36409e",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "aaebabb179ce",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "ab1d4ba68976",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "ab1d4ba68976",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "ab1d4ba68976",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "ab1d4ba68976",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "acb4fa810c4a",
+    "ruleId": "DG2015-evidence",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "acb4fa810c4a",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "acb4fa810c4a",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "afca8b760a9f",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "b1f362bb8d07",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "b3074e16c8eb",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "b316122cce13",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "b3316f60b8b9",
+    "ruleId": "DG2015-g-decision",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "b3316f60b8b9",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "b413fad27e15",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "b4ba413f232a",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "b5a632ca6c50",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "b5a632ca6c50",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "b5a632ca6c50",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "b62a6bd7f0e2",
+    "ruleId": "DG2015-g-decision",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "b80e20fdb6df",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "b83cec47f4bd",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "b8594d7b4035",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "b965c84c71be",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "b965c84c71be",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "ba1e9e53afc3",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "ba1e9e53afc3",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "bafdfd00a41d",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "bafdfd00a41d",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "bb4098cce1c6",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "bd952a456f66",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "bd952a456f66",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "be9e90372421",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "bf4f17d8db4f",
+    "ruleId": "DG2015-g-decision",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "c0700f07c25c",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "c1f8a15163dc",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "c26c04a4e39f",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "c3e2aad5eb7a",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "c3f6bbaa3a53",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "c56f39e811be",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "c610130cd50f",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "c61eae4e605b",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "c8168bf1cb76",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "c81ab9f869eb",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "c82d0e4f7151",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "c82d0e4f7151",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "cbd9df03e86d",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "ce05e9707ed1",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "cf0f74bac3a3",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "d09c8e1afc2a",
+    "ruleId": "DG2015-appeal-delay",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "d2224273fc0c",
+    "ruleId": "DG2015-decision-writing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "d2224273fc0c",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "d3e23d29e135",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "d3e23d29e135",
+    "ruleId": "DG2015-separate-investigator",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "d42f43be546b",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "d4ba7fdd6c3c",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "d682bda0cfc9",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "d9f339b9a8ac",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "dc5a61535f69",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "dd7cf3d5afcf",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "df2fd6b58a24",
+    "ruleId": "DG2015-g-decision",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "e1530e7fe04b",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "e199de4addbc",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "e371266c7288",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "e7eb94b8a974",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "e7eb94b8a974",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "e9591c93c9e1",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "e967c384a4c4",
+    "ruleId": "DG2015-g-meeting",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "ea4412a10b7f",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "ea4412a10b7f",
+    "ruleId": "DG2015-evidence",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "ea4412a10b7f",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "eaec8d29a03c",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "ec79ed7cef4d",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "edd4f2323c5f",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "f493251e2fda",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "f493251e2fda",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "f493251e2fda",
+    "ruleId": "DG2015-written-notice",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "f54adb8c1e1f",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "f54adb8c1e1f",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "f70c49f7e65f",
+    "ruleId": "DG2015-appeal-delay",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "f70c49f7e65f",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "f77c5b9c53eb",
+    "ruleId": "DG2015-hearing",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "f9983dba91b0",
+    "ruleId": "DG2015-investigate",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "f9983dba91b0",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "fa23139ef70a",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "fa23139ef70a",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "fc48d6c2d6c0",
+    "ruleId": "DG2015-appeal-independent",
+    "kind": "missed_met"
+   },
+   {
+    "judgmentId": "fc48d6c2d6c0",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "fcfd7a85483e",
+    "ruleId": "DG2015-dismissal-appeal",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "fe739bfd566e",
+    "ruleId": "DG2015-separate-investigator",
+    "kind": "missed_silent"
+   },
+   {
+    "judgmentId": "ff02107ba8cf",
+    "ruleId": "DG2015-right-accompanied",
+    "kind": "missed_silent"
+   }
+  ],
+  "unaddressed": [
+   {
+    "judgmentId": "00b1f0ecd050",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "015e1d4765e5",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "01e6e9b37b11",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "028d18104d8e",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "0547d709ad7e",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "0666708db58d",
+    "ruleId": "DG2015-evidence"
+   },
+   {
+    "judgmentId": "075d4ad6af4b",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "07cdc952c3f4",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "09103fdf1cf6",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "0aca31c82e25",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "0d80970c3ee7",
+    "ruleId": "DG2015-appeal-independent"
+   },
+   {
+    "judgmentId": "0f7509b21b81",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "10a0a84680cc",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "11c45819e58e",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "1273efe695cf",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "153ae82aa2e6",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "16111d2f5f78",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "163d2eabe415",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "167d0d826c44",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "16bec5fd68b6",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "17d8f7bda871",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "19a09df8d552",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "1af392744f4a",
+    "ruleId": "DG2015-appeal-independent"
+   },
+   {
+    "judgmentId": "1f80a660ab64",
+    "ruleId": "DG2015-written-notice"
+   },
+   {
+    "judgmentId": "20c4531948e7",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "218a6a7595ea",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "223b8a2ce855",
+    "ruleId": "DG2015-written-notice"
+   },
+   {
+    "judgmentId": "225f001e09bf",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "22b91985807d",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "23a6e0fe71cb",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "281271983f20",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "2982a2b2dbb5",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "2aac3a98513d",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "2c6c04e65015",
+    "ruleId": "DG2015-appeal-independent"
+   },
+   {
+    "judgmentId": "2da1bb577871",
+    "ruleId": "DG2015-appeal-independent"
+   },
+   {
+    "judgmentId": "2de3beb73496",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "2df1f4c56f0b",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "2e2b66bb8e33",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "30119b812e36",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "308cdbd175f2",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "308cdbd175f2",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "331d3c6e2b20",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "33ed70697684",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "35afa54af625",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "36b662bc8e96",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "371658929c70",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "3750b93c2b06",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "39aaccf32d38",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "43bba437506c",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "43f34374d36e",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "45497f497c91",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "48c96381b07c",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "4c672684b769",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "4d56496967f8",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "5028f99745e8",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "50470f7a1f36",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "515b3f5228fd",
+    "ruleId": "DG2015-written-notice"
+   },
+   {
+    "judgmentId": "5219d77bdf89",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "5375b6bb43b6",
+    "ruleId": "DG2015-evidence"
+   },
+   {
+    "judgmentId": "54ac1e256e61",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "5a834ece6be1",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "5b030f0dda57",
+    "ruleId": "DG2015-written-notice"
+   },
+   {
+    "judgmentId": "5b030f0dda57",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "5b1be7c17bd3",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "5b8eeb00f85e",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "5c84bef99dd9",
+    "ruleId": "DG2015-written-notice"
+   },
+   {
+    "judgmentId": "5cafcb1d5893",
+    "ruleId": "DG2015-written-notice"
+   },
+   {
+    "judgmentId": "608210478ac7",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "61468a795c9e",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "636794c2835b",
+    "ruleId": "DG2015-appeal-independent"
+   },
+   {
+    "judgmentId": "652d08a371de",
+    "ruleId": "DG2015-evidence"
+   },
+   {
+    "judgmentId": "652d08a371de",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "65db1ed110e1",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "69770b5fa46e",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "6b5590ed2016",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "6b5590ed2016",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "6b5b2789bff0",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "6bae58b16832",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "6bae58b16832",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "6bd9b26918cb",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "6ead995a0110",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "6ed02f8fe204",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "6f771f476cb9",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "700b5fd76731",
+    "ruleId": "DG2015-written-notice"
+   },
+   {
+    "judgmentId": "708507e8f70e",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "7155658dd78e",
+    "ruleId": "DG2015-g-meeting"
+   },
+   {
+    "judgmentId": "752079a6d8c6",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "7534cd51554b",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "75de0ade9190",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "767b09d16d11",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "7c688c8102ea",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "7fa582050e91",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "7fa582050e91",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "7fb5b9102d1f",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "850785eeb086",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "89423b2e5441",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "8a451a9c5c10",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "8a451a9c5c10",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "8c495fb76852",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "8e9bdbabb942",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "8fcab2782611",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "910debd7eff4",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "93671b4f72d3",
+    "ruleId": "DG2015-g-meeting"
+   },
+   {
+    "judgmentId": "93dd1b76ee32",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "9518faf02717",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "97d901a6b514",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "991728b24d55",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "9dbd75cb4a83",
+    "ruleId": "DG2015-separate-investigator"
+   },
+   {
+    "judgmentId": "9dbd75cb4a83",
+    "ruleId": "DG2015-appeal-independent"
+   },
+   {
+    "judgmentId": "a3cb75967c62",
+    "ruleId": "DG2015-appeal-independent"
+   },
+   {
+    "judgmentId": "a4b78288f479",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "a6a5ab0beb4a",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "ad1faba73fa9",
+    "ruleId": "DG2015-appeal-independent"
+   },
+   {
+    "judgmentId": "adc3f72c1051",
+    "ruleId": "DG2015-g-meeting"
+   },
+   {
+    "judgmentId": "ae1c41019494",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "b084acb6d7ef",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "b09dbc2bfd5a",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "b2a7af45a832",
+    "ruleId": "DG2015-written-notice"
+   },
+   {
+    "judgmentId": "b8c460773fda",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "ba69b008b1ca",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "bab267bd2a2e",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "bc0509f3f98a",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "bcd8f5ac985b",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "c0700f07c25c",
+    "ruleId": "DG2015-appeal-independent"
+   },
+   {
+    "judgmentId": "c17a1cbd9030",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "c25ef308cf33",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "c84b5d61c90a",
+    "ruleId": "DG2015-appeal-independent"
+   },
+   {
+    "judgmentId": "c92935a9ec08",
+    "ruleId": "DG2015-g-meeting"
+   },
+   {
+    "judgmentId": "d0cdaeceb101",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "d3483c80720b",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "d7e2a3bfec8e",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "db9108161ffe",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "e11caeac8f74",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "e11caeac8f74",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "e1530e7fe04b",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "e39656cea62a",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "e79ce7a11b3c",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "ea3dd0d77fd8",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "edbdf10314e6",
+    "ruleId": "DG2015-written-notice"
+   },
+   {
+    "judgmentId": "ee1d75b2927e",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "f0dd976774c2",
+    "ruleId": "DG2015-hearing"
+   },
+   {
+    "judgmentId": "f2e6f650164b",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "f4ed452426dc",
+    "ruleId": "DG2015-written-notice"
+   },
+   {
+    "judgmentId": "f625a42873b5",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "f76f92f0e892",
+    "ruleId": "DG2015-g-meeting"
+   },
+   {
+    "judgmentId": "f8652d7f73b7",
+    "ruleId": "DG2015-appeal-independent"
+   },
+   {
+    "judgmentId": "fac5fd48b50e",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "fadb6fb534d1",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "fb0ce394d199",
+    "ruleId": "DG2015-dismissal-appeal"
+   },
+   {
+    "judgmentId": "fb462ca5c3e0",
+    "ruleId": "DG2015-g-meeting"
+   },
+   {
+    "judgmentId": "fcec70e83df1",
+    "ruleId": "DG2015-investigate"
+   },
+   {
+    "judgmentId": "ff8bf8abe0f3",
+    "ruleId": "DG2015-right-accompanied"
+   },
+   {
+    "judgmentId": "ffa88ed1f81c",
+    "ruleId": "DG2015-hearing"
+   }
+  ]
+ }
+}

@@ -16,7 +16,7 @@ import { StatusStamp } from '../components/StatusStamp';
 import { StepList } from '../components/StepList';
 import { Track, type TrackStop } from '../components/Track';
 import { WhyPanel } from '../components/WhyPanel';
-import { nextWords, prepNote, problemFor, stepLabel, warningFor } from '../plainWords';
+import { nextWords, prepNote, problemFor, shortLabel, stepLabel, warningFor } from '../plainWords';
 import { ScoreCard } from './ScoreCard';
 import styles from './Casebook.module.css';
 
@@ -59,6 +59,14 @@ function useOpenCase() {
 }
 
 /** The app's home: the customer's own cases first; published tribunal cases to learn from second. */
+/** Where a case stands on its track, in words: the step it is at, and how far along. */
+function trackWords(stops: TrackStop[]): string {
+  const shown = stops.filter((s) => s.state !== 'not_applicable');
+  const at = shown.findIndex((s) => s.state === 'due' || s.state === 'missed');
+  if (at < 0) return shown.every((s) => s.state === 'done') ? 'Every step done' : '';
+  return `${shortLabel[shown[at]!.id]} · step ${at + 1} of ${shown.length}`;
+}
+
 export function Casebook() {
   const [tab, setTab] = useState(0);
   const openCase = useOpenCase();
@@ -171,11 +179,12 @@ function YourCases({ onTry, trying, onLearn, refresh }: { onTry: () => void; try
             <Track
               stops={(['concern', 'fact_finding', 'written_notice', 'hearing', 'decision', 'appeal_offered', 'appeal_heard', 'appeal_outcome'] as StationId[]).map((id, n) => ({
                 id,
-                state: n < 3 ? 'done' : n === 3 ? 'due' : 'waiting',
+                state: n === 0 ? 'due' : 'waiting',
                 on: null,
               }))}
               showDates={false}
             />
+            <p className={styles.welcomeCaption}>The steps Fair Hearing checks on every disciplinary case, in the Code's order.</p>
           </div>
           <p className={styles.p}>Want to see it first? We can rebuild a published tribunal case in a new HR space on this site.</p>
           <div className={styles.actions}>
@@ -226,6 +235,7 @@ function YourCases({ onTry, trying, onLearn, refresh }: { onTry: () => void; try
             {r.stops ? (
               <div className={styles.caseTrack}>
                 <Track stops={r.stops} size="mini" />
+                <span className={styles.trackLabel}>{trackWords(r.stops)}</span>
               </div>
             ) : null}
             <span className={styles.caseState}>
@@ -342,7 +352,7 @@ function Replay({ entry, onOpen, opening }: { entry: CasebookEntry; onOpen: () =
           </div>
           <p className={styles.p}>{problemFor(refusedResult).problem}</p>
           {otherBlocks.length ? <p className={styles.p}>Also missing by then: {otherBlocks.map((b) => problemFor(b).problem.replace(/\.$/, '').toLowerCase()).join('; ')}.</p> : null}
-          {isPenalisedDay && entry.upliftPct ? <p className={styles.tribunal}>The tribunal later raised the award by {entry.upliftPct}% for failures like this.</p> : null}
+          {isPenalisedDay && entry.upliftPct ? <p className={styles.tribunal}>The tribunal later raised the award by {entry.upliftPct}% for the employer’s failures to follow the Code, this one among them.</p> : null}
           <div>
             <Button appearance="subtle" spacing="compact" onClick={() => setWhy(!why)} aria-expanded={why}>
               {why ? 'Hide why' : 'Why?'}

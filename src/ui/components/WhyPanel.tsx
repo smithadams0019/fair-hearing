@@ -26,7 +26,7 @@ export function WhyPanel({ rule }: { rule: Rule }) {
         {stat && stat.nUplift > 0 && stat.p25 !== null && stat.p75 !== null ? (
           <>
             <p className={styles.p}>
-              In {stat.nUplift} of {stat.nJudgments} published judgments that found this failure, the tribunal raised the award
+              In {stat.nUplift} of {stat.nJudgments} published judgments our automatic reader tagged with this failure, the tribunal raised the award
               {stat.median !== null ? `, by ${Math.round(stat.median)}% at the median` : ''}
               {stat.nUplift > 1 && stat.p25 !== stat.p75 ? ` (the middle half of those uplifts: ${Math.round(stat.p25)}–${Math.round(stat.p75)}%)` : ''}.
             </p>

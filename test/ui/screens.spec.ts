@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
-type Action = { click: string } | { tab: string };
+type Action = { click: string } | { tab: string } | { expand: string };
 const screens: [string, string, Action[]][] = [
   ['panel-held', '?screen=panel&fixture=held', []],
   ['panel-held-record', '?screen=panel&fixture=held', [{ click: 'Record the right of appeal' }]],
@@ -21,6 +21,7 @@ const screens: [string, string, Action[]][] = [
   ['settings-defaults', '?screen=rulebook', []],
   ['settings-checks', '?screen=rulebook', [{ tab: "What's checked" }]],
   ['settings-draft', '?screen=rulebook', [{ tab: 'Draft 2026 Code' }]],
+  ['settings-draft-diff', '?screen=rulebook', [{ tab: 'Draft 2026 Code' }, { expand: 'Reworded' }]],
   ['settings-record', '?screen=rulebook', [{ tab: 'The record' }]],
   ['automation', '?screen=automation', []],
 ];
@@ -30,7 +31,8 @@ const shoot = Boolean(process.env.FH_SHOTS);
 async function act(page: Page, actions: Action[]) {
   for (const a of actions) {
     if ('click' in a) await page.getByRole('button', { name: a.click, exact: true }).first().click();
-    else await page.getByRole('tab', { name: a.tab }).click();
+    else if ('tab' in a) await page.getByRole('tab', { name: a.tab }).click();
+    else await page.locator('button[aria-expanded]', { hasText: a.expand }).first().click();
     await page.waitForTimeout(300);
   }
 }
