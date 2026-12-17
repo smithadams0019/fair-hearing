@@ -1,0 +1,55 @@
+import { describe, expect, it } from 'vitest';
+import { evaluateTransition } from '../src/engine/evaluate';
+import { cleanDismissal, ev, people } from './caseBuilder';
+import type { CaseFacts, RuleSetId } from '../src/engine/types';
+
+const sets: RuleSetId[] = ['UK-ACAS-DG-2015', 'UK-ACAS-DG-2026-DRAFT'];
+const asOf = '2026-11-30';
+
+const bare = (set: RuleSetId, ...events: CaseFacts['events']): CaseFacts => ({
+  caseType: 'disciplinary', nation: 'england-and-wales', ruleSetId: set, parties: [people.employee!], events,
+});
+
+describe.each(sets)('moving a case on with steps missing, %s', (set) => {
+  it('refuses an outcome when nothing at all is on record', () => {
+    for (const target of ['outcome', 'dismissal'] as const) {
+      const r = evaluateTransition(bare(set, ev('concern_raised', '2026-11-02')), target, asOf);
+      expect(r.allow).toBe(false);
+      expect(r.ruleIds.some((id) => /written-notice|hearing/.test(id))).toBe(true);
+    }
+  });
+  it('refuses an outcome with an invitation but no meeting', () => {
+    const r = evaluateTransition(bare(set, ev('concern_raised', '2026-11-02'), ev('notice_sent', '2026-11-12', { notice: { concern: true, evidence: true, timeAndVenue: true, rightToBeAccompanied: true } })), 'outcome', asOf);
+    expect(r.allow).toBe(false);
+    expect(r.ruleIds.some((id) => id.endsWith('-hearing'))).toBe(true);
+  });
+  it('still lets a case with no decision close (no action taken)', () => {
+    expect(evaluateTransition(bare(set, ev('concern_raised', '2026-11-02')), 'close', asOf).allow).toBe(true);
+  });
+  it('refuses to close a dismissal that gave no right of appeal, as the outcome move does', () => {
+    const f = cleanDismissal(set);
+    const facts = { ...f, events: f.events.map((e) => (e.kind === 'decision_sent' ? { ...e, decision: { inWriting: true, reasons: true, rightOfAppeal: false } } : e)) };
+    expect(evaluateTransition(facts, 'outcome', asOf).allow).toBe(false);
+    expect(evaluateTransition(facts, 'close', asOf).allow).toBe(false);
+  });
+  it('still lets a case done by the book close', () => {
+    expect(evaluateTransition(cleanDismissal(set), 'close', asOf).allow).toBe(true);
+  });
+});
+
+describe('grievance outcome with no meeting', () => {
+  it('is refused', () => {
+    const g: CaseFacts = { caseType: 'grievance', nation: 'england-and-wales', ruleSetId: 'UK-ACAS-DG-2015', parties: [people.employee!], events: [ev('grievance_raised', '2026-11-02')] };
+    expect(evaluateTransition(g, 'grievance_outcome', asOf).allow).toBe(false);
+  });
+});
+
+describe('an invitation dated after the meeting', () => {
+  it('is refused at the outcome on the live record', () => {
+    const f = cleanDismissal();
+    const facts = { ...f, events: f.events.map((e) => (e.kind === 'notice_sent' ? { ...e, on: '2026-11-20' } : e)) };
+    const r = evaluateTransition(facts, 'outcome', asOf);
+    expect(r.allow).toBe(false);
+    expect(r.ruleIds.some((id) => id.endsWith('written-notice'))).toBe(true);
+  });
+});

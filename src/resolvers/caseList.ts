@@ -26,9 +26,10 @@ export async function listCases(): Promise<CaseRow[]> {
   if (!ids.length) return [];
   const keys = ids.map((c) => c.issue_key).slice(0, 100);
   // Ask Jira as the person, so work item security on HR cases decides what they see.
-  const found = await asUser<{ issues: { key: string; fields: { summary: string } }[] }>(route`/rest/api/3/search/jql`, {
+  // Bulk fetch, not a JQL search: one deleted or moved case would make "key in (...)" fail and empty the whole list.
+  const found = await asUser<{ issues: { key: string; fields: { summary: string } }[] }>(route`/rest/api/3/issue/bulkfetch`, {
     method: 'POST',
-    body: JSON.stringify({ jql: `key in (${keys.join(',')}) ORDER BY updated DESC`, fields: ['summary'], maxResults: 100 }),
+    body: JSON.stringify({ issueIdsOrKeys: keys, fields: ['summary'] }),
   }).catch(() => ({ issues: [] }));
   const visible = new Map(found.issues.map((i) => [i.key, i.fields.summary]));
   const today = londonToday();

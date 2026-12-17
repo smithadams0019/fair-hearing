@@ -5,6 +5,7 @@ import { publishGlobal } from '@forge/realtime';
 import { evaluate } from '../engine/evaluate';
 import type { Evaluation } from '../engine/types';
 import { loadCase, type StoredCase } from './caseStore';
+import { appealOfficerEvidence } from './involvement';
 import { run } from './db';
 import { londonToday, setIssueProperty } from './jira';
 import { refreshAtRisk } from './atRisk';
@@ -39,7 +40,9 @@ export async function syncVerdict(issueId: string, stored?: StoredCase | null, r
   const c = stored ?? (await loadCase(issueId));
   if (!c) return null;
   const asOf = londonToday();
-  const e = evaluate(c.facts, asOf);
+  // the JQL verdict counts the same Jira evidence about the appeal manager as the validator; if Jira can't be read, the record alone
+  const evidence = await appealOfficerEvidence(c).catch(() => []);
+  const e = evaluate(c.facts, asOf, { appealOfficerEvidence: evidence });
   const prop = toProperty(e, false);
   await setIssueProperty(issueId, 'fairhearing.verdict', prop);
   // Upsert: Jira events, the daily roll and a person's click can all land at once.

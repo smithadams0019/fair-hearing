@@ -7,7 +7,7 @@ import { independence } from '../engine/independence';
 import { findRule, getRuleSet } from '../engine/ruleSets';
 import type { EventKind, Nation, TransitionTarget } from '../engine/types';
 import { addEvent, loadCase } from './caseStore';
-import { jiraInvolvement } from './involvement';
+import { appealCutoff, appealOfficerEvidence, beforeCutoff, jiraInvolvement } from './involvement';
 import { appGetIssue, JiraError, londonToday, userCanSee } from './jira';
 import { syncVerdict } from './verdictSync';
 
@@ -40,7 +40,9 @@ export async function checkStep(payload: ActionPayload): Promise<string> {
     const step = str(payload, 'step') as TransitionTarget;
     if (!targets.includes(step)) return `Step must be one of ${targets.join(', ')}.`;
     const { stored } = await caseFor(str(payload, 'issueKey'));
-    const r = evaluateTransition(stored.facts, step, londonToday());
+    // the same Jira evidence the validator uses, so Rovo, MCP and Automation never disagree with Jira
+    const evidence = step === 'appeal_decided' || step === 'close' ? await appealOfficerEvidence(stored) : [];
+    const r = evaluateTransition(stored.facts, step, londonToday(), { appealOfficerEvidence: evidence });
     if (r.allow) return `ALLOW: ${str(payload, 'issueKey')} may move to ${step}. ${r.evaluation.nextAction ?? ''}`.trim();
     return `REFUSE (${r.ruleIds.join(', ')}): ${r.message}`;
   } catch (err) {
@@ -51,7 +53,7 @@ export async function checkStep(payload: ActionPayload): Promise<string> {
 export async function nextStep(payload: ActionPayload): Promise<string> {
   try {
     const { stored } = await caseFor(str(payload, 'issueKey'));
-    const e = evaluateTransition(stored.facts, 'close', londonToday()).evaluation;
+    const e = evaluateTransition(stored.facts, 'close', londonToday(), { appealOfficerEvidence: await appealOfficerEvidence(stored) }).evaluation;
     const when = e.nextDate ? ` Date to keep for that step: ${formatDay(e.nextDate)}.` : '';
     // the steps already on record, each with its own date, so an answer never has to guess when something happened
     const done = e.stations.filter((x) => x.state === 'done' && x.on).map((x) => `${x.label} ${formatDay(x.on as string)}`);
@@ -69,7 +71,7 @@ export async function checkIndependence(payload: ActionPayload): Promise<string>
     const { stored } = await caseFor(issueKey);
     const party = stored.facts.parties.find((p) => p.accountId === person || p.label.toLowerCase() === person.toLowerCase());
     const accountId = party?.accountId ?? (person.includes(':') ? person : undefined);
-    const evidence = accountId ? await jiraInvolvement(issueKey, accountId, { playMode: Boolean(stored.meta.playAccount) }) : [];
+    const evidence = accountId ? beforeCutoff(await jiraInvolvement(issueKey, accountId, { playMode: Boolean(stored.meta.playAccount) }), appealCutoff(stored.facts)) : [];
     const r = independence(stored.facts, { ...(party ? { partyId: party.id } : {}), ...(accountId ? { accountId } : {}), label: party?.label ?? person }, 'appeal_officer', evidence, ['case', 'jira']);
     const rule = getRuleSet(stored.facts.ruleSetId).rules.find((x) => x.id.endsWith('-appeal-independent'));
     const para = rule ? citeShort(rule) : '¶27';

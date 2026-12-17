@@ -72,6 +72,16 @@
 .not_applicable .dot,
 .unrecorded .dot {
   border-style: dashed;
+  /* future stops must still read in dark mode: the plain border token is almost invisible there */
+  border-color: var(--ds-border-bold, #758195);
+}
+.warned .dot {
+  background: var(--ds-background-warning-bold, #f5cd47);
+  border-color: var(--ds-background-warning-bold, #f5cd47);
+  color: var(--ds-text-warning-inverse, #172b4d);
+}
+.warned .label {
+  color: var(--fh-warning);
 }
 .label {
   font: var(--ds-font-body-small, 400 12px/16px ui-sans-serif, sans-serif);

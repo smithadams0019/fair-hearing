@@ -206,7 +206,12 @@ function YourCases({ onTry, trying, onLearn, refresh }: { onTry: () => void; try
           <Heading size="medium" as="h2" id="fh-hero">
             {blocked === 1 ? blockedTitle(firstBlocked) : `${blocked} cases are blocked`}
           </Heading>
-          <p className={styles.heroLine}>{rowLine(firstBlocked)}</p>
+          {/* the row below says what's wrong; the banner says what to do about it */}
+          <p className={styles.heroLine}>
+            {blocked === 1 && firstBlocked.blockedRuleId
+              ? problemFor({ ruleId: firstBlocked.blockedRuleId, verdict: 'breached', reason: '', on: firstBlocked.blockedOn } as RuleResult).fix
+              : rowLine(firstBlocked)}
+          </p>
           <div>
             <Button appearance="primary" onClick={() => void openInJira(`/browse/${firstBlocked.key}`)}>
               Open {firstBlocked.key}
@@ -340,7 +345,14 @@ function Replay({ entry, onOpen, opening }: { entry: CasebookEntry; onOpen: () =
         </Button>
       </div>
 
-      <Track stops={frame.evaluation.stations.map((x) => ({ id: x.id, state: x.state === 'due' && frame.evaluation.status === 'closed' ? 'waiting' : x.state, on: x.on }))} />
+      <Track
+        stops={frame.evaluation.stations.map((x) => ({
+          id: x.id,
+          state: x.state === 'due' && frame.evaluation.status === 'closed' ? 'waiting' : x.state,
+          on: x.on,
+          warn: frame.evaluation.breaches.some((b) => findRule(b.ruleId)?.station === x.id && findRule(b.ruleId)?.severity === 'warn'),
+        }))}
+      />
 
       {frame.refusal && refusedResult && refusedRule ? (
         <div className={styles.refusal}>

@@ -76,3 +76,17 @@ export async function userAdministersProject(projectId: string): Promise<boolean
   ).catch(() => null);
   return Boolean(res?.permissions?.ADMINISTER_PROJECTS?.havePermission);
 }
+
+/** Whether the person asking is a Jira administrator: site-wide settings and the whole record are theirs. */
+export async function userIsJiraAdmin(): Promise<boolean> {
+  const res = await asUser<{ permissions?: Record<string, { havePermission?: boolean }> }>(route`/rest/api/3/mypermissions?permissions=ADMINISTER`).catch(() => null);
+  return Boolean(res?.permissions?.ADMINISTER?.havePermission);
+}
+
+/** Whether the person asking can edit this work item: recording steps changes the case. */
+export async function userCanEdit(issueId: string): Promise<boolean> {
+  const res = await asUser<{ permissions?: Record<string, { havePermission?: boolean }> }>(
+    route`/rest/api/3/mypermissions?issueId=${issueId}&permissions=EDIT_ISSUES`,
+  ).catch(() => null);
+  return Boolean(res?.permissions?.EDIT_ISSUES?.havePermission);
+}

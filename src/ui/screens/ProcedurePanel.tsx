@@ -204,7 +204,7 @@ export function ProcedurePanel() {
               Choose another appeal manager
             </Button>
           ) : null}
-          {h.rule ? (
+          {h.rule && recording !== h.action ? (
             <Button appearance="subtle" onClick={() => setWhy(!why)} aria-expanded={why}>
               {why ? 'Hide why' : 'Why?'}
             </Button>

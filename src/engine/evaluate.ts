@@ -29,6 +29,8 @@ export interface EvaluateOptions {
   mode?: 'record' | 'findings';
   /** Involvement evidence for the appeal officer gathered outside the case record (Jira, Confluence, teams). */
   appealOfficerEvidence?: Involvement[];
+  /** The case is being moved to an outcome on this day: steps due before any decision are judged as if it were taken now. */
+  decidingOn?: IsoDate;
 }
 
 const disciplinaryStations: StationId[] = [
@@ -226,7 +228,8 @@ const transitionStations: Record<TransitionTarget, StationId[]> = {
   dismissal: ['written_notice', 'hearing', 'decision', 'appeal_offered'],
   appeal_decided: ['appeal_heard'],
   grievance_outcome: ['grievance_raised', 'grievance_meeting', 'grievance_decision'],
-  close: ['appeal_outcome', 'appeal_heard'],
+  // closing re-checks the outcome steps too; with no decision on record they don't apply, so a case closed with no action still closes
+  close: ['written_notice', 'hearing', 'decision', 'appeal_offered', 'grievance_raised', 'grievance_meeting', 'grievance_decision', 'appeal_outcome', 'appeal_heard'],
 };
 
 /**
@@ -239,7 +242,9 @@ export function evaluateTransition(
   asOf: IsoDate,
   opts: EvaluateOptions = {},
 ): TransitionResult & { evaluation: Evaluation } {
-  const evaluation = evaluate(facts, asOf, { mode: 'record', ...opts });
+  // moving to an outcome is the decision: notice and meeting must already be on record
+  const deciding = target === 'outcome' || target === 'dismissal' || target === 'grievance_outcome' ? { decidingOn: asOf } : {};
+  const evaluation = evaluate(facts, asOf, { mode: 'record', ...deciding, ...opts });
   if (!evaluation.applies) return { allow: true, ruleIds: [], message: null, evaluation };
   const ruleSet = getRuleSet(facts.ruleSetId);
   const stationsChecked = new Set(transitionStations[target]);

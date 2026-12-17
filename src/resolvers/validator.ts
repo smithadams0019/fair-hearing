@@ -5,7 +5,7 @@ import { evaluateTransition } from '../engine/evaluate';
 import type { TransitionTarget } from '../engine/types';
 import { loadCase } from './caseStore';
 import { appendAudit } from './audit';
-import { jiraInvolvement } from './involvement';
+import { appealOfficerEvidence } from './involvement';
 import { londonToday, statusName } from './jira';
 
 interface ValidatorArgs {
@@ -33,11 +33,7 @@ export async function validate(args: ValidatorArgs): Promise<{ result: boolean; 
     const toId = args.transition?.to?.id;
     const target = toId ? targetForStatus(await statusName(toId)) : null;
     if (!target) return { result: true };
-    const officer = stored.facts.parties.find((p) => p.role === 'appeal_officer');
-    const evidence =
-      target === 'appeal_decided' && officer?.accountId
-        ? await jiraInvolvement(stored.meta.issueKey, officer.accountId, { playMode: Boolean(stored.meta.playAccount) })
-        : [];
+    const evidence = target === 'appeal_decided' || target === 'close' ? await appealOfficerEvidence(stored) : [];
     const r = evaluateTransition(stored.facts, target, londonToday(), { appealOfficerEvidence: evidence });
     await appendAudit(issueId, r.allow ? 'transition_allowed' : 'transition_refused', {
       target,

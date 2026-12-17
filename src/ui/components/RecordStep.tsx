@@ -193,7 +193,7 @@ export function RecordStep({ station, facts, today, onSave, onCancel }: Props) {
         </SectionMessage>
       ) : null}
       <div className={styles.actions}>
-        <Button appearance="primary" type="submit" isLoading={saving}>
+        <Button appearance="primary" type="submit" isLoading={saving} isDisabled={Boolean(statement[station]) && !confirmed}>
           Save
         </Button>
         <Button appearance="subtle" onClick={onCancel}>

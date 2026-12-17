@@ -74,10 +74,14 @@ export function judge(rule: Rule, facts: CaseFacts, f: Facts, opts: EvaluateOpti
     }
     case 'written-notice': {
       const notice = f.events.find((e) => e.kind === 'notice_sent' && e.happened !== false && !e.contentOnly);
+      const held = f.first('hearing_held');
+      // on the live record an invitation dated after the meeting it invites to isn't notice (benchmark scoring is unchanged)
+      if (notice && held?.on && notice.on && notice.on > held.on && opts.mode !== 'findings')
+        return result(id, 'breached', `The written invitation (${formatDay(notice.on)}) is dated after the meeting (${formatDay(held.on)}).`, held.on);
       if (notice) return result(id, 'met', 'Written notice recorded.', notice.on);
       if (f.denied('notice_sent')) return result(id, 'breached', 'The facts say no written notice was given.');
       const hearing = f.first('hearing_held');
-      if (hearing || decision) return result(id, f.absent(), 'No written notice is recorded before the hearing.', hearing?.on ?? decision?.on ?? null);
+      if (hearing || decision || opts.decidingOn) return result(id, f.absent(), 'No written notice is recorded before the hearing.', hearing?.on ?? decision?.on ?? opts.decidingOn ?? null);
       return result(id, 'not_applicable', 'Not due until a hearing is called.');
     }
     case 'evidence':
@@ -98,6 +102,7 @@ export function judge(rule: Rule, facts: CaseFacts, f: Facts, opts: EvaluateOpti
       }
       if (f.denied('hearing_held')) return result(id, 'breached', 'The facts say no hearing was held.');
       if (decision) return result(id, f.absent(), 'A decision is recorded with no hearing before it.', decision.on);
+      if (opts.decidingOn) return result(id, f.absent(), 'No hearing is recorded before this decision.', opts.decidingOn);
       return result(id, 'not_applicable', 'Not due until a decision is taken.');
     }
     case 'companion-postpone':
@@ -196,6 +201,7 @@ export function judge(rule: Rule, facts: CaseFacts, f: Facts, opts: EvaluateOpti
       if (f.denied('grievance_meeting')) return result(id, 'breached', 'The facts say no grievance meeting was held.');
       const out = f.first('grievance_outcome_sent');
       if (out) return result(id, f.absent(), 'A decision is recorded with no meeting before it.', out.on);
+      if (opts.decidingOn) return result(id, f.absent(), 'No grievance meeting is recorded before this decision.', opts.decidingOn);
       return result(id, 'not_applicable', 'Not due until a decision is taken.');
     }
     case 'g-decision': {

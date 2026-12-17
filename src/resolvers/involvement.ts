@@ -3,6 +3,7 @@
 
 import { route } from '@forge/api';
 import type { Involvement } from '../engine/independence';
+import type { CaseFacts, IsoDate } from '../engine/types';
 import { asApp } from './jira';
 
 interface Comment {
@@ -38,6 +39,31 @@ export function noteHeading(text: string): { label: string; on: string } | null 
   const mon = MONTHS[m[3]!.toLowerCase()];
   if (!mon) return null;
   return { label: m[1]!.toLowerCase(), on: `${m[4]}-${mon}-${m[2]!.padStart(2, '0')}` };
+}
+
+/**
+ * The day the appeal stage began: the appeal being lodged, or failing that the decision it is against. Jira activity by the
+ * appeal manager from that day on is the appeal itself (being assigned it, writing its notes), not earlier involvement.
+ */
+export function appealCutoff(facts: CaseFacts): IsoDate | null {
+  const happened = (k: string) => facts.events.filter((e) => e.kind === k && e.happened !== false && e.on).map((e) => e.on as string).sort();
+  return happened('appeal_lodged')[0] ?? happened('decision_sent').slice(-1)[0] ?? null;
+}
+
+/** Only involvement dated before the cut-off counts; undated involvement (such as raising the request) always does. */
+export function beforeCutoff(found: Involvement[], cutoff: IsoDate | null): Involvement[] {
+  return cutoff ? found.filter((x) => !x.on || x.on < cutoff) : found;
+}
+
+/** Jira evidence about the case's appeal manager, as every check uses it: the validator, Rovo, MCP, Automation, JQL and the panel. */
+export async function appealOfficerEvidence(
+  stored: { facts: CaseFacts; meta: { issueKey: string; playAccount?: string | null } },
+  siteUrl?: string,
+): Promise<Involvement[]> {
+  const officer = stored.facts.parties.find((p) => p.role === 'appeal_officer');
+  if (!officer?.accountId) return [];
+  const found = await jiraInvolvement(stored.meta.issueKey, officer.accountId, { playMode: Boolean(stored.meta.playAccount), ...(siteUrl ? { siteUrl } : {}) });
+  return beforeCutoff(found, appealCutoff(stored.facts));
 }
 
 export async function jiraInvolvement(issueKey: string, accountId: string, opts: { playMode: boolean; siteUrl?: string }): Promise<Involvement[]> {

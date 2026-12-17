@@ -7,6 +7,8 @@ export interface TrackStop {
   id: StationId;
   state: StationState;
   on: string | null;
+  /** Done, but with a warning on it: drawn amber, as the step list below marks it. */
+  warn?: boolean;
 }
 
 const spoken: Record<StationState, string> = {
@@ -35,15 +37,15 @@ export function Track({ stops, size = 'large', showDates = true }: { stops: Trac
     <div className={styles.wrap}>
       <ol className={`${styles.track} ${styles[size]}`} aria-label={size === 'mini' ? `Procedure: ${summary}` : 'Procedure'}>
         {stops.map((s) => (
-          <li key={s.id} className={`${styles.stop} ${styles[s.state] ?? ''}`} aria-current={s.state === 'due' || s.state === 'missed' ? 'step' : undefined}>
+          <li key={s.id} className={`${styles.stop} ${styles[s.state] ?? ''} ${s.warn && s.state === 'done' ? styles.warned : ''}`} aria-current={s.state === 'due' || s.state === 'missed' ? 'step' : undefined}>
             <span className={styles.dot} aria-hidden="true">
-              {size === 'large' ? (s.state === 'done' ? '✓' : s.state === 'missed' ? '!' : '') : ''}
+              {size === 'large' ? (s.state === 'done' ? (s.warn ? '!' : '✓') : s.state === 'missed' ? '!' : '') : ''}
             </span>
             {size === 'large' ? (
               <>
                 <span className={styles.label}>
                   {shortLabel[s.id]}
-                  <span className="visually-hidden">, {spoken[s.state]}</span>
+                  <span className="visually-hidden">, {s.warn && s.state === 'done' ? 'done, with a warning' : spoken[s.state]}</span>
                 </span>
                 {showDates && s.on && s.state === 'done' ? (
                   <span className={styles.date}>
