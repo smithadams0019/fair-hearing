@@ -45,9 +45,22 @@ describe('which statuses are guarded', () => {
 describe('the Jira validator', () => {
   const args = { issue: { id: 1, key: 'HR-1' }, transition: { to: { id: '10314' } }, user: { accountId: 'u' } };
 
-  it('lets anything through on a work item that is not a case', async () => {
+  it('lets an untracked request close or move to an unguarded status', async () => {
     store.loadCase.mockResolvedValue(null);
+    store.statusName.mockResolvedValue('Done');
     expect(await validate(args)).toEqual({ result: true });
+    store.statusName.mockResolvedValue('In Review');
+    expect(await validate(args)).toEqual({ result: true });
+  });
+
+  it('refuses an outcome on a case whose procedure was never started', async () => {
+    store.loadCase.mockResolvedValue(null);
+    for (const name of ['Outcome Determination', 'Dismissed', 'Appeal decided', 'Grievance outcome']) {
+      store.statusName.mockResolvedValue(name);
+      const r = await validate(args);
+      expect(r.result).toBe(false);
+      expect(r.errorMessage).toMatch(/procedure hasn't been started/);
+    }
   });
 
   it('refuses a dismissal with no right of appeal, with the paragraph', async () => {

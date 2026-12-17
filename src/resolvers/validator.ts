@@ -29,8 +29,19 @@ export async function validate(args: ValidatorArgs): Promise<{ result: boolean; 
   const issueId = String(args.issue.id);
   try {
     const stored = await loadCase(issueId);
-    if (!stored) return { result: true };
     const toId = args.transition?.to?.id;
+    if (!stored) {
+      // in a guarded HR space, an outcome can't be reached on a case whose procedure was never started:
+      // otherwise skipping the panel would skip every check. Closing any other request stays open.
+      const target = toId ? targetForStatus(await statusName(toId)) : null;
+      if (!target || target === 'close') return { result: true };
+      await appendAudit(issueId, 'transition_refused', { target, ruleIds: ['not-started'], user: args.user?.accountId ?? null });
+      return {
+        result: false,
+        errorMessage:
+          "Fair Hearing: this case's procedure hasn't been started, so there is nothing to check the outcome against. Open the Procedure panel on the case, choose the procedure and record the steps, then try again.",
+      };
+    }
     const target = toId ? targetForStatus(await statusName(toId)) : null;
     if (!target) return { result: true };
     const evidence = target === 'appeal_decided' || target === 'close' ? await appealOfficerEvidence(stored) : [];

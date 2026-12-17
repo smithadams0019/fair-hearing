@@ -138,6 +138,8 @@
 /* narrow: show the label only for the step that matters now */
 @container (max-width: 520px) {
   .large .stop:not(.due):not(.missed) .label,
+  /* when several steps need attention, name only the first; the next sits too close to share a line */
+  .large .stop:is(.due, .missed) ~ .stop .label,
   .large .stop .date {
     display: none;
   }
