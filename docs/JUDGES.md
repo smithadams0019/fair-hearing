@@ -16,11 +16,10 @@ calls outside Atlassian.
    refusal is the app.
 5. Press the panel's main button (**Record the invitation**), tick what the letter said, pick the dates and **Save**. The panel
    moves to the next missing step: record the **meeting**, then the **right of appeal** (its form asks you to confirm the
-   statement before it saves). Each record keeps your name and the time in the case's tamper-evident record. The stamp turns
-   **On track**, and the same move to Outcome Determination now goes through.
-6. Press **Employee view** in the panel footer: dates and rights as the employee sees them, never notes. **Open the employee's
-   page in the portal** opens the real portal page; **My companion can't make that date** checks a proposed day against the five
-   working days the law allows and tells HR at once.
+   statement before it saves). Each record keeps your name and the time in the case's tamper-evident record. The panel reads
+   "Nothing is due right now", and the same move to Outcome Determination now goes through.
+6. Press **Employee view** in the panel footer: each step as the employee sees it on the customer portal, beside what HR sees.
+   The employee's side never shows notes, findings or what is blocked.
 7. The appeal manager check: **Apps → Fair Hearing → Learn from tribunal cases**, choose **The appeal was heard by the manager
    who investigated and dismissed** and press **Open this case in my HR space**. On that work item's panel press **Choose
    myself**. In this replay you play the investigating manager, so the panel says "You carried out the investigation on …, so
