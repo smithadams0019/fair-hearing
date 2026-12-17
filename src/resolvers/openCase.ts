@@ -24,7 +24,7 @@ interface Ctx {
   siteUrl?: string;
 }
 
-interface Project {
+export interface Project {
   id: string;
   key: string;
   issueTypes?: { id: string; name: string }[];
@@ -70,9 +70,9 @@ export interface GuardResult {
 }
 
 /** Puts the guard on every transition into an outcome or a closing status of the Case workflow. */
-export async function attachGuard(project: Project): Promise<GuardResult> {
+export async function attachGuard(project: Project, issueTypeName = 'Case'): Promise<GuardResult> {
   try {
-    const caseType = project.issueTypes?.find((t) => t.name === 'Case');
+    const caseType = project.issueTypes?.find((t) => t.name === issueTypeName) ?? project.issueTypes?.find((t) => t.name === 'Case');
     const schemes = await asApp<{ values: { workflowScheme: { defaultWorkflow?: string; issueTypeMappings?: Record<string, string> } }[] }>(
       route`/rest/api/3/workflowscheme/project?projectId=${project.id}`,
     );
@@ -227,4 +227,11 @@ async function moveToBeforeOutcome(issueKey: string): Promise<string | null> {
 export async function setupStatus(_ctx: Ctx) {
   const project = await findProject();
   return { projectKey: project?.key ?? null, projectName: PROJECT_NAME };
+}
+
+/** Puts the guard on the workflow a tracked case actually uses, in whichever space it lives. */
+export async function guardSpaceOf(issueIdOrKey: string): Promise<GuardResult> {
+  const issue = await asApp<{ fields: { project: { id: string }; issuetype: { name: string } } }>(route`/rest/api/3/issue/${issueIdOrKey}?fields=project,issuetype`);
+  const project = await asApp<Project>(route`/rest/api/3/project/${issue.fields.project.id}?expand=issueTypes`);
+  return attachGuard(project, issue.fields.issuetype.name);
 }

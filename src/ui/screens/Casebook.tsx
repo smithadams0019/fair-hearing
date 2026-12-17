@@ -164,8 +164,8 @@ function YourCases({ onTry, trying, onLearn, refresh }: { onTry: () => void; try
             No cases tracked yet
           </Heading>
           <p className={styles.p}>
-            Open any disciplinary or grievance case in your HR space and choose <strong>Start tracking this case</strong> in its Fair Hearing panel. Each
-            step is checked as it happens, and Jira stops a case moving on when a step is missing.
+            Open any disciplinary or grievance case in your HR space and choose <strong>Start tracking this case</strong> in its Fair Hearing panel. Fair Hearing adds its check to that space's case workflow, then each
+            step is checked as it happens, and Jira stops a tracked case moving on when a step is missing.
           </p>
           <div className={styles.welcomeTrack} aria-hidden="true">
             <Track

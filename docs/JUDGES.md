@@ -27,6 +27,8 @@ calls outside Atlassian.
    or, as a project administrator, keep yourself as an exception with a written reason that stays on the panel.
 
 More to try:
+- **Your own HR space**: on any case in another JSM HR space, open the Procedure panel and choose **Start tracking this case**.
+  Fair Hearing adds its check to that space's case workflow, so Jira enforces the Code on tracked cases there too.
 - **Apps → Fair Hearing → Learn from tribunal cases**: three published cases replayed day by day, each opening on the day the
   employer took the step the tribunal penalised; **Open this case in my HR space** turns any of them into a live case.
 - **Jira settings → Apps → Fair Hearing settings**: every check with its source text, grouped by stage; the 2026 draft Code

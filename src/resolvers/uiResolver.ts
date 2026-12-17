@@ -13,7 +13,7 @@ import { addEvent, addOverride, createCase, listCaseIssueIds, loadCase, setParty
 import { jiraInvolvement } from './involvement';
 import type { Involvement, EvidenceSource } from '../engine/independence';
 import { addComment, appGetIssue, londonToday, userAdministersProject, userCanSee } from './jira';
-import { openAsCase, setupStatus } from './openCase';
+import { guardSpaceOf, openAsCase, setupStatus } from './openCase';
 import { getDefaults, listCases, setDefaults, type Defaults } from './caseList';
 import { channelFor, syncVerdict } from './verdictSync';
 
@@ -79,8 +79,10 @@ resolver.define('startCase', async ({ payload, context }) => {
   const issue = await issueFromContext(ctx);
   if (await loadCase(issue.id)) return { issue, ...(await caseView(issue.id, ctx)) };
   await createCase({ issueId: issue.id, issueKey: issue.key, caseType: p.caseType, nation: p.nation, ruleSetId: p.ruleSetId, openedOn: londonToday() }, ctx.accountId ?? 'unknown');
+  // Tracking a case in any HR space puts Fair Hearing's check on that space's case workflow, so Jira enforces it there too.
+  const guard = await guardSpaceOf(issue.id).catch(() => null);
   await syncVerdict(issue.id, null, 'opened');
-  return { issue, ...(await caseView(issue.id, ctx)) };
+  return { issue, guard, ...(await caseView(issue.id, ctx)) };
 });
 
 resolver.define('updateCase', async ({ payload, context }) => {
