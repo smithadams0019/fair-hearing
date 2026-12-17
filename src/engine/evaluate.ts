@@ -244,7 +244,8 @@ const transitionStations: Record<TransitionTarget, StationId[]> = {
   outcome: ['written_notice', 'hearing', 'decision', 'appeal_offered'],
   dismissal: ['written_notice', 'hearing', 'decision', 'appeal_offered'],
   appeal_decided: ['appeal_heard'],
-  grievance_outcome: ['grievance_raised', 'grievance_meeting', 'grievance_decision'],
+  // 'hearing' carries the companion-postponement rule, which applies to grievance meetings too
+  grievance_outcome: ['grievance_raised', 'grievance_meeting', 'grievance_decision', 'hearing'],
   // closing re-checks the outcome steps too; with no decision on record they don't apply, so a case closed with no action still closes
   close: ['written_notice', 'hearing', 'decision', 'appeal_offered', 'grievance_raised', 'grievance_meeting', 'grievance_decision', 'appeal_outcome', 'appeal_heard'],
 };

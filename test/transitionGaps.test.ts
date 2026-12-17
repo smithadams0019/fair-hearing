@@ -148,3 +148,18 @@ describe('an override', () => {
     expect(evaluateTransition(other, 'appeal_decided', asOf).ruleIds).toContain('DG2015-appeal-independent');
   });
 });
+
+describe('a grievance meeting held after a lawful request to move it', () => {
+  it('blocks the grievance outcome', () => {
+    const g: CaseFacts = { caseType: 'grievance', nation: 'england-and-wales', ruleSetId: 'UK-ACAS-DG-2015', parties: [people.employee!], events: [
+      ev('grievance_raised', '2026-11-02'),
+      ev('hearing_proposed', '2026-11-05', { meetingOn: '2026-11-16' }),
+      ev('companion_postponement_requested', '2026-11-10', { meetingOn: '2026-11-16', alternativeOn: '2026-11-18' }),
+      ev('companion_postponement_refused', '2026-11-11'),
+      ev('grievance_meeting', '2026-11-16'),
+    ] };
+    const r = evaluateTransition(g, 'grievance_outcome', asOf);
+    expect(r.allow).toBe(false);
+    expect(r.ruleIds.some((id) => id.endsWith('companion-postpone'))).toBe(true);
+  });
+});

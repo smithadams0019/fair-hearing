@@ -63,7 +63,26 @@ async function involvementOf(issueKey: string, accountId: string, playMode: bool
   const jira = beforeCutoff(await jiraInvolvement(issueKey, accountId, { playMode, ...(ctx.siteUrl ? { siteUrl: ctx.siteUrl } : {}) }), cutoff);
   void employeeAccountId;
   const sources: EvidenceSource[] = ['case', 'jira'];
-  return { evidence: jira as Involvement[], sources };
+  // what goes back to the browser: no comment text (the app read it, the viewer may not be allowed to), and a linked
+  // work item the viewer can't see is not named
+  const visible = new Map<string, boolean>();
+  const canSee = async (key: string) => {
+    if (key === issueKey) return true;
+    if (!visible.has(key)) visible.set(key, await userCanSee(key).then(() => true).catch(() => false));
+    return visible.get(key) as boolean;
+  };
+  const safe: Involvement[] = [];
+  for (const x of jira as Involvement[]) {
+    const { ref: _ref, ...rest } = x;
+    void _ref;
+    const key = /\b[A-Z][A-Z0-9]+-\d+\b/.exec(rest.what)?.[0];
+    if (key && !(await canSee(key))) {
+      const { url: _url, ...noUrl } = rest;
+      void _url;
+      safe.push({ ...noUrl, what: rest.what.replace(key, 'a linked work item') });
+    } else safe.push(rest);
+  }
+  return { evidence: safe, sources };
 }
 
 async function caseView(issueId: string, ctx: Ctx) {

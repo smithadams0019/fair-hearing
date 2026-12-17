@@ -36,7 +36,7 @@ export function toProperty(e: Evaluation, overrideOk: boolean): VerdictProperty 
   };
 }
 
-export async function syncVerdict(issueId: string, stored?: StoredCase | null, reason = 'changed'): Promise<Evaluation | null> {
+export async function syncVerdict(issueId: string, stored?: StoredCase | null, reason = 'changed', opts: { skipAtRisk?: boolean } = {}): Promise<Evaluation | null> {
   const c = stored ?? (await loadCase(issueId));
   if (!c) return null;
   const asOf = londonToday();
@@ -58,10 +58,12 @@ export async function syncVerdict(issueId: string, stored?: StoredCase | null, r
     JSON.stringify(prop.blocks),
     ENGINE_VERSION,
   );
-  try {
-    await refreshAtRisk();
-  } catch (err) {
-    console.warn('Could not refresh procedureAtRisk()', String(err));
+  if (!opts.skipAtRisk) {
+    try {
+      await refreshAtRisk();
+    } catch (err) {
+      console.warn('Could not refresh procedureAtRisk()', String(err));
+    }
   }
   try {
     await publishGlobal(channelFor(issueId), JSON.stringify({ reason, status: e.status, label: e.statusLabel, at: new Date().toISOString() }));
