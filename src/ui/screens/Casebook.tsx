@@ -195,7 +195,7 @@ function YourCases({ onTry, trying, onLearn, refresh }: { onTry: () => void; try
       {firstBlocked ? (
         <section className={styles.hero} aria-labelledby="fh-hero">
           <Heading size="medium" as="h2" id="fh-hero">
-            {blocked === 1 ? `${firstBlocked.key} can't move to an outcome yet` : `${blocked} cases can't move to an outcome yet`}
+            {blocked === 1 ? blockedTitle(firstBlocked) : `${blocked} cases are blocked`}
           </Heading>
           <p className={styles.heroLine}>{rowLine(firstBlocked)}</p>
           <div>
@@ -244,6 +244,12 @@ function YourCases({ onTry, trying, onLearn, refresh }: { onTry: () => void; try
       </ul>
     </div>
   );
+}
+
+/** What Jira will refuse, in the stage's own words: an appeal problem stops the appeal, not the outcome. */
+function blockedTitle(r: CaseRow): string {
+  const station = r.blockedRuleId ? findRule(r.blockedRuleId)?.station : undefined;
+  return station === 'appeal_heard' || station === 'appeal_outcome' ? `${r.key}'s appeal can't go ahead yet` : `${r.key} can't move to an outcome yet`;
 }
 
 function rowLine(r: CaseRow): string {
