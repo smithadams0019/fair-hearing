@@ -2,6 +2,7 @@
   display: grid;
   gap: var(--fh-s3);
   padding: var(--fh-s4);
+  max-width: 640px;
 }
 .field {
   display: grid;

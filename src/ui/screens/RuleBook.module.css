@@ -166,3 +166,8 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   color: var(--fh-subtle);
 }
+
+.same {
+  font: var(--ds-font-body-small, 400 12px/16px ui-sans-serif, sans-serif);
+  color: var(--fh-subtle);
+}

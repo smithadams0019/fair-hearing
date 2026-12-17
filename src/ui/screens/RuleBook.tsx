@@ -128,8 +128,14 @@ function Checks({ set, compareTo }: { set: RuleSet; compareTo?: RuleSet }) {
         <button type="button" className={styles.ruleRow} aria-expanded={open === key} onClick={() => setOpen(open === key ? null : key)}>
           <span className={styles.what}>{r.next.replace(/\.$/, '')}</span>
           <span className={styles.tags}>
-            {isNew ? <Lozenge appearance="new">New</Lozenge> : changed ? <Lozenge appearance="moved">Reworded</Lozenge> : null}
-            {r.severity === 'refuse' ? <Lozenge appearance="removed">Stops the case</Lozenge> : <Lozenge>Warning</Lozenge>}
+            {compareTo ? (
+              // Comparing Codes: one marker per row, for what changed. Whether it stops a case is in the counts above and in the source.
+              isNew ? <Lozenge appearance="new">New</Lozenge> : changed ? <Lozenge appearance="moved">Reworded</Lozenge> : <span className={styles.same}>Same as 2015</span>
+            ) : r.severity === 'refuse' ? (
+              <Lozenge appearance="removed">Stops the case</Lozenge>
+            ) : (
+              <Lozenge>Warning</Lozenge>
+            )}
           </span>
           <span className={styles.chevron} aria-hidden="true">
             {open === key ? '−' : '+'}
