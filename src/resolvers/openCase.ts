@@ -92,8 +92,12 @@ export async function attachGuard(project: Project): Promise<GuardResult> {
     const touched: string[] = [];
     // A guard left by another environment of this app (a development install, say) names a rule this install doesn't
     // offer, and Jira then fails every move through that transition. Drop those before adding this install's guard.
-    const offered = new Set((caps.forgeRules ?? []).map((r) => r.ruleKey));
-    const stale = (v: { ruleKey: string }) => /\/static\/fh-guard(-expression)?$/.test(v.ruleKey) && !offered.has(v.ruleKey);
+    // Forge validators share one ruleKey; the extension id (with its environment) is in parameters.key.
+    const offered = new Set((caps.forgeRules ?? []).map((r) => r.id));
+    const stale = (v: { parameters?: Record<string, string> }) => {
+      const key = v.parameters?.key ?? '';
+      return /\/static\/fh-guard(-expression)?$/.test(key) && !offered.has(key);
+    };
     for (const t of wf.transitions) {
       if (t.validators?.some(stale)) t.validators = t.validators.filter((v) => !stale(v));
       const target = targetForStatus(statusName.get(t.toStatusReference) ?? '');

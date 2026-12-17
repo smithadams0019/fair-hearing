@@ -82,7 +82,7 @@ export function Casebook() {
           <Tab>Learn from tribunal cases</Tab>
         </TabList>
         <TabPanel>
-          <YourCases onTry={() => first && void openCase.open(first.id)} trying={openCase.opening !== null} onLearn={() => setTab(1)} />
+          <YourCases onTry={() => first && void openCase.open(first.id)} trying={openCase.opening !== null} onLearn={() => setTab(1)} refresh={openCase.opened} />
         </TabPanel>
         <TabPanel>
           <Replays onOpen={(id) => void openCase.open(id)} opening={openCase.opening} />
@@ -125,7 +125,7 @@ function OpenResult({ opened, error }: ReturnType<typeof useOpenCase>) {
   );
 }
 
-function YourCases({ onTry, trying, onLearn }: { onTry: () => void; trying: boolean; onLearn: () => void }) {
+function YourCases({ onTry, trying, onLearn, refresh }: { onTry: () => void; trying: boolean; onLearn: () => void; refresh: unknown }) {
   const [rows, setRows] = useState<CaseRow[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const load = useCallback(() => {
@@ -134,7 +134,8 @@ function YourCases({ onTry, trying, onLearn }: { onTry: () => void; trying: bool
       .then((r) => setRows(r.cases))
       .catch((e) => setError(e instanceof Error ? e.message : 'Could not load your cases.'));
   }, []);
-  useEffect(load, [load]);
+  // Reload when a tribunal case has just been opened in the HR space, so it shows in the list straight away.
+  useEffect(load, [load, refresh]);
 
   if (error)
     return (

@@ -43,8 +43,9 @@ England and Wales, Scotland and Northern Ireland, 2016–2029, bundled with the 
 
 ## Install
 
-Install link: _added when the production version is shared._ Needs Jira with Jira Service Management. The three-minute path for
-judges is in [docs/JUDGES.md](docs/JUDGES.md).
+**[Install Fair Hearing](https://developer.atlassian.com/console/install/cd5f6058-5b18-4746-a407-1e98e77139ec?signature=AYABeD%2FwcnobG8v6zSl3SA9TnnEAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB7b705sfugzgCAVM%2BFOiH1QAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDJP3jhATVJEC4mTszwIBEIA7A8Y%2FdQvHcOIwndJ2GLia4GoYv4tisRJismJf2TJE2poKpLgE3ARkt%2Bvx9nH4u3II3VLrVAUxsTk1pecAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGz59KV4m6BIoi%2Fn1og4AflAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM2NRkVysXZpXlWPZ1AgEQgDsR0a2R9Q5znr1EVd7tUFBymzsfHQg8XXiI00hr2GwXzEFJ10URV2lDbdqpD6r%2FGUM7pMQMjCXM4xgFsAAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAbbbc1mc9vJtDWLgD7H%2FUJUAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzd3E6gC9WoC8UNAIcCARCAO7OdC5XI99ysexhoPlw4qxLmxMNCeYNxJoZ%2BPVrSM6SErnPJ3Sc49V1oMxeb1uZNP8zhAoVSUDeJ15FGAgAAAAAMAAAQAAAAAAAAAAAAAAAAAN4atMMFiCiotUlbA9AtMxn%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJR5jgLVtiqUrcGtFq3A0DnxF2vGGtiIsuzTc4lbU4%2FvSbKq61BS8fSE826zp6Ydb8SoyvH5doRKKs%2FHb7Obev7VIA%3D&product=jira)** as a site administrator, on a Jira site with **Jira Service Management**
+(it adds the guard to an HR space's workflow, so it needs admin scopes). Then Apps → Fair Hearing → **Try it on a tribunal case**.
+The three-minute path for judges is in [docs/JUDGES.md](docs/JUDGES.md).
 
 ## Evaluation
 
