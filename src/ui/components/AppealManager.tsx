@@ -56,8 +56,11 @@ export function AppealManager({ officer, check, viewer, overridden, exception = 
     setBusy(true);
     setResults([]);
     setQuery('');
+    setError(null);
     try {
       await onChoose({ accountId, label });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'That person could not be chosen. Try again.');
     } finally {
       setBusy(false);
     }
@@ -68,6 +71,11 @@ export function AppealManager({ officer, check, viewer, overridden, exception = 
 
   return (
     <div className={styles.wrap}>
+      {error && !showOverride ? (
+        <p className={styles.hint} role="alert">
+          {error}
+        </p>
+      ) : null}
       {officer && check ? (
         failing && quiet ? (
           <div className={styles.quietBox}>
@@ -125,15 +133,23 @@ export function AppealManager({ officer, check, viewer, overridden, exception = 
             onSubmit={async (e) => {
               e.preventDefault();
               if (reason.trim().length < 40) return setError('Write at least 40 characters so the record explains it.');
+              if (busy) return;
               setError(null);
-              await onOverride(reason.trim());
+              setBusy(true);
+              try {
+                await onOverride(reason.trim());
+              } catch (err) {
+                setError(err instanceof Error ? err.message : 'The exception could not be recorded. Try again.');
+              } finally {
+                setBusy(false);
+              }
             }}
           >
             <label htmlFor="override-reason">Why can't anyone else hear it? Only a project administrator can record this, and it stays on the case record.</label>
             <TextArea id="override-reason" value={reason} onChange={(e) => setReason(e.currentTarget.value)} minimumRows={3} />
             {error ? <p className={styles.hint} role="alert">{error}</p> : <p className={styles.hint}>{reason.trim().length} of at least 40 characters</p>}
             <div>
-              <Button type="submit">Keep this appeal manager</Button>
+              <Button type="submit" isLoading={busy}>Keep this appeal manager</Button>
             </div>
           </form>
         ) : (

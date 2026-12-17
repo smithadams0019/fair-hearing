@@ -89,7 +89,15 @@ export async function jiraInvolvement(issueKey: string, accountId: string, opts:
 
   for (const key of keys) {
     const link = opts.siteUrl ? `${opts.siteUrl}/browse/${key}` : undefined;
-    const comments = await asApp<{ comments: Comment[] }>(route`/rest/api/3/issue/${key}/comment?maxResults=100`);
+    // only the case itself is critical: a linked work item the app can't read (secured, deleted, busy) is skipped
+    let comments: { comments: Comment[] };
+    try {
+      comments = await asApp<{ comments: Comment[] }>(route`/rest/api/3/issue/${key}/comment?maxResults=100`);
+    } catch (err) {
+      if (key === issueKey) throw err;
+      console.warn('involvement: skipped linked work item', key, String(err));
+      continue;
+    }
     for (const c of comments.comments) {
       if (c.author?.accountId !== accountId) continue;
       const text = plainText(c.body);
@@ -103,7 +111,10 @@ export async function jiraInvolvement(issueKey: string, accountId: string, opts:
         weight: 'fail',
       });
     }
-    const log = await asApp<{ values: ChangelogEntry[] }>(route`/rest/api/3/issue/${key}/changelog?maxResults=100`);
+    const log = await asApp<{ values: ChangelogEntry[] }>(route`/rest/api/3/issue/${key}/changelog?maxResults=100`).catch((err) => {
+      if (key === issueKey) throw err;
+      return { values: [] as ChangelogEntry[] };
+    });
     const edits = log.values.filter((v) => v.author?.accountId === accountId);
     const assigned = log.values.find((v) => v.items.some((i) => i.field === 'assignee' && i.to === accountId));
     if (assigned) out.push({ source: 'jira', what: `was assigned ${key === issueKey ? 'this case' : key}`, on: assigned.created.slice(0, 10), weight: 'fail', ...(link ? { url: link } : {}) });

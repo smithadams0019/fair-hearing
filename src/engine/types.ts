@@ -108,6 +108,8 @@ export interface Party {
 
 export interface Override {
   ruleId: string;
+  /** What was excused: "officer:<party id>" for the appeal manager, else the breach as it stood. Older overrides have none. */
+  excused?: string;
   reason: string;
   actor: string;
   at: IsoDate;

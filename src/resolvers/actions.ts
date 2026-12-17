@@ -1,6 +1,7 @@
 // Rovo actions, MCP tools and the Automation action. Each one is a thin call into the same engine the
 // validator uses, so a person, Rovo, Claude over MCP and an Automation rule all get identical answers.
 
+import api, { route } from '@forge/api';
 import { evaluateTransition, citeShort } from '../engine/evaluate';
 import { formatDay, nationLabel, s10Window } from '../engine/calendar/workingDays';
 import { independence } from '../engine/independence';
@@ -70,7 +71,14 @@ export async function checkIndependence(payload: ActionPayload): Promise<string>
     const person = str(payload, 'person');
     const { stored } = await caseFor(issueKey);
     const party = stored.facts.parties.find((p) => p.accountId === person || p.label.toLowerCase() === person.toLowerCase());
-    const accountId = party?.accountId ?? (person.includes(':') ? person : undefined);
+    // an account id (either form, no spaces), or a name Jira can match to exactly one person
+    let accountId = party?.accountId ?? (/^[\w:-]{10,128}$/.test(person) ? person : undefined);
+    if (!accountId) {
+      const found = await api.asUser().requestJira(route`/rest/api/3/user/search?query=${person}&maxResults=2`).then((r) => (r.ok ? r.json() : [])).catch(() => []) as { accountId: string; accountType?: string }[];
+      const people = found.filter((u) => u.accountType !== 'app');
+      if (people.length === 1) accountId = people[0]!.accountId;
+    }
+    if (!accountId && !party) return `NOT CHECKED: Fair Hearing couldn't tell who "${person}" is, so Jira wasn't searched. Give their Atlassian account or choose them on the case's panel.`;
     const evidence = accountId ? beforeCutoff(await jiraInvolvement(issueKey, accountId, { playMode: Boolean(stored.meta.playAccount) }), appealCutoff(stored.facts)) : [];
     const r = independence(stored.facts, { ...(party ? { partyId: party.id } : {}), ...(accountId ? { accountId } : {}), label: party?.label ?? person }, 'appeal_officer', evidence, ['case', 'jira']);
     const rule = getRuleSet(stored.facts.ruleSetId).rules.find((x) => x.id.endsWith('-appeal-independent'));

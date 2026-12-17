@@ -64,7 +64,12 @@ export function portalView(facts: CaseFacts, asOf: IsoDate): PortalView {
     };
   });
 
-  const proposed = [...facts.events].reverse().find((ev) => ev.kind === 'hearing_proposed' && ev.meetingOn && ev.meetingOn >= asOf);
+  // the meeting still to come: not a proposal that was replaced, and not one whose meeting has since been held
+  const superseded = new Set(facts.events.map((ev) => ev.supersedes).filter(Boolean));
+  const live = facts.events.filter((ev) => !superseded.has(ev.id) && ev.happened !== false);
+  const heldSince = (on: string | null) =>
+    live.some((ev) => (ev.kind === 'hearing_held' || ev.kind === 'appeal_heard' || ev.kind === 'grievance_meeting') && ev.on && (!on || ev.on >= on));
+  const proposed = [...live].reverse().find((ev) => ev.kind === 'hearing_proposed' && ev.meetingOn && ev.meetingOn >= asOf && !heldSince(ev.on));
   const asked = [...facts.events].reverse().find((ev) => ev.kind === 'companion_postponement_requested' && ev.meetingOn === proposed?.meetingOn);
   const meeting = proposed?.meetingOn
     ? { on: proposed.meetingOn, time: proposed.meetingTime ?? null, place: proposed.meetingPlace ?? null, companionWindowEnds: s10Window(proposed.meetingOn, facts.nation).lastDay, postponementAsked: asked?.alternativeOn ?? null }

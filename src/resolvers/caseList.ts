@@ -24,26 +24,29 @@ export interface CaseRow {
 export async function listCases(): Promise<CaseRow[]> {
   const ids = await listCaseIssueIds();
   if (!ids.length) return [];
-  const keys = ids.map((c) => c.issue_key).slice(0, 100);
+  // by issue id, which survives a move to another project or a key rename
+  const keys = ids.map((c) => String(c.issue_id)).slice(0, 100);
   // Ask Jira as the person, so work item security on HR cases decides what they see.
   // Bulk fetch, not a JQL search: one deleted or moved case would make "key in (...)" fail and empty the whole list.
-  const found = await asUser<{ issues: { key: string; fields: { summary: string } }[] }>(route`/rest/api/3/issue/bulkfetch`, {
+  const found = await asUser<{ issues: { id: string; key: string; fields: { summary: string } }[] }>(route`/rest/api/3/issue/bulkfetch`, {
     method: 'POST',
     body: JSON.stringify({ issueIdsOrKeys: keys, fields: ['summary'] }),
-  }).catch(() => ({ issues: [] }));
-  const visible = new Map(found.issues.map((i) => [i.key, i.fields.summary]));
+  });
+  // a failed fetch throws: the home page shows its error with Try again, never "No cases tracked yet"
+  const visible = new Map(found.issues.map((i) => [String(i.id), { key: i.key, summary: i.fields.summary }]));
   const today = londonToday();
   const rows: CaseRow[] = [];
   for (const c of ids) {
-    const summary = visible.get(c.issue_key);
-    if (summary === undefined) continue;
+    const seen = visible.get(String(c.issue_id));
+    if (!seen) continue;
+    const summary = seen.summary;
     const stored = await loadCase(c.issue_id);
     if (!stored) continue;
     const e = evaluate(stored.facts, today);
     const rules = getRuleSet(stored.facts.ruleSetId).rules;
     const held = e.breaches.find((b) => rules.find((r) => r.id === b.ruleId)?.severity === 'refuse');
     rows.push({
-      key: c.issue_key,
+      key: seen.key,
       issueId: c.issue_id,
       summary,
       caseType: stored.facts.caseType,

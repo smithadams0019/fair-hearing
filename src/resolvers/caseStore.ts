@@ -46,8 +46,8 @@ export async function loadCase(issueId: string): Promise<StoredCase | null> {
     'SELECT id, kind, occurred_on, body_json, source, recorded_by FROM fh_event WHERE issue_id = ? ORDER BY occurred_on, created_at',
     issueId,
   );
-  const overrides = await query<{ rule_id: string; reason: string; actor: string; at: unknown }>(
-    'SELECT rule_id, reason, actor, at FROM fh_override WHERE issue_id = ?',
+  const overrides = await query<{ rule_id: string; reason: string; actor: string; at: unknown; excused: string | null }>(
+    'SELECT rule_id, reason, actor, at, excused FROM fh_override WHERE issue_id = ?',
     issueId,
   );
   const flags = row.flags_json ? (JSON.parse(row.flags_json) as Partial<CaseFacts>) : {};
@@ -64,7 +64,7 @@ export async function loadCase(issueId: string): Promise<StoredCase | null> {
       source: e.source,
       ...(e.recorded_by ? { recordedBy: e.recorded_by } : {}),
     })),
-    overrides: overrides.map<Override>((o) => ({ ruleId: o.rule_id, reason: o.reason, actor: o.actor, at: dateOnly(o.at) as string })),
+    overrides: overrides.map<Override>((o) => ({ ruleId: o.rule_id, reason: o.reason, actor: o.actor, at: dateOnly(o.at) as string, ...(o.excused ? { excused: o.excused } : {}) })),
     ...flags,
   };
   return {
@@ -150,13 +150,14 @@ export async function addEvent(issueId: string, event: ProcEvent, actor: string)
 
 export async function addOverride(issueId: string, override: Override & { id: string }): Promise<void> {
   await run(
-    'INSERT INTO fh_override (id, issue_id, rule_id, reason, actor, at) VALUES (?, ?, ?, ?, ?, ?)',
+    'INSERT INTO fh_override (id, issue_id, rule_id, reason, actor, at, excused) VALUES (?, ?, ?, ?, ?, ?, ?)',
     override.id,
     issueId,
     override.ruleId,
     override.reason,
     override.actor,
     override.at,
+    override.excused ?? null,
   );
   await appendAudit(issueId, 'override_recorded', override);
 }

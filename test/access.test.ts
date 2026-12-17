@@ -23,3 +23,21 @@ describe('who may call what', () => {
     expect(settingsNeedAdmin({}, cur)).toBe(false);
   });
 });
+
+describe('settings that switch checks off', () => {
+  const cur = { redundancy: false, ruleSetId: 'UK-ACAS-DG-2015', caseType: 'disciplinary', grossMisconduct: true };
+  it('treat a new case type and clearing gross misconduct as exceptions', () => {
+    expect(settingsNeedAdmin({ caseType: 'grievance' }, cur)).toBe(true);
+    expect(settingsNeedAdmin({ grossMisconduct: false }, cur)).toBe(true);
+    expect(settingsNeedAdmin({ grossMisconduct: true, caseType: 'disciplinary' }, cur)).toBe(false);
+  });
+});
+
+import { sharedWith } from '../src/resolvers/openCase';
+describe('a workflow shared with other projects', () => {
+  it('is recognised and left alone', () => {
+    expect(sharedWith([{ projectId: '10204' }, { projectId: '10300' }], '10204')).toBe(true);
+    expect(sharedWith([{ projectId: '10204' }], '10204')).toBe(false);
+    expect(sharedWith(undefined, '10204')).toBe(false);
+  });
+});

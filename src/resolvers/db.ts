@@ -105,6 +105,8 @@ const migrations: [string, string][] = [
       UNIQUE KEY fh_chain_link (issue_id, prev_sha256)
     )`,
   ],
+  // what an override excused (the appeal manager, or the breach as it stood), so it doesn't silence later breaches
+  ['009_override_excused', 'ALTER TABLE fh_override ADD COLUMN excused TEXT NULL'],
 ];
 
 let migrated: Promise<void> | null = null;

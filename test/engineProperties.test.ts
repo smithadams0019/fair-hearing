@@ -119,7 +119,13 @@ describe('engine properties (1,000 random cases each)', () => {
     fc.assert(
       fc.property(caseArb, (f) => {
         const rec = new Set(evaluate(f, asOf, { mode: 'record' }).breaches.map((b) => b.ruleId));
-        for (const b of evaluate(f, asOf, { mode: 'findings' }).breaches) expect(rec.has(b.ruleId)).toBe(true);
+        // the one deliberate difference: on the live record a re-sent invitation replaces the first, while findings
+        // describe the first, so what the invitation said can differ between the modes when there are two
+        const resent = f.events.filter((e) => e.kind === 'notice_sent').length > 1;
+        for (const b of evaluate(f, asOf, { mode: 'findings' }).breaches) {
+          if (resent && /-(evidence|right-accompanied)$/.test(b.ruleId)) continue;
+          expect(rec.has(b.ruleId)).toBe(true);
+        }
       }),
       runs,
     );

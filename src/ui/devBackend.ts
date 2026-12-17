@@ -79,7 +79,8 @@ export async function devInvoke(name: string, payload: Record<string, unknown>):
       return delay(view());
     case 'startCase':
       facts = { caseType: payload.caseType as CaseFacts['caseType'], nation: payload.nation as CaseFacts['nation'], ruleSetId: payload.ruleSetId as CaseFacts['ruleSetId'], parties: [], events: [] };
-      return delay(view());
+      // as the real resolver does for a project admin in an HR space: the check goes on the workflow
+      return delay({ ...view(), guard: { attached: true, transitions: ['Outcome Determination'], note: null } });
     case 'updateCase':
       if (facts) facts = { ...facts, ...(payload as Partial<CaseFacts>) };
       return delay(view());

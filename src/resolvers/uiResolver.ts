@@ -4,7 +4,7 @@
 import Resolver from '@forge/resolver';
 import api, { route } from '@forge/api';
 import { s10Window, formatDay } from '../engine/calendar/workingDays';
-import { evaluate } from '../engine/evaluate';
+import { evaluate, excusedKey } from '../engine/evaluate';
 import { independence } from '../engine/independence';
 import { portalView } from '../engine/portalView';
 import type { CaseType, EventKind, Nation, ProcEvent, Role, RuleSetId } from '../engine/types';
@@ -13,7 +13,8 @@ import { addEvent, addOverride, createCase, listCaseIssueIds, loadCase, setParty
 import { appealCutoff, beforeCutoff, jiraInvolvement } from './involvement';
 import type { Involvement, EvidenceSource } from '../engine/independence';
 import { addComment, appGetIssue, appUser, londonToday, userAdministersProject, userCanEdit, userCanSee, userIsJiraAdmin } from './jira';
-import { needFor, settingsNeedAdmin } from './access';
+import { needFor, settingsNeedAdmin, validCaseType, validNation } from './access';
+import { allRuleSets } from '../engine/ruleSets';
 import { guardSpaceOf, openAsCase, setupStatus } from './openCase';
 import { getDefaults, listCases, setDefaults, type Defaults } from './caseList';
 import { channelFor, syncVerdict } from './verdictSync';
@@ -95,6 +96,9 @@ define('getCase', async ({ payload, context }) => {
 define('startCase', async ({ payload, context }) => {
   const ctx = context as Ctx;
   const p = payload as { caseType: CaseType; nation: Nation; ruleSetId: RuleSetId };
+  if (!validCaseType(p.caseType)) throw new Error('A case is disciplinary or a grievance.');
+  if (!validNation(p.nation)) throw new Error('Choose England and Wales, Scotland or Northern Ireland.');
+  if (!allRuleSets().some((r) => r.ruleSetId === p.ruleSetId)) throw new Error('Unknown rule set.');
   const issue = await editableIssue(ctx);
   if (await loadCase(issue.id)) return { issue, ...(await caseView(issue.id, ctx)) };
   await createCase({ issueId: issue.id, issueKey: issue.key, caseType: p.caseType, nation: p.nation, ruleSetId: p.ruleSetId, openedOn: londonToday() }, ctx.accountId ?? 'unknown');
@@ -109,9 +113,15 @@ define('updateCase', async ({ payload, context }) => {
   const ctx = context as Ctx;
   const p = payload as { nation?: Nation; ruleSetId?: RuleSetId; caseType?: CaseType; grossMisconduct?: boolean; redundancy?: boolean };
   const issue = await editableIssue(ctx);
+  if (p.caseType !== undefined && !validCaseType(p.caseType)) throw new Error('A case is disciplinary or a grievance.');
+  if (p.nation !== undefined && !validNation(p.nation)) throw new Error('Choose England and Wales, Scotland or Northern Ireland.');
+  if (p.ruleSetId !== undefined && !allRuleSets().some((r) => r.ruleSetId === p.ruleSetId)) throw new Error('Unknown rule set.');
   const flags = p.grossMisconduct !== undefined || p.redundancy !== undefined ? { grossMisconduct: Boolean(p.grossMisconduct), redundancy: Boolean(p.redundancy) } : undefined;
   const current = await loadCase(issue.id);
-  if (current && settingsNeedAdmin({ ...(p.redundancy !== undefined ? { redundancy: Boolean(p.redundancy) } : {}), ...(p.ruleSetId ? { ruleSetId: p.ruleSetId } : {}) }, { redundancy: Boolean(current.facts.redundancy), ruleSetId: current.facts.ruleSetId })
+  if (current && settingsNeedAdmin({
+    ...(p.redundancy !== undefined ? { redundancy: Boolean(p.redundancy) } : {}), ...(p.ruleSetId ? { ruleSetId: p.ruleSetId } : {}),
+    ...(p.caseType ? { caseType: p.caseType } : {}), ...(p.grossMisconduct !== undefined ? { grossMisconduct: Boolean(p.grossMisconduct) } : {}),
+  }, { redundancy: Boolean(current.facts.redundancy), ruleSetId: current.facts.ruleSetId, caseType: current.facts.caseType, grossMisconduct: Boolean(current.facts.grossMisconduct) })
     && !(issue.projectId && (await userAdministersProject(issue.projectId))))
     throw new Error('Switching off checks or changing the rules is an exception: only an administrator of this project can do it.');
   await updateCaseSettings(issue.id, { ...(p.nation ? { nation: p.nation } : {}), ...(p.ruleSetId ? { ruleSetId: p.ruleSetId } : {}), ...(p.caseType ? { caseType: p.caseType } : {}), ...(flags ? { flags } : {}) }, ctx.accountId ?? 'unknown');
@@ -172,7 +182,10 @@ define('setParty', async ({ payload, context }) => {
   const stored = await loadCase(issue.id);
   if (!stored) throw new Error('Not a Fair Hearing case.');
   const existing = stored.facts.parties.find((x) => x.role === p.role && p.role !== 'witness');
-  await setParty(issue.id, { id: existing?.id ?? newId('party'), role: p.role, label: p.label.slice(0, 120), ...(p.accountId ? { accountId: p.accountId } : {}) }, ctx.accountId ?? 'unknown');
+  // a chosen person is named from Jira, never from what the browser sent ("You" would then read as the reader)
+  const named = p.accountId ? (await appUser(p.accountId).catch(() => null))?.displayName : undefined;
+  const label = (named ?? (p.label === 'You' ? 'A colleague' : p.label)).slice(0, 120);
+  await setParty(issue.id, { id: existing?.id ?? newId('party'), role: p.role, label, ...(p.accountId ? { accountId: p.accountId } : {}) }, ctx.accountId ?? 'unknown');
   await syncVerdict(issue.id, null, 'party');
   return { issue, ...(await caseView(issue.id, ctx)) };
 });
@@ -197,7 +210,11 @@ define('addOverride', async ({ payload, context }) => {
   const issue = await issueFromContext(ctx);
   if (!issue.projectId || !(await userAdministersProject(issue.projectId)))
     throw new Error('Only an administrator of this project can record an exception. Ask them to open this case.');
-  await addOverride(issue.id, { id: newId('ov'), ruleId: p.ruleId, reason: p.reason.trim().slice(0, 1000), actor: ctx.accountId ?? 'unknown', at: londonToday() });
+  // record what is being excused, so a later breach of the same rule (another appeal manager, say) is not silenced
+  const now = await caseView(issue.id, ctx);
+  const breach = now.evaluation?.breaches.find((b) => b.ruleId === p.ruleId && b.verdict === 'breached');
+  if (!breach || !now.stored) throw new Error('That rule is not breached on this case, so there is nothing to keep as an exception.');
+  await addOverride(issue.id, { id: newId('ov'), ruleId: p.ruleId, excused: excusedKey(now.stored.facts, breach), reason: p.reason.trim().slice(0, 1000), actor: ctx.accountId ?? 'unknown', at: londonToday() });
   await syncVerdict(issue.id, null, 'override');
   return { issue, ...(await caseView(issue.id, ctx)) };
 });
@@ -254,9 +271,18 @@ async function portalCase(ctx: Ctx) {
   if (!key) throw new Error('No request in context.');
   const res = await api.asUser().requestJira(route`/rest/servicedeskapi/request/${key}`);
   if (!res.ok) throw new Error('You can’t see this request.');
-  const request = (await res.json()) as { issueId: string; issueKey: string };
+  const request = (await res.json()) as { issueId: string; issueKey: string; reporter?: { accountId?: string } };
   const stored = await loadCase(String(request.issueId));
   return { request, stored };
+}
+
+/** Only the employee acts on the portal: the request's reporter, or the case's named subject. Others may only look. */
+function requireEmployee(ctx: Ctx, request: { reporter?: { accountId?: string } }, stored: Awaited<ReturnType<typeof loadCase>>) {
+  const me = ctx.accountId;
+  const subject = stored?.facts.parties.find((p) => p.role === 'subject')?.accountId;
+  if (!me || (me !== request.reporter?.accountId && me !== subject)) {
+    throw new Error('Only the employee this case is about can do this here.');
+  }
 }
 
 define('portalView', async ({ context }) => {
@@ -268,6 +294,7 @@ define('portalView', async ({ context }) => {
 define('portalAcknowledge', async ({ payload, context }) => {
   const ctx = context as Ctx;
   const { request, stored } = await portalCase(ctx);
+  requireEmployee(ctx, request, stored);
   if (!stored) throw new Error('Not a Fair Hearing case.');
   const station = (payload as { station: ProcEvent['station'] }).station;
   await addEvent(String(request.issueId), { id: newId('ack'), kind: 'acknowledged', on: londonToday(), source: 'portal', ...(station ? { station } : {}) }, ctx.accountId ?? 'customer');
@@ -279,6 +306,7 @@ define('portalAcknowledge', async ({ payload, context }) => {
 define('portalCompanion', async ({ payload, context }) => {
   const ctx = context as Ctx;
   const { request, stored } = await portalCase(ctx);
+  requireEmployee(ctx, request, stored);
   if (!stored) throw new Error('Not a Fair Hearing case.');
   const alternativeOn = String((payload as { alternativeOn?: string }).alternativeOn ?? '');
   if (!ISO.test(alternativeOn)) throw new Error('Choose a date.');
@@ -298,7 +326,8 @@ define('portalCompanion', async ({ payload, context }) => {
 });
 
 define('portalAsk', async ({ payload, context }) => {
-  const { request } = await portalCase(context as Ctx);
+  const { request, stored } = await portalCase(context as Ctx);
+  requireEmployee(context as Ctx, request, stored);
   const text = String((payload as { text?: string }).text ?? '').trim().slice(0, 2000);
   if (!text) throw new Error('Write your question first.');
   const res = await api.asUser().requestJira(route`/rest/servicedeskapi/request/${request.issueKey}/comment`, {

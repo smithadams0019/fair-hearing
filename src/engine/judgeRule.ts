@@ -86,7 +86,9 @@ export function judge(rule: Rule, facts: CaseFacts, f: Facts, opts: EvaluateOpti
     }
     case 'evidence':
     case 'right-accompanied': {
-      const notice = f.first('notice_sent');
+      // on the live record a re-sent invitation replaces the earlier one, so what counts is what the latest one
+      // said; a tribunal's findings are about the first, so benchmark scoring reads that (published figures unchanged)
+      const notice = opts.mode === 'findings' ? f.first('notice_sent') : f.last('notice_sent');
       if (!notice) return result(id, 'not_applicable', 'No notice yet.');
       const flag = suffix(rule) === 'evidence' ? notice.notice?.evidence : notice.notice?.rightToBeAccompanied;
       const what = suffix(rule) === 'evidence' ? 'the written evidence' : 'the right to be accompanied';
@@ -97,7 +99,10 @@ export function judge(rule: Rule, facts: CaseFacts, f: Facts, opts: EvaluateOpti
     case 'hearing': {
       const hearing = f.first('hearing_held');
       if (hearing) return result(id, 'met', 'Hearing recorded.', hearing.on);
-      if (f.all('employee_absent').length >= 2) {
+      // two missed meetings, not one recorded twice: on the live record they must fall on different days
+      const absent = f.all('employee_absent');
+      const missed = opts.mode === 'findings' ? absent.length : new Set(absent.map((e) => e.on ?? e.id)).size;
+      if (missed >= 2) {
         return result(id, 'not_applicable', 'The employee did not attend twice; the Code allows a decision on the evidence available.');
       }
       if (f.denied('hearing_held')) return result(id, 'breached', 'The facts say no hearing was held.');
@@ -140,6 +145,11 @@ export function judge(rule: Rule, facts: CaseFacts, f: Facts, opts: EvaluateOpti
       if (!decision || !outcome) return result(id, 'not_applicable', 'No decision yet.');
       const applies = wantsDismissal ? outcome === 'dismissal' : outcome === 'warning' || outcome === 'final_warning';
       if (!applies) return result(id, 'not_applicable', `Does not apply to this outcome.`);
+      // on the live record a dismissal letter must give the reasons as well as the right of appeal (¶22), whatever else
+      // is on record (benchmark scoring keeps the original order, published figures unchanged)
+      if (wantsDismissal && decision.decision?.reasons === false && opts.mode !== 'findings') {
+        return result(id, 'breached', 'The dismissal letter did not give the reasons.', decision.on);
+      }
       const offered = f.first('appeal_offered') ?? f.first('appeal_lodged');
       if (offered || decision.decision?.rightOfAppeal === true) return result(id, 'met', 'The right of appeal was given.', offered?.on ?? decision.on);
       if (f.denied('appeal_offered') || decision.decision?.rightOfAppeal === false) {
@@ -183,10 +193,14 @@ export function judge(rule: Rule, facts: CaseFacts, f: Facts, opts: EvaluateOpti
     case 'appeal-result':
     case 'g-appeal-result': {
       const heard = f.last('appeal_heard');
+      const lodged = f.first('appeal_lodged');
+      // closing a case with an appeal still open: it must be heard and its result sent first
+      if (!heard && lodged && opts.closing) return result(id, 'breached', 'An appeal was lodged and has not been heard.', lodged.on);
       if (!heard) return result(id, 'not_applicable', 'No appeal heard yet.');
       const out = f.last('appeal_outcome_sent');
       if (out) return result(id, 'met', 'Appeal result sent in writing.', out.on);
       if (f.denied('appeal_outcome_sent')) return result(id, 'breached', 'The appeal result was not given in writing.');
+      if (opts.closing) return result(id, 'breached', 'The appeal result has not been sent in writing.', heard.on);
       return result(id, 'silent', 'Appeal result not yet sent.', heard.on);
     }
     case 'g-handler': {

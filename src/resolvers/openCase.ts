@@ -59,7 +59,7 @@ interface WorkflowTransition {
   [k: string]: unknown;
 }
 interface WorkflowRead {
-  workflows: { id: string; name: string; version: unknown; statuses: unknown[]; transitions: WorkflowTransition[] }[];
+  workflows: { id: string; name: string; version: unknown; statuses: unknown[]; transitions: WorkflowTransition[]; usages?: { projectId?: string }[] }[];
   statuses: { id: string; name: string; statusReference: string; statusCategory: string; description?: string }[];
 }
 
@@ -67,6 +67,11 @@ export interface GuardResult {
   attached: boolean;
   transitions: string[];
   note: string | null;
+}
+
+/** Whether a workflow's usages name any project other than this one. */
+export function sharedWith(usages: { projectId?: string }[] | undefined, projectId: string): boolean {
+  return (usages ?? []).some((u) => u.projectId !== undefined && String(u.projectId) !== String(projectId));
 }
 
 /** Puts the guard on every transition into an outcome or a closing status of the Case workflow. */
@@ -85,6 +90,10 @@ export async function attachGuard(project: Project, issueTypeName = 'Case'): Pro
     });
     const wf = read.workflows[0];
     if (!wf) return { attached: false, transitions: [], note: `Workflow ${workflowName} could not be read.` };
+    // a workflow other projects use too is never changed: the check would then run on their work items
+    if (sharedWith(wf.usages, project.id)) {
+      return { attached: false, transitions: [], note: `Workflow ${workflowName} is shared with other projects, so the app left it alone. Give this HR space a workflow of its own, then start a case again.` };
+    }
     const caps = await asApp<{ forgeRules?: { id: string; name: string; ruleKey: string }[] }>(route`/rest/api/3/workflows/capabilities?workflowId=${wf.id}`);
     const guard = caps.forgeRules?.find((r) => r.name === GUARD_NAME);
     if (!guard) return { attached: false, transitions: [], note: 'The guard is not offered for this workflow yet.' };

@@ -38,6 +38,7 @@ interface Opened {
   projectCreated: boolean;
   guard: { attached: boolean; transitions: string[]; note: string | null };
   status?: string | null;
+  replayId?: string;
 }
 
 function useOpenCase() {
@@ -48,7 +49,7 @@ function useOpenCase() {
     setOpening(replayId);
     setError(null);
     try {
-      setOpened(await call<Opened>('openAsCase', { replayId }));
+      setOpened({ ...(await call<Opened>('openAsCase', { replayId })), replayId });
     } catch (e) {
       setError(e instanceof Error ? e.message : 'The case could not be created.');
     } finally {
@@ -107,6 +108,16 @@ export function Casebook() {
 // The try-it case: the cleanest replay, where the first refusal is a step the tribunal itself penalised.
 const first = casebook.find((c) => c.id === 'R2') ?? casebook[0];
 
+/** What to try on the opened case: the step its tribunal penalised decides where Jira refuses. */
+function nextTry(replayId?: string): string {
+  const entry = casebook.find((c) => c.id === replayId);
+  const station = entry ? findRule(entry.expected.ruleId)?.station : undefined;
+  if (station === 'appeal_heard') {
+    return "On its panel, choose yourself as appeal manager: you investigated, so the panel says why you can't hear it, and Jira won't close the case while you hold the appeal.";
+  }
+  return 'Move it to Outcome Determination and Jira will stop it and say why.';
+}
+
 function OpenResult({ opened, error }: ReturnType<typeof useOpenCase>) {
   if (error)
     return (
@@ -127,7 +138,7 @@ function OpenResult({ opened, error }: ReturnType<typeof useOpenCase>) {
     >
       <p>
         The dates are moved to today{opened.status ? ` and it is waiting in ${opened.status}` : ''}.{' '}
-        {opened.guard.attached ? 'Move it to Outcome Determination and Jira will stop it and say why.' : opened.guard.note}
+        {opened.guard.attached ? nextTry(opened.replayId) : opened.guard.note}
       </p>
     </SectionMessage>
   );

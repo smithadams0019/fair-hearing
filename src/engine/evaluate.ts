@@ -1,7 +1,7 @@
 // The procedure engine. Takes the facts of one case and a date, returns the rail, every rule verdict,
 // the next action and whether a guarded step is held. Pure and deterministic: same input, same output.
 
-import { formatDay, workingDaysBetween } from './calendar/workingDays';
+import { formatDay, s10Window, workingDaysBetween } from './calendar/workingDays';
 import type { Involvement } from './independence';
 import { Facts, judge } from './judgeRule';
 import { getRuleSet } from './ruleSets';
@@ -31,6 +31,8 @@ export interface EvaluateOptions {
   appealOfficerEvidence?: Involvement[];
   /** The case is being moved to an outcome on this day: steps due before any decision are judged as if it were taken now. */
   decidingOn?: IsoDate;
+  /** The case is being closed: an appeal that was lodged must have been heard and its result sent. */
+  closing?: boolean;
 }
 
 const disciplinaryStations: StationId[] = [
@@ -75,8 +77,18 @@ export function liveEvents(facts: CaseFacts, asOf: IsoDate): ProcEvent[] {
     .sort((a, b) => (a.on ?? '9999').localeCompare(b.on ?? '9999'));
 }
 
+/** What a breach is about, for matching it to an override: the appeal manager by party, anything else by its wording. */
+export function excusedKey(facts: CaseFacts, r: RuleResult): string {
+  if (/appeal-independent$/.test(r.ruleId)) {
+    const officer = facts.parties.find((p) => p.role === 'appeal_officer');
+    if (officer) return `officer:${officer.id}`;
+  }
+  return r.reason;
+}
+
 function overridden(facts: CaseFacts, r: RuleResult): RuleResult {
-  const o = facts.overrides?.find((x) => x.ruleId === r.ruleId && x.reason.trim().length >= 40);
+  // an override excuses the breach it was recorded for, not every later breach of the same rule
+  const o = facts.overrides?.find((x) => x.ruleId === r.ruleId && x.reason.trim().length >= 40 && (!x.excused || x.excused === excusedKey(facts, r)));
   return o && r.verdict === 'breached' ? { ...r, verdict: 'overridden', reason: `${r.reason} Override recorded: ${o.reason}` } : r;
 }
 
@@ -199,6 +211,11 @@ export function evaluate(facts: CaseFacts, asOf: IsoDate, opts: EvaluateOptions 
     const req = f.last('companion_postponement_requested');
     if (req?.alternativeOn && req.alternativeOn >= asOf && (due.id === 'hearing' || due.id === 'grievance_meeting' || due.id === 'appeal_heard')) {
       nextDate = req.alternativeOn;
+      // inside the s.10 window the employer must move the meeting: say so, rather than the date it was first set for
+      if (req.meetingOn && req.alternativeOn <= s10Window(req.meetingOn, facts.nation).lastDay) {
+        const base = rule ? `${rule.next.replace(/\.$/, '')} (${citeShort(rule)}).` : stationLabels[due.id];
+        nextAction = `Move the meeting to ${formatDay(req.alternativeOn)}, the time the employee proposed (ERelA s.10). ${base}`;
+      }
     }
   }
 
@@ -246,7 +263,7 @@ export function evaluateTransition(
   if (facts.caseType === 'grievance' && (target === 'outcome' || target === 'dismissal')) target = 'grievance_outcome';
   else if (facts.caseType !== 'grievance' && target === 'grievance_outcome') target = 'outcome';
   // moving to an outcome is the decision: notice and meeting must already be on record
-  const deciding = target === 'outcome' || target === 'dismissal' || target === 'grievance_outcome' ? { decidingOn: asOf } : {};
+  const deciding = target === 'outcome' || target === 'dismissal' || target === 'grievance_outcome' ? { decidingOn: asOf } : target === 'close' ? { closing: true } : {};
   const evaluation = evaluate(facts, asOf, { mode: 'record', ...deciding, ...opts });
   if (!evaluation.applies) return { allow: true, ruleIds: [], message: null, evaluation };
   const ruleSet = getRuleSet(facts.ruleSetId);

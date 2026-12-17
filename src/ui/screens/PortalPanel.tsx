@@ -30,6 +30,20 @@ export function PortalPanel() {
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [acked, setAcked] = useState<string | null>(null);
+  // a failed action shows beside it; only a failed load replaces the page
+  const [formError, setFormError] = useState<string | null>(null);
+  const tryAction = async (fn: () => Promise<void>, fallback: string) => {
+    if (busy) return;
+    setBusy(true);
+    setFormError(null);
+    try {
+      await fn();
+    } catch (e) {
+      setFormError(e instanceof Error ? e.message : fallback);
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const load = useCallback(() => {
     call<PortalResponse>('portalView')
@@ -43,6 +57,9 @@ export function PortalPanel() {
       <div className={styles.portal}>
         <SectionMessage appearance="error" title="We couldn't load your process">
           <p>{error}</p>
+          <Button appearance="subtle" onClick={() => { setError(null); load(); }}>
+            Try again
+          </Button>
         </SectionMessage>
       </div>
     );
@@ -65,7 +82,7 @@ export function PortalPanel() {
       setData({ ...data, view: r.view });
       setMoving(false);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Your request could not be sent.');
+      setFormError(e instanceof Error ? e.message : 'Your request could not be sent.');
     } finally {
       setBusy(false);
     }
@@ -73,6 +90,11 @@ export function PortalPanel() {
 
   return (
     <div className={styles.portal}>
+      {formError ? (
+        <SectionMessage appearance="error">
+          <p>{formError}</p>
+        </SectionMessage>
+      ) : null}
       <section className={styles.card} aria-labelledby="fh-your-next">
         <span className={styles.kicker}>Your next step</span>
         {v.meeting ? (
@@ -105,10 +127,13 @@ export function PortalPanel() {
           {toAck ? (
             <Button
               appearance="primary"
-              onClick={async () => {
-                setData(await call<PortalResponse>('portalAcknowledge', { station: toAck.id }));
-                setAcked(toAck.id === 'written_notice' ? 'invitation' : 'letter');
-              }}
+              isLoading={busy}
+              onClick={() =>
+                tryAction(async () => {
+                  setData(await call<PortalResponse>('portalAcknowledge', { station: toAck.id }));
+                  setAcked(toAck.id === 'written_notice' ? 'invitation' : 'letter');
+                }, 'That could not be recorded. Try again.')
+              }
             >
               I've received the {toAck.id === 'written_notice' ? 'invitation' : 'letter'}
             </Button>
@@ -176,10 +201,13 @@ export function PortalPanel() {
               <Button
                 appearance="primary"
                 isDisabled={!question.trim()}
-                onClick={async () => {
-                  await call('portalAsk', { text: question });
-                  setSent(true);
-                }}
+                isLoading={busy}
+                onClick={() =>
+                  tryAction(async () => {
+                    await call('portalAsk', { text: question });
+                    setSent(true);
+                  }, 'Your question could not be sent. Try again.')
+                }
               >
                 Send
               </Button>

@@ -80,6 +80,8 @@ export function ProcedurePanel() {
   const [view, setView] = useState<CaseView | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [recording, setRecording] = useState<StationId | null>(null);
+  const [guardNote, setGuardNote] = useState<string | null>(null);
+  const [settingsError, setSettingsError] = useState<string | null>(null);
   const [why, setWhy] = useState(false);
   const [bothSides, setBothSides] = useState(false);
   const [settings, setSettings] = useState(false);
@@ -120,7 +122,18 @@ export function ProcedurePanel() {
         <Spinner size="medium" label="Loading the case" />
       </div>
     );
-  if (!view.stored || !view.evaluation) return <StartCase onStart={async (p) => setView(await call<CaseView>('startCase', p))} />;
+  if (!view.stored || !view.evaluation) {
+    return (
+      <StartCase
+        onStart={async (p) => {
+          const v = await call<CaseView & { guard?: { attached: boolean; note: string | null } | null }>('startCase', p);
+          // tracked, but Jira's own check isn't on this space's workflow: say so, the panel's promise depends on it
+          if (!v.guard?.attached) setGuardNote(v.guard?.note ?? 'Jira will not refuse a missing step on this case until a project administrator opens it once, which puts the check on the workflow.');
+          setView(v);
+        }}
+      />
+    );
+  }
 
   const { facts, meta } = view.stored;
   const e = view.evaluation;
@@ -177,6 +190,11 @@ export function ProcedurePanel() {
 
   return (
     <div className={styles.panel}>
+      {guardNote ? (
+        <SectionMessage appearance="warning" title="Jira isn't checking this case yet">
+          <p>{guardNote}</p>
+        </SectionMessage>
+      ) : null}
       <section className={`${styles.status} ${h.tone === 'blocked' ? styles.statusBlocked : ''}`} aria-labelledby="fh-headline">
         <div className={styles.statusTop}>
           <StatusStamp state={state} />
@@ -296,7 +314,13 @@ export function ProcedurePanel() {
                 options={(['england-and-wales', 'scotland'] as Nation[]).map((n) => ({ label: nationLabel[n], value: n }))}
                 value={{ label: nationLabel[facts.nation], value: facts.nation }}
                 onChange={async (o) => {
-                  if (o) setView(await call<CaseView>('updateCase', { nation: o.value }));
+                  if (!o) return;
+                  setSettingsError(null);
+                  try {
+                    setView(await call<CaseView>('updateCase', { nation: o.value }));
+                  } catch (err) {
+                    setSettingsError(err instanceof Error ? err.message : 'That change could not be saved.');
+                  }
                 }}
               />
             </div>
@@ -310,11 +334,22 @@ export function ProcedurePanel() {
                 ]}
                 value={facts.ruleSetId === 'UK-ACAS-DG-2015' ? { label: 'Acas Code 2015 (in force)', value: facts.ruleSetId } : { label: 'Draft Acas Code 2026 (preview)', value: facts.ruleSetId }}
                 onChange={async (o) => {
-                  if (o) setView(await call<CaseView>('updateCase', { ruleSetId: o.value }));
+                  if (!o) return;
+                  setSettingsError(null);
+                  try {
+                    setView(await call<CaseView>('updateCase', { ruleSetId: o.value }));
+                  } catch (err) {
+                    setSettingsError(err instanceof Error ? err.message : 'That change could not be saved.');
+                  }
                 }}
               />
             </div>
           </div>
+          {settingsError ? (
+            <SectionMessage appearance="error">
+              <p>{settingsError}</p>
+            </SectionMessage>
+          ) : null}
         </section>
       ) : null}
 
@@ -340,6 +375,7 @@ function StartCase({ onStart }: { onStart: (p: { caseType: CaseType; nation: Nat
   const [caseType, setCaseType] = useState<CaseType>('disciplinary');
   const [nation, setNation] = useState<Nation>('england-and-wales');
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     call<{ nation: Nation }>('getDefaults')
       .then((d) => setNation(d.nation))
@@ -397,12 +433,24 @@ function StartCase({ onStart }: { onStart: (p: { caseType: CaseType; nation: Nat
             isLoading={busy}
             onClick={async () => {
               setBusy(true);
-              await onStart({ caseType, nation, ruleSetId: 'UK-ACAS-DG-2015' });
+              setError(null);
+              try {
+                await onStart({ caseType, nation, ruleSetId: 'UK-ACAS-DG-2015' });
+              } catch (err) {
+                setError(err instanceof Error ? err.message : 'The case could not be started. Try again.');
+              } finally {
+                setBusy(false);
+              }
             }}
           >
             Start tracking this case
           </Button>
         </div>
+        {error ? (
+          <SectionMessage appearance="error">
+            <p>{error}</p>
+          </SectionMessage>
+        ) : null}
       </section>
     </div>
   );

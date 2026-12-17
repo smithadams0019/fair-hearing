@@ -19,7 +19,21 @@ export function needFor(call: string, moduleKey: string | undefined): Need {
   return 'see';
 }
 
-/** Settings that switch checks off or swap the rules are exceptions, so they need a project administrator. */
-export function settingsNeedAdmin(p: { redundancy?: boolean; ruleSetId?: string }, current: { redundancy: boolean; ruleSetId: string }): boolean {
-  return (p.redundancy !== undefined && p.redundancy !== current.redundancy) || (p.ruleSetId !== undefined && p.ruleSetId !== current.ruleSetId);
+/**
+ * Settings that switch checks off or swap the rules are exceptions, so they need a project administrator:
+ * redundancy, the rule set, the kind of case, and clearing gross misconduct (it drops the dismissal checks).
+ */
+export function settingsNeedAdmin(
+  p: { redundancy?: boolean; ruleSetId?: string; caseType?: string; grossMisconduct?: boolean },
+  current: { redundancy: boolean; ruleSetId: string; caseType?: string; grossMisconduct?: boolean },
+): boolean {
+  return (p.redundancy !== undefined && p.redundancy !== current.redundancy)
+    || (p.ruleSetId !== undefined && p.ruleSetId !== current.ruleSetId)
+    || (p.caseType !== undefined && p.caseType !== current.caseType)
+    || (p.grossMisconduct === false && current.grossMisconduct === true);
 }
+
+/** Only real values reach the record. */
+export const validCaseType = (v: unknown): v is 'disciplinary' | 'grievance' => v === 'disciplinary' || v === 'grievance';
+export const validNation = (v: unknown): v is 'england-and-wales' | 'scotland' | 'northern-ireland' =>
+  v === 'england-and-wales' || v === 'scotland' || v === 'northern-ireland';
