@@ -3,6 +3,7 @@
 
 import { publishGlobal } from '@forge/realtime';
 import { evaluate } from '../engine/evaluate';
+import { getRuleSet } from '../engine/ruleSets';
 import type { Evaluation } from '../engine/types';
 import { loadCase, type StoredCase } from './caseStore';
 import { appealOfficerEvidence } from './involvement';
@@ -25,11 +26,13 @@ export interface VerdictProperty {
 export const channelFor = (issueId: string) => `fairhearing-case-${issueId}`;
 
 export function toProperty(e: Evaluation, overrideOk: boolean): VerdictProperty {
+  // only rules that stop a case: a warning on its own never blocks a move, here as in the code validator
+  const refusing = new Set(getRuleSet(e.ruleSetId).rules.filter((r) => r.severity === 'refuse').map((r) => r.id));
   return {
     status: e.status,
     label: e.statusLabel,
     nextDate: e.nextDate,
-    blocks: e.breaches.filter((b) => b.verdict === 'breached').map((b) => b.ruleId),
+    blocks: e.breaches.filter((b) => b.verdict === 'breached' && refusing.has(b.ruleId)).map((b) => b.ruleId),
     overrideOk,
     asOf: e.asOf,
     ruleSetId: e.ruleSetId,

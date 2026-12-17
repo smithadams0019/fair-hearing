@@ -82,6 +82,7 @@ export function ProcedurePanel() {
   const [recording, setRecording] = useState<StationId | null>(null);
   const [guardNote, setGuardNote] = useState<string | null>(null);
   const [settingsError, setSettingsError] = useState<string | null>(null);
+  const [saveNote, setSaveNote] = useState<string | null>(null);
   const [why, setWhy] = useState(false);
   const [bothSides, setBothSides] = useState(false);
   const [settings, setSettings] = useState(false);
@@ -167,8 +168,21 @@ export function ProcedurePanel() {
   }));
 
   const save = async (events: (Partial<ProcEvent> & { byAccountId?: string })[]) => {
+    setSaveNote(null);
     let latest = view;
-    for (const ev of events) latest = await call<CaseView>('recordEvent', { event: ev });
+    // several events from one form (an invitation and its meeting date): if a later one fails, say what was saved,
+    // so a retry doesn't record the first one twice
+    for (const [i, ev] of events.entries()) {
+      try {
+        latest = await call<CaseView>('recordEvent', { event: ev });
+      } catch (err) {
+        if (i === 0) throw err;
+        setView(latest);
+        setRecording(null);
+        setSaveNote(`The first part was saved; the rest wasn't (${err instanceof Error ? err.message : 'try again'}). Record the meeting date on its own.`);
+        return;
+      }
+    }
     setRecording(null);
     setView(latest);
   };
@@ -190,6 +204,11 @@ export function ProcedurePanel() {
 
   return (
     <div className={styles.panel}>
+      {saveNote ? (
+        <SectionMessage appearance="warning">
+          <p>{saveNote}</p>
+        </SectionMessage>
+      ) : null}
       {guardNote ? (
         <SectionMessage appearance="warning" title="Jira isn't checking this case yet">
           <p>{guardNote}</p>

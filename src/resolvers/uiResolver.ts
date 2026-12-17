@@ -19,6 +19,14 @@ import { guardSpaceOf, openAsCase, setupStatus } from './openCase';
 import { getDefaults, listCases, setDefaults, type Defaults } from './caseList';
 import { channelFor, syncVerdict } from './verdictSync';
 
+/**
+ * After a step is saved, a failed verdict refresh must not report the save as failed (people would record the
+ * step again): the change is kept, and the verdict catches up on the next change or the daily roll.
+ */
+async function refreshAfterWrite(issueId: string, reason: string): Promise<void> {
+  await syncVerdict(issueId, null, reason).catch((err) => console.warn('Verdict refresh failed after a saved change', issueId, String(err)));
+}
+
 const resolver = new Resolver();
 
 type Handler = Parameters<Resolver['define']>[1];
@@ -124,7 +132,7 @@ define('startCase', async ({ payload, context }) => {
   // Tracking a case puts Fair Hearing's check on that space's case workflow, so Jira enforces it there too. Changing a
   // project's workflow is a project administrator's call, so only they trigger it; anyone else's case is still tracked and checked.
   const guard = issue.projectId && (await userAdministersProject(issue.projectId)) ? await guardSpaceOf(issue.id).catch(() => null) : null;
-  await syncVerdict(issue.id, null, 'opened');
+  await refreshAfterWrite(issue.id, 'opened');
   return { issue, guard, ...(await caseView(issue.id, ctx)) };
 });
 
@@ -144,7 +152,7 @@ define('updateCase', async ({ payload, context }) => {
     && !(issue.projectId && (await userAdministersProject(issue.projectId))))
     throw new Error('Switching off checks or changing the rules is an exception: only an administrator of this project can do it.');
   await updateCaseSettings(issue.id, { ...(p.nation ? { nation: p.nation } : {}), ...(p.ruleSetId ? { ruleSetId: p.ruleSetId } : {}), ...(p.caseType ? { caseType: p.caseType } : {}), ...(flags ? { flags } : {}) }, ctx.accountId ?? 'unknown');
-  await syncVerdict(issue.id, null, 'settings');
+  await refreshAfterWrite(issue.id, 'settings');
   return { issue, ...(await caseView(issue.id, ctx)) };
 });
 
@@ -190,7 +198,7 @@ define('recordEvent', async ({ payload, context }) => {
     ...(e.supersedes ? { supersedes: e.supersedes } : {}),
   };
   await addEvent(issue.id, event, ctx.accountId ?? 'unknown');
-  await syncVerdict(issue.id, null, 'recorded');
+  await refreshAfterWrite(issue.id, 'recorded');
   return { issue, ...(await caseView(issue.id, ctx)) };
 });
 
@@ -205,7 +213,7 @@ define('setParty', async ({ payload, context }) => {
   const named = p.accountId ? (await appUser(p.accountId).catch(() => null))?.displayName : undefined;
   const label = (named ?? (p.label === 'You' ? 'A colleague' : p.label)).slice(0, 120);
   await setParty(issue.id, { id: existing?.id ?? newId('party'), role: p.role, label, ...(p.accountId ? { accountId: p.accountId } : {}) }, ctx.accountId ?? 'unknown');
-  await syncVerdict(issue.id, null, 'party');
+  await refreshAfterWrite(issue.id, 'party');
   return { issue, ...(await caseView(issue.id, ctx)) };
 });
 
@@ -234,7 +242,7 @@ define('addOverride', async ({ payload, context }) => {
   const breach = now.evaluation?.breaches.find((b) => b.ruleId === p.ruleId && b.verdict === 'breached');
   if (!breach || !now.stored) throw new Error('That rule is not breached on this case, so there is nothing to keep as an exception.');
   await addOverride(issue.id, { id: newId('ov'), ruleId: p.ruleId, excused: excusedKey(now.stored.facts, breach), reason: p.reason.trim().slice(0, 1000), actor: ctx.accountId ?? 'unknown', at: londonToday() });
-  await syncVerdict(issue.id, null, 'override');
+  await refreshAfterWrite(issue.id, 'override');
   return { issue, ...(await caseView(issue.id, ctx)) };
 });
 

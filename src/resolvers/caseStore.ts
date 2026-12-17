@@ -145,7 +145,13 @@ export async function addEvent(issueId: string, event: ProcEvent, actor: string)
     source,
     recordedBy ?? actor,
   );
-  await appendAudit(issueId, 'event_recorded', { ...event, actor });
+  // a step counts only with its entry in the case's record: if that can't be written, the step is taken back out
+  try {
+    await appendAudit(issueId, 'event_recorded', { ...event, actor });
+  } catch (err) {
+    await run('DELETE FROM fh_event WHERE id = ?', id).catch(() => undefined);
+    throw new Error(`The step could not be saved just now (${String(err).slice(0, 80)}). Try again.`);
+  }
 }
 
 export async function addOverride(issueId: string, override: Override & { id: string }): Promise<void> {
