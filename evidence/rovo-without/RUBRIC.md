@@ -27,3 +27,10 @@ getting the rule wrong, and Fair Hearing makes no such claim.
 What it does show: Rovo knows the rule; Fair Hearing enforces it. Rovo answers when someone asks. Nothing in Jira stops the case
 moving to an outcome, or the involved manager hearing the appeal, unless Fair Hearing's validator blocks the transition. The same
 move on a plain JSM HR space and on Fair Hearing's is recorded in `evidence/without-vs-with/`.
+
+## What was run, against the plan above
+The plan was 5 runs of each task for A and for C. What exists: 4 runs of native Rovo (A) — task 1 twice, task 3 once, task 4
+once — all scored Pass; no task 2 run and no runs of the Procedure clerk (C). We stopped there because the A runs already
+answered the question the comparison was for: native Rovo gives the right advice, so the difference Fair Hearing makes is not
+better advice but Jira refusing the move (`evidence/without-vs-with/`, `evidence/production-path.md`). The write-up claims only
+the 4 runs that exist.
