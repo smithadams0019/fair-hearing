@@ -10,7 +10,7 @@
 | 18 judgments where the appeal manager had been involved earlier | `eval/out/impact.json` |
 | Reading benchmark: engine 6 of 290 labelled failures, 6 of 6 correct (95% CI 61–100%); keyword baseline 175 of 290 | `npm run eval -- --split training`, `eval/published-metrics.json`, `eval/RESULTS.md` |
 | Replays: R1 1601699/2018 (25%), R2 1301985/2016 (15%), R3 | `src/casebook/r1.json`, `r2.json`, `r3.json`, `eval/REPLAYS.md` |
-| 3,453 tests: about 300 on rules, engine and back end, 3,124 generated working-day calendar checks | `npm test` |
+| 3,462 tests: about 300 on rules, engine and back end, 3,124 generated working-day calendar checks | `npm test` |
 | 132 screen checks (22 screens and states × light/dark × 375/768/1440), axe clean | `npx playwright test` |
 | 27-step live smoke on a development install | `scripts/liveSmoke.ts` |
 | 15 Forge module types, no outbound calls | `manifest.yml` |
