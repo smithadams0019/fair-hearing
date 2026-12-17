@@ -53,3 +53,29 @@ describe('an invitation dated after the meeting', () => {
     expect(r.ruleIds.some((id) => id.endsWith('written-notice'))).toBe(true);
   });
 });
+
+describe('the outcome status for each kind of case', () => {
+  it('gives a grievance the grievance checks when it moves to an outcome status', () => {
+    const g: CaseFacts = { caseType: 'grievance', nation: 'england-and-wales', ruleSetId: 'UK-ACAS-DG-2015', parties: [people.employee!], events: [ev('grievance_raised', '2026-11-02')] };
+    const r = evaluateTransition(g, 'outcome', asOf);
+    expect(r.allow).toBe(false);
+    expect(r.ruleIds.some((id) => id.includes('g-meeting'))).toBe(true);
+  });
+});
+
+describe('a decision dated before the meeting', () => {
+  it('is refused on the live record', () => {
+    const f = cleanDismissal();
+    const facts = { ...f, events: f.events.map((e) => (e.kind === 'decision_sent' ? { ...e, on: '2026-11-17' } : e)) };
+    const r = evaluateTransition(facts, 'outcome', asOf);
+    expect(r.allow).toBe(false);
+    expect(r.ruleIds.some((id) => id.endsWith('decision-writing'))).toBe(true);
+    expect(r.message).toMatch(/before the meeting/);
+  });
+  it('goes through once the decision is sent again after the meeting', () => {
+    const f = cleanDismissal();
+    const early = { ...f, events: f.events.map((e) => (e.kind === 'decision_sent' ? { ...e, on: '2026-11-17' } : e)) };
+    const again = { ...early, events: [...early.events, ev('decision_sent', '2026-11-23', { by: 'p-dec', outcome: 'dismissal', decision: { inWriting: true, reasons: true, rightOfAppeal: true } })] };
+    expect(evaluateTransition(again, 'outcome', asOf).allow).toBe(true);
+  });
+});

@@ -109,6 +109,9 @@ export function problemFor(result: RuleResult): Problem {
   if (suffix.endsWith('appeal-independent') && result.reason) {
     return { problem: `${result.reason.replace(/\.$/, '')}, so they shouldn't hear the appeal.`, fix: "Choose someone who hasn't been involved." };
   }
+  if (suffix === 'decision-writing' && result.reason && /before the meeting/.test(result.reason)) {
+    return { problem: result.reason, fix: 'Decide after the meeting, send the decision again in writing, then record it.' };
+  }
   return problems[suffix] ?? { problem: result.reason, fix: 'Record the missing step.' };
 }
 

@@ -12,7 +12,7 @@ import { readAudit, appendAudit } from './audit';
 import { addEvent, addOverride, createCase, listCaseIssueIds, loadCase, setParty, updateCaseSettings } from './caseStore';
 import { appealCutoff, beforeCutoff, jiraInvolvement } from './involvement';
 import type { Involvement, EvidenceSource } from '../engine/independence';
-import { addComment, appGetIssue, londonToday, userAdministersProject, userCanEdit, userCanSee, userIsJiraAdmin } from './jira';
+import { addComment, appGetIssue, appUser, londonToday, userAdministersProject, userCanEdit, userCanSee, userIsJiraAdmin } from './jira';
 import { needFor, settingsNeedAdmin } from './access';
 import { guardSpaceOf, openAsCase, setupStatus } from './openCase';
 import { getDefaults, listCases, setDefaults, type Defaults } from './caseList';
@@ -98,8 +98,9 @@ define('startCase', async ({ payload, context }) => {
   const issue = await editableIssue(ctx);
   if (await loadCase(issue.id)) return { issue, ...(await caseView(issue.id, ctx)) };
   await createCase({ issueId: issue.id, issueKey: issue.key, caseType: p.caseType, nation: p.nation, ruleSetId: p.ruleSetId, openedOn: londonToday() }, ctx.accountId ?? 'unknown');
-  // Tracking a case in any HR space puts Fair Hearing's check on that space's case workflow, so Jira enforces it there too.
-  const guard = await guardSpaceOf(issue.id).catch(() => null);
+  // Tracking a case puts Fair Hearing's check on that space's case workflow, so Jira enforces it there too. Changing a
+  // project's workflow is a project administrator's call, so only they trigger it; anyone else's case is still tracked and checked.
+  const guard = issue.projectId && (await userAdministersProject(issue.projectId)) ? await guardSpaceOf(issue.id).catch(() => null) : null;
   await syncVerdict(issue.id, null, 'opened');
   return { issue, guard, ...(await caseView(issue.id, ctx)) };
 });
@@ -125,9 +126,22 @@ const recordableKinds: EventKind[] = [
 
 define('recordEvent', async ({ payload, context }) => {
   const ctx = context as Ctx;
-  const p = payload as { event: Partial<ProcEvent> };
+  const p = payload as { event: Partial<ProcEvent> & { byAccountId?: string } };
   const issue = await editableIssue(ctx);
   const e = p.event;
+  // who took the step becomes a party of the case, so the appeal-manager check can see it later
+  const byRole = ({ investigation: 'investigator', hearing_held: 'hearing_officer', decision_sent: 'decision_maker', grievance_meeting: 'grievance_handler' } as Partial<Record<EventKind, Role>>)[e.kind as EventKind];
+  const byAccount = e.byAccountId === 'me' ? ctx.accountId : e.byAccountId;
+  let byParty: string | undefined;
+  if (byRole && byAccount && /^[\w:-]{6,128}$/.test(byAccount)) {
+    const stored = await loadCase(issue.id);
+    const existing = stored?.facts.parties.find((x) => x.role === byRole && x.accountId === byAccount);
+    byParty = existing?.id ?? newId('party');
+    if (!existing) {
+      const user = await appUser(byAccount).catch(() => null);
+      await setParty(issue.id, { id: byParty, role: byRole, label: (user?.displayName ?? 'A colleague').slice(0, 120), accountId: byAccount }, ctx.accountId ?? 'unknown');
+    }
+  }
   if (!e.kind || !recordableKinds.includes(e.kind)) throw new Error('Unknown step.');
   if (!e.on || !ISO.test(e.on)) throw new Error('A date is needed.');
   const event: ProcEvent = {
@@ -135,7 +149,7 @@ define('recordEvent', async ({ payload, context }) => {
     kind: e.kind,
     on: e.on,
     source: 'rail',
-    ...(e.by ? { by: e.by } : {}),
+    ...(byParty ? { by: byParty } : e.by ? { by: e.by } : {}),
     ...(e.meetingOn && ISO.test(e.meetingOn) ? { meetingOn: e.meetingOn } : {}),
     ...(e.meetingTime ? { meetingTime: String(e.meetingTime).slice(0, 20) } : {}),
     ...(e.meetingPlace ? { meetingPlace: String(e.meetingPlace).slice(0, 120) } : {}),

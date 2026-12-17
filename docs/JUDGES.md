@@ -15,8 +15,8 @@ calls outside Atlassian.
 4. Move the work item to **Outcome Determination**. Jira refuses and quotes the Code (for example ¶9, no written invitation). That
    refusal is the app.
 5. Press the panel's main button (**Record the invitation**), tick what the letter said, pick the dates and **Save**. The panel
-   moves to the next missing step: record the **meeting**, then the **right of appeal** (its form asks you to confirm the
-   statement before it saves). Each record keeps your name and the time in the case's tamper-evident record. The panel reads
+   moves to the next missing step: record the **meeting**. The dismissal letter in this case was sent before any meeting, so the
+   panel then asks for the **decision** again, sent after the meeting, with the reasons and the right of appeal. Each step keeps your name and the time in the case's record. The panel reads
    "Nothing is due right now", and the same move to Outcome Determination now goes through.
 6. Press **Employee view** in the panel footer: each step as the employee sees it on the customer portal, beside what HR sees.
    The employee's side never shows notes, findings or what is blocked.

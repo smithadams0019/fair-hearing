@@ -153,7 +153,7 @@ export function ProcedurePanel() {
     warning: warned.get(s.id) ?? null,
   }));
 
-  const save = async (events: Partial<ProcEvent>[]) => {
+  const save = async (events: (Partial<ProcEvent> & { byAccountId?: string })[]) => {
     let latest = view;
     for (const ev of events) latest = await call<CaseView>('recordEvent', { event: ev });
     setRecording(null);

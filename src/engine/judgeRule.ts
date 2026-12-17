@@ -126,6 +126,10 @@ export function judge(rule: Rule, facts: CaseFacts, f: Facts, opts: EvaluateOpti
     }
     case 'decision-writing': {
       if (!decision) return result(id, 'not_applicable', 'No decision yet.');
+      // on the live record a decision dated before the meeting wasn't made at it: decide again after the meeting (benchmark scoring is unchanged)
+      const met = f.last('hearing_held');
+      if (met?.on && decision.on && decision.on < met.on && opts.mode !== 'findings')
+        return result(id, 'breached', `The decision (${formatDay(decision.on)}) was sent before the meeting (${formatDay(met.on)}).`, met.on);
       if (decision.decision?.inWriting === false) return result(id, 'breached', 'The decision was not given in writing.', decision.on);
       if (decision.decision?.inWriting === true || opts.mode === 'record') return result(id, 'met', 'Decision sent in writing.', decision.on);
       return result(id, 'silent', 'The facts do not say whether the decision was in writing.', decision.on);

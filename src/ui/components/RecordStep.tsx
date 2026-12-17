@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import Button from '@atlaskit/button/new';
 import { Checkbox } from '@atlaskit/checkbox';
 import { DatePicker } from '@atlaskit/datetime-picker';
@@ -6,6 +6,7 @@ import Select from '@atlaskit/select';
 import SectionMessage from '@atlaskit/section-message';
 import Textfield from '@atlaskit/textfield';
 import type { CaseFacts, EventKind, Outcome, ProcEvent, StationId } from '../../engine/types';
+import { call } from '../bridge';
 import { recordLabel } from '../plainWords';
 import styles from './RecordStep.module.css';
 
@@ -13,9 +14,19 @@ interface Props {
   station: StationId;
   facts: CaseFacts;
   today: string;
-  onSave: (events: Partial<ProcEvent>[]) => Promise<void>;
+  /** byAccountId: who took the step ('me' for the person recording it); the server turns it into a case party. */
+  onSave: (events: (Partial<ProcEvent> & { byAccountId?: string })[]) => Promise<void>;
   onCancel: () => void;
 }
+
+/** Steps whose person matters later: whoever took them can't hear the appeal. */
+const whoKinds: Partial<Record<StationId, EventKind>> = { fact_finding: 'investigation', hearing: 'hearing_held', decision: 'decision_sent', grievance_meeting: 'grievance_meeting' };
+const whoQuestion: Partial<Record<StationId, string>> = {
+  fact_finding: 'Who looked into the facts?',
+  hearing: 'Who ran the meeting?',
+  decision: 'Who made the decision?',
+  grievance_meeting: 'Who ran the meeting?',
+};
 
 const simpleKind: Partial<Record<StationId, EventKind>> = {
   concern: 'concern_raised',
@@ -69,6 +80,18 @@ export function RecordStep({ station, facts, today, onSave, onCancel }: Props) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const officer = facts.parties.find((p) => p.role === 'appeal_officer')?.id;
+  // who took the step: me by default, or someone found by name
+  const [who, setWho] = useState<{ accountId: string; label: string } | null>(null);
+  const [whoQuery, setWhoQuery] = useState('');
+  const [whoResults, setWhoResults] = useState<{ accountId: string; displayName: string }[]>([]);
+  const [someoneElse, setSomeoneElse] = useState(false);
+  useEffect(() => {
+    if (whoQuery.trim().length < 2) return setWhoResults([]);
+    const t = window.setTimeout(() => {
+      call<{ accountId: string; displayName: string }[]>('searchUsers', { query: whoQuery }).then(setWhoResults).catch(() => setWhoResults([]));
+    }, 250);
+    return () => window.clearTimeout(t);
+  }, [whoQuery]);
 
   const build = (): Partial<ProcEvent>[] => {
     switch (station) {
@@ -97,10 +120,13 @@ export function RecordStep({ station, facts, today, onSave, onCancel }: Props) {
     if (on > today) return setError('That date is in the future. Record a step once it has happened.');
     if (statement[station] && !confirmed) return setError('Tick the statement to confirm what happened. It is kept in the case record with your name.');
     if (station === 'appeal_heard' && appealStage === 'arranged' && !meetingOn) return setError('Choose the date of the appeal meeting.');
+    if (whoKinds[station] && someoneElse && !who) return setError('Choose who did it, or pick Me.');
     setSaving(true);
     setError(null);
     try {
-      await onSave(build());
+      const kind = whoKinds[station];
+      const by = kind ? (someoneElse && who ? who.accountId : 'me') : null;
+      await onSave(build().map((e) => (by && e.kind === kind ? { ...e, byAccountId: by } : e)));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'The step could not be saved. Try again.');
       setSaving(false);
@@ -171,6 +197,44 @@ export function RecordStep({ station, facts, today, onSave, onCancel }: Props) {
           {box('says they can bring a colleague or union rep', notice.rightToBeAccompanied, (v) => setNotice({ ...notice, rightToBeAccompanied: v }))}
         </fieldset>
       ) : null}
+      {whoKinds[station] ? (
+        <fieldset className={styles.checks}>
+          <legend>{whoQuestion[station]}</legend>
+          <div className={styles.who}>
+            <label>
+              <input type="radio" name={`who-${station}`} checked={!someoneElse} onChange={() => { setSomeoneElse(false); setWho(null); }} /> Me
+            </label>
+            <label>
+              <input type="radio" name={`who-${station}`} checked={someoneElse} onChange={() => setSomeoneElse(true)} /> Someone else
+            </label>
+          </div>
+          {someoneElse ? (
+            who ? (
+              <p className={styles.whoChosen}>
+                {who.label}{' '}
+                <Button appearance="subtle" spacing="compact" onClick={() => setWho(null)}>
+                  Change
+                </Button>
+              </p>
+            ) : (
+              <>
+                <Textfield aria-label="Search by name" placeholder="Search by name" value={whoQuery} onChange={(e) => setWhoQuery((e.target as HTMLInputElement).value)} />
+                {whoResults.length ? (
+                  <ul className={styles.whoResults}>
+                    {whoResults.map((u) => (
+                      <li key={u.accountId}>
+                        <Button appearance="subtle" spacing="compact" onClick={() => { setWho({ accountId: u.accountId, label: u.displayName }); setWhoQuery(''); }}>
+                          {u.displayName}
+                        </Button>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </>
+            )
+          ) : null}
+        </fieldset>
+      ) : null}
       {station === 'hearing' ? box("The employee didn't come (record each missed meeting)", absent, setAbsent) : null}
       {station === 'decision' || station === 'grievance_decision' ? (
         <fieldset className={styles.checks}>
@@ -186,7 +250,7 @@ export function RecordStep({ station, facts, today, onSave, onCancel }: Props) {
           <Checkbox label={statement[station]} isChecked={confirmed} isRequired onChange={(e) => setConfirmed(e.target.checked)} />
         </fieldset>
       ) : null}
-      <p className={styles.kept}>Kept in the case's tamper-evident record with your name and the time.</p>
+      <p className={styles.kept}>Kept in the case's record with your name and the time.</p>
       {error ? (
         <SectionMessage appearance="error">
           <p>{error}</p>

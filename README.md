@@ -33,7 +33,7 @@ workflow knows the Code: a case can move to "Outcome Determination" with no meet
   cases day by day, opening on the day the employer took the step the tribunal penalised.
 - **Search.** `issue in procedureAtRisk()` and `procedureStatus = "held"` in any JQL filter or dashboard.
 - **Settings.** The default nation for new cases, every check with its source text, the 2015 Code beside the 2026 consultation
-  draft, and a download of each case's tamper-evident record with a page that checks it offline.
+  draft, and a download of each case's record, with a page that checks every entry against the one before it, offline.
 - **Rovo, MCP and Automation.** The Procedure clerk agent, six MCP tools and an Automation action call the same check as the
   validator, so a person, an agent and a rule get the same answer.
 

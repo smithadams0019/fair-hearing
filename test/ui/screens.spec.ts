@@ -8,6 +8,7 @@ const screens: [string, string, Action[]][] = [
   ['panel-held-why', '?screen=panel&fixture=held', [{ click: 'Why?' }]],
   ['panel-appeal', '?screen=panel&fixture=appeal', []],
   ['panel-ontrack', '?screen=panel&fixture=due', []],
+  ['panel-record-meeting', '?screen=panel&fixture=due', [{ click: 'Record the meeting' }]],
   ['panel-new', '?screen=panel&fixture=none', []],
   ['panel-error', '?screen=panel&fixture=error', []],
   ['portal-due', '?screen=portal&fixture=due', []],

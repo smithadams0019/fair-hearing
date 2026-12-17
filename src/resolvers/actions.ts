@@ -8,7 +8,7 @@ import { findRule, getRuleSet } from '../engine/ruleSets';
 import type { EventKind, Nation, TransitionTarget } from '../engine/types';
 import { addEvent, loadCase } from './caseStore';
 import { appealCutoff, appealOfficerEvidence, beforeCutoff, jiraInvolvement } from './involvement';
-import { appGetIssue, JiraError, londonToday, userCanSee } from './jira';
+import { appGetIssue, JiraError, londonToday, userCanEdit, userCanSee } from './jira';
 import { syncVerdict } from './verdictSync';
 
 type ActionPayload = Record<string, unknown> & { context?: { accountId?: string }; inputs?: Record<string, unknown> };
@@ -106,6 +106,8 @@ export async function recordEvent(payload: ActionPayload): Promise<string> {
     if (!recordable.includes(kind)) return `kind must be one of ${recordable.join(', ')}.`;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return 'date must be YYYY-MM-DD.';
     const { issue, stored } = await caseFor(str(payload, 'issueKey'));
+    // recording changes the case: the person asking must be able to edit it, not only see it
+    if (!(await userCanEdit(String(issue.id)))) return `Not recorded: you can see ${stored.meta.issueKey} but not change it. Ask someone who can edit it.`;
     const actor = payload.context?.accountId ?? 'rovo';
     await addEvent(issue.id, { id: `ev-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`, kind, on: date, source: 'rovo', recordedBy: actor }, actor);
     const e = await syncVerdict(issue.id, null, 'rovo');

@@ -90,3 +90,8 @@ export async function userCanEdit(issueId: string): Promise<boolean> {
   ).catch(() => null);
   return Boolean(res?.permissions?.EDIT_ISSUES?.havePermission);
 }
+
+/** A user's display name, read by the app (the person recording may not be allowed to browse users). */
+export async function appUser(accountId: string): Promise<{ accountId: string; displayName: string }> {
+  return asApp<{ accountId: string; displayName: string }>(route`/rest/api/3/user?accountId=${accountId}`);
+}

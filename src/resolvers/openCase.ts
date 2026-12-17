@@ -232,6 +232,8 @@ export async function setupStatus(_ctx: Ctx) {
 /** Puts the guard on the workflow a tracked case actually uses, in whichever space it lives. */
 export async function guardSpaceOf(issueIdOrKey: string): Promise<GuardResult> {
   const issue = await asApp<{ fields: { project: { id: string }; issuetype: { name: string } } }>(route`/rest/api/3/issue/${issueIdOrKey}?fields=project,issuetype`);
-  const project = await asApp<Project>(route`/rest/api/3/project/${issue.fields.project.id}?expand=issueTypes`);
+  const project = await asApp<Project & { projectTypeKey?: string }>(route`/rest/api/3/project/${issue.fields.project.id}?expand=issueTypes`);
+  // HR cases live in service-desk spaces; a software or business project's workflow is never changed
+  if (project.projectTypeKey && project.projectTypeKey !== 'service_desk') return { attached: false, transitions: [], note: 'Only HR service spaces get the check on their workflow.' };
   return attachGuard(project, issue.fields.issuetype.name);
 }

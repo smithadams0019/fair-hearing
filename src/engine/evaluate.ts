@@ -242,6 +242,9 @@ export function evaluateTransition(
   asOf: IsoDate,
   opts: EvaluateOptions = {},
 ): TransitionResult & { evaluation: Evaluation } {
+  // a status named for an outcome means the outcome of whatever kind of case this is: a grievance gets the grievance checks
+  if (facts.caseType === 'grievance' && (target === 'outcome' || target === 'dismissal')) target = 'grievance_outcome';
+  else if (facts.caseType !== 'grievance' && target === 'grievance_outcome') target = 'outcome';
   // moving to an outcome is the decision: notice and meeting must already be on record
   const deciding = target === 'outcome' || target === 'dismissal' || target === 'grievance_outcome' ? { decidingOn: asOf } : {};
   const evaluation = evaluate(facts, asOf, { mode: 'record', ...deciding, ...opts });
@@ -261,6 +264,9 @@ export function evaluateTransition(
 /** Jira shows validator messages of about 300 characters; keep the paragraph and the person. */
 export function refusalMessage(rule: Rule, r: RuleResult): string {
   let message = rule.refuse;
+  if (/decision-writing$/.test(rule.id) && r.reason && /before the meeting/.test(r.reason)) {
+    message = `Fair Hearing: ${r.reason} ${citeLong(rule)}: decide after the meeting and send the decision again, then record it.`;
+  }
   if (rule.kind === 'independence' && r.reason) {
     message = `Fair Hearing: ${r.reason} ${citeLong(rule)} asks for a manager not previously involved. Choose another appeal manager or record why that isn't possible.`;
   }
