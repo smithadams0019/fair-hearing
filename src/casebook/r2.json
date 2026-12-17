@@ -1,0 +1,57 @@
+{
+ "id": "R2",
+ "title": "Dismissed by letter, with no meeting and no right of appeal",
+ "caseNo": "1301985/2016",
+ "tribunal": "Employment Tribunal (England and Wales)",
+ "decisionDate": "2017-05-30",
+ "url": "https://www.gov.uk/employment-tribunal-decisions/miss-clara-jennings-v-ms-davinda-kaur-t-a-adhara-hair-and-beauty-1301985-2016",
+ "upliftSentence": "Injury to feelings: £12,500 plus 15% uplift: £14,375.",
+ "upliftPct": 15,
+ "findingSentence": "This failure related to every stage of the process: there was no proper investigation (paragraph 5 of the Code), the claimant was not afforded the right to a hearing or to answer the allegations against her (paragraphs 9-17), and there was no right of appeal (paragraph 26-29).",
+ "facts": {
+  "caseType": "disciplinary",
+  "nation": "england-and-wales",
+  "ruleSetId": "UK-ACAS-DG-2015",
+  "events": [
+   {
+    "id": "e1",
+    "kind": "concern_raised",
+    "on": "2016-03-31",
+    "note": "An adviser sent the owner draft letters, one of them an invitation to a potential dismissal meeting.",
+    "source": "replay",
+    "quote": "Manager G emailed the respondent on the morning of 31 March attaching three draft letters to consider: one extending the claimant’s probationary period, the second ending the claimant’s employment and the third inviting the claimant to a potential dismissal meeting."
+   },
+   {
+    "id": "e2",
+    "kind": "decision_sent",
+    "on": "2016-04-12",
+    "by": "p-owner",
+    "outcome": "dismissal",
+    "decision": {
+     "inWriting": true,
+     "rightOfAppeal": false
+    },
+    "note": "The letter was dated 8 April 2016 but posted on or around 12 April 2016.",
+    "source": "replay",
+    "quote": "She posted the dismissal letter on or around 12 April 2016. 62."
+   }
+  ],
+  "parties": [
+   {
+    "id": "p-claimant",
+    "role": "subject",
+    "label": "the Claimant (senior stylist)"
+   },
+   {
+    "id": "p-owner",
+    "role": "decision_maker",
+    "label": "the Respondent (salon owner)"
+   }
+  ]
+ },
+ "expected": {
+  "refuseOn": "2016-04-12",
+  "ruleId": "DG2015-dismissal-appeal"
+ },
+ "liveCutAfter": "e1"
+}

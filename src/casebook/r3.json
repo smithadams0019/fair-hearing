@@ -1,0 +1,91 @@
+{
+ "id": "R3",
+ "title": "The hearing went ahead after a request to rearrange for the companion was refused",
+ "caseNo": "3313138/2020",
+ "tribunal": "Employment Tribunal (England and Wales)",
+ "decisionDate": "2021-12-06",
+ "url": "https://www.gov.uk/employment-tribunal-decisions/mr-n-quelch-v-courtiers-support-services-ltd-3313138-slash-2020",
+ "upliftSentence": "Applying 25% uplift to £12,288.54 = £2,457.71",
+ "upliftPct": 25,
+ "findingSentence": "Manager H insistence that the meeting could not be conducted remotely and her refusal to reschedule the meeting due to the claimant’s companion’s unavailability essentially deprived the claimant of an opportunity to put his case at a disciplinary hearing, given that it was clear that the claimant was not prepared to return to the office at that time.",
+ "facts": {
+  "caseType": "disciplinary",
+  "nation": "england-and-wales",
+  "ruleSetId": "UK-ACAS-DG-2015",
+  "events": [
+   {
+    "id": "e1",
+    "kind": "notice_sent",
+    "on": "2020-07-10",
+    "notice": {
+     "concern": true
+    },
+    "source": "replay",
+    "quote": "On 10th July 2020, the respondent wrote to the claimant to advise him that he was going to be subject to a disciplinary process for “refusing to comply with the terms of your contract of employment as your contractual place of work is Courtier’s premises; refusing to comply with reasonable 10.5 Reserved judgment with reasons – rule 62 March 2017 Case 3313138/2020 management instructions to return to the office to work as of Monday, 6 July 2020\"."
+   },
+   {
+    "id": "e2",
+    "kind": "hearing_proposed",
+    "on": null,
+    "meetingOn": "2020-07-21",
+    "note": "The hearing had already been rescheduled once while the parties corresponded about holding it remotely.",
+    "source": "replay",
+    "quote": "It was then rescheduled for 21st July 2020 when the claimants chosen companion, Manager J, was unavailable."
+   },
+   {
+    "id": "e3",
+    "kind": "companion_postponement_requested",
+    "on": null,
+    "meetingOn": "2020-07-21",
+    "note": "The findings give no alternative date proposed by the Claimant.",
+    "source": "replay",
+    "quote": "It was then rescheduled for 21st July 2020 when the claimants chosen companion, Manager J, was unavailable. The claimant requested that the disciplinary hearing be further rescheduled and reminded the respondent that its disciplinary policy made provision for a hearing to be rescheduled where an individual’s companion was unavailable."
+   },
+   {
+    "id": "e4",
+    "kind": "companion_postponement_refused",
+    "on": null,
+    "note": "Stated in the tribunal's conclusions, which refer to the manager by a different pseudonym than the findings of fact.",
+    "source": "replay",
+    "quote": "Manager H insistence that the meeting could not be conducted remotely and her refusal to reschedule the meeting due to the claimant’s companion’s unavailability essentially deprived the claimant of an opportunity to put his case at a disciplinary hearing, given that it was clear that the claimant was not prepared to return to the office at that time."
+   },
+   {
+    "id": "e5",
+    "kind": "employee_absent",
+    "on": "2020-07-21",
+    "source": "replay",
+    "quote": "It was then rescheduled for 21st July 2020 when the claimants chosen companion, Manager J, was unavailable. The claimant requested that the disciplinary hearing be further rescheduled and reminded the respondent that its disciplinary policy made provision for a hearing to be rescheduled where an individual’s companion was unavailable. However, his request was refused."
+   },
+   {
+    "id": "e6",
+    "kind": "decision_sent",
+    "on": "2020-07-24",
+    "by": "p-manager-f",
+    "outcome": "dismissal",
+    "decision": {
+     "inWriting": true
+    },
+    "source": "replay",
+    "quote": "Manager F wrote to him on 24th July 2020, informing him that he had been dismissed for gross misconduct and that his grievance had been rejected."
+   }
+  ],
+  "parties": [
+   {
+    "id": "p-claimant",
+    "role": "subject",
+    "label": "the Claimant"
+   },
+   {
+    "id": "p-manager-f",
+    "role": "decision_maker",
+    "label": "Manager F"
+   }
+  ],
+  "grossMisconduct": true
+ },
+ "expected": {
+  "refuseOn": "2020-07-24",
+  "ruleId": "DG2015-hearing"
+ },
+ "liveCutAfter": "e5"
+}

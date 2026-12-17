@@ -1,0 +1,85 @@
+@import '@atlaskit/css-reset';
+
+/* Colours, type and spacing come from Atlassian design tokens, so light and dark follow Jira. Fair Hearing's own
+   accent is teal; its one signature is the "Held" mark on a blocked step. */
+:root {
+  --fh-accent: var(--ds-border-accent-teal, #2898bd);
+  --fh-accent-bg: var(--ds-background-accent-teal-subtlest, #e7f9ff);
+  --fh-accent-text: var(--ds-text-accent-teal, #206a83);
+  --fh-text: var(--ds-text, #172b4d);
+  --fh-subtle: var(--ds-text-subtle, #44546f);
+  --fh-subtlest: var(--ds-text-subtlest, #626f86);
+  --fh-border: var(--ds-border, #091e4224);
+  --fh-surface: var(--ds-surface, #ffffff);
+  --fh-raised: var(--ds-surface-raised, #ffffff);
+  --fh-sunken: var(--ds-surface-sunken, #f7f8f9);
+  --fh-danger: var(--ds-text-danger, #ae2e24);
+  --fh-danger-bg: var(--ds-background-danger, #ffeceb);
+  --fh-danger-border: var(--ds-border-danger, #e2483d);
+  --fh-success: var(--ds-text-success, #216e4e);
+  --fh-warning: var(--ds-text-warning, #a54800);
+  --fh-link: var(--ds-link, #0c66e4);
+  --fh-focus: var(--ds-border-focused, #388bff);
+  --fh-s1: var(--ds-space-050, 4px);
+  --fh-s2: var(--ds-space-100, 8px);
+  --fh-s3: var(--ds-space-150, 12px);
+  --fh-s4: var(--ds-space-200, 16px);
+  --fh-s5: var(--ds-space-300, 24px);
+  --fh-s6: var(--ds-space-400, 32px);
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--fh-surface);
+  color: var(--fh-text);
+  font: var(--ds-font-body, normal 400 14px/20px ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif);
+}
+
+a {
+  color: var(--fh-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--fh-focus);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.fh-link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fh-link);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+.fh-link-button:hover {
+  text-decoration: underline;
+}
+
+/* Our lists set their own rhythm; the reset's li + li margin would add uneven gaps. */
+ol[class] > li + li,
+ul[class] > li + li {
+  margin-top: 0;
+}

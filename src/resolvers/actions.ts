@@ -1,0 +1,111 @@
+// Rovo actions, MCP tools and the Automation action. Each one is a thin call into the same engine the
+// validator uses, so a person, Rovo, Claude over MCP and an Automation rule all get identical answers.
+
+import { evaluateTransition, citeShort } from '../engine/evaluate';
+import { formatDay, nationLabel, s10Window } from '../engine/calendar/workingDays';
+import { independence } from '../engine/independence';
+import { findRule, getRuleSet } from '../engine/ruleSets';
+import type { EventKind, Nation, TransitionTarget } from '../engine/types';
+import { addEvent, loadCase } from './caseStore';
+import { jiraInvolvement } from './involvement';
+import { appGetIssue, JiraError, londonToday, userCanSee } from './jira';
+import { syncVerdict } from './verdictSync';
+
+type ActionPayload = Record<string, unknown> & { context?: { accountId?: string }; inputs?: Record<string, unknown> };
+
+const targets: TransitionTarget[] = ['outcome', 'dismissal', 'appeal_decided', 'grievance_outcome', 'close'];
+const nations: Nation[] = ['england-and-wales', 'scotland', 'northern-ireland'];
+const recordable: EventKind[] = ['notice_sent', 'hearing_held', 'decision_sent', 'appeal_offered', 'appeal_lodged', 'appeal_heard', 'appeal_outcome_sent', 'investigation', 'grievance_meeting', 'grievance_outcome_sent'];
+
+/** Rovo and MCP pass inputs at the top level; Automation may nest them under `inputs`. */
+const str = (p: ActionPayload, k: string): string => String(p[k] ?? p.inputs?.[k] ?? '').trim();
+
+async function caseFor(issueKey: string) {
+  // A person (Rovo, MCP) is checked against Jira's permissions; an Automation rule runs with the rule actor's rights.
+  const issue = await userCanSee(issueKey).catch(async (err) => {
+    if (err instanceof JiraError && err.status !== 401) throw err;
+    return appGetIssue(issueKey);
+  });
+  const stored = await loadCase(issue.id);
+  if (!stored) throw new Error(`${issueKey} isn't a Fair Hearing case yet. Open its Procedure panel and choose a case type.`);
+  return { issue, stored };
+}
+
+function fail(err: unknown): string {
+  return `Fair Hearing couldn't answer: ${err instanceof Error ? err.message : String(err)}`;
+}
+
+export async function checkStep(payload: ActionPayload): Promise<string> {
+  try {
+    const step = str(payload, 'step') as TransitionTarget;
+    if (!targets.includes(step)) return `Step must be one of ${targets.join(', ')}.`;
+    const { stored } = await caseFor(str(payload, 'issueKey'));
+    const r = evaluateTransition(stored.facts, step, londonToday());
+    if (r.allow) return `ALLOW: ${str(payload, 'issueKey')} may move to ${step}. ${r.evaluation.nextAction ?? ''}`.trim();
+    return `REFUSE (${r.ruleIds.join(', ')}): ${r.message}`;
+  } catch (err) {
+    return fail(err);
+  }
+}
+
+export async function nextStep(payload: ActionPayload): Promise<string> {
+  try {
+    const { stored } = await caseFor(str(payload, 'issueKey'));
+    const e = evaluateTransition(stored.facts, 'close', londonToday()).evaluation;
+    const when = e.nextDate ? ` Date: ${formatDay(e.nextDate)}.` : '';
+    return `${e.statusLabel}. ${e.nextAction ?? 'No step is due.'}${when} Rule set: ${getRuleSet(stored.facts.ruleSetId).instrument}.`;
+  } catch (err) {
+    return fail(err);
+  }
+}
+
+export async function checkIndependence(payload: ActionPayload): Promise<string> {
+  try {
+    const issueKey = str(payload, 'issueKey');
+    const person = str(payload, 'person');
+    const { stored } = await caseFor(issueKey);
+    const party = stored.facts.parties.find((p) => p.accountId === person || p.label.toLowerCase() === person.toLowerCase());
+    const accountId = party?.accountId ?? (person.includes(':') ? person : undefined);
+    const evidence = accountId ? await jiraInvolvement(issueKey, accountId, { playMode: Boolean(stored.meta.playAccount) }) : [];
+    const r = independence(stored.facts, { ...(party ? { partyId: party.id } : {}), ...(accountId ? { accountId } : {}), label: party?.label ?? person }, 'appeal_officer', evidence, ['case', 'jira']);
+    const rule = getRuleSet(stored.facts.ruleSetId).rules.find((x) => x.id.endsWith('-appeal-independent'));
+    const para = rule ? citeShort(rule) : '¶27';
+    if (r.verdict === 'independent') return `INDEPENDENT: no earlier involvement found for ${party?.label ?? person} in the case record or Jira (${para}).`;
+    const lines = r.reasons.map((x) => `- ${x.what}${x.on ? ` (${formatDay(x.on)})` : ''}`);
+    return `NOT INDEPENDENT (${para}): ${party?.label ?? person}\n${lines.join('\n')}`;
+  } catch (err) {
+    return fail(err);
+  }
+}
+
+export function explain(payload: ActionPayload): string {
+  const rule = findRule(str(payload, 'ruleId'));
+  if (!rule) return 'No such rule.';
+  return `${rule.citation.instrument}, ${rule.citation.para.startsWith('s.') ? rule.citation.para : `paragraph ${rule.citation.para}`}: "${rule.citation.quote}" Source: ${rule.citation.url}. What to do: ${rule.next}`;
+}
+
+export function companionWindow(payload: ActionPayload): string {
+  const proposed = str(payload, 'proposedDate');
+  const nation = (str(payload, 'nation') || 'england-and-wales') as Nation;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(proposed)) return 'proposedDate must be YYYY-MM-DD.';
+  if (!nations.includes(nation)) return `nation must be one of ${nations.join(', ')}.`;
+  const w = s10Window(proposed, nation);
+  const skipped = w.skipped.length ? ` Not counted: ${w.skipped.map((s) => `${formatDay(s.date, false)} (${s.why})`).join(', ')}.` : '';
+  return `Meeting proposed for ${formatDay(proposed)} (${nationLabel[nation]}). The five working days begin ${formatDay(w.firstWorkingDay)} and end ${formatDay(w.lastDay)}. If the companion can't attend and the employee proposes a reasonable time on or before ${formatDay(w.lastDay)}, the employer must postpone to it (Employment Relations Act 1999 s.10(4)–(5)).${skipped}`;
+}
+
+export async function recordEvent(payload: ActionPayload): Promise<string> {
+  try {
+    const kind = str(payload, 'kind') as EventKind;
+    const date = str(payload, 'date');
+    if (!recordable.includes(kind)) return `kind must be one of ${recordable.join(', ')}.`;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return 'date must be YYYY-MM-DD.';
+    const { issue, stored } = await caseFor(str(payload, 'issueKey'));
+    const actor = payload.context?.accountId ?? 'rovo';
+    await addEvent(issue.id, { id: `ev-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`, kind, on: date, source: 'rovo', recordedBy: actor }, actor);
+    const e = await syncVerdict(issue.id, null, 'rovo');
+    return `Recorded ${kind} on ${formatDay(date)} for ${stored.meta.issueKey}. Status now: ${e?.statusLabel ?? 'unknown'}.`;
+  } catch (err) {
+    return fail(err);
+  }
+}

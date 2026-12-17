@@ -1,0 +1,18 @@
+{
+ "corpus_links": 4401,
+ "fetched": 4401,
+ "in_scope": 3041,
+ "in_scope_split": 2423,
+ "uplift_applied_doc": 1131,
+ "uplift_applied_with_join": 1132,
+ "in_scope_split_by_stratum": {
+  "applied": 466,
+  "considered": 1183,
+  "none": 774
+ },
+ "in_scope_split_by_country": {
+  "england-and-wales": 2067,
+  "scotland": 356
+ },
+ "remedy_join_links": 1
+}

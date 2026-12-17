@@ -1,0 +1,120 @@
+.page {
+  padding: var(--fh-s5);
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  gap: var(--fh-s4);
+}
+.panel {
+  padding-top: var(--fh-s4);
+  display: grid;
+  gap: var(--fh-s4);
+  width: 100%;
+}
+.field {
+  display: grid;
+  gap: var(--fh-s1);
+  max-width: 420px;
+}
+.field label {
+  font: var(--ds-font-body-small-bold, 600 12px/16px ui-sans-serif, sans-serif);
+  color: var(--fh-subtle);
+}
+.hint {
+  margin: 0;
+  font: var(--ds-font-body-small, 400 12px/16px ui-sans-serif, sans-serif);
+  color: var(--fh-subtle);
+}
+.summary {
+  display: flex;
+  align-items: baseline;
+  gap: var(--fh-s3);
+  flex-wrap: wrap;
+}
+.summaryLine {
+  color: var(--fh-subtle);
+}
+.intro {
+  margin: 0;
+  color: var(--fh-subtle);
+}
+.group {
+  display: grid;
+  gap: var(--fh-s2);
+}
+.rules {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--fh-border);
+}
+.rule {
+  border-bottom: 1px solid var(--fh-border);
+}
+.ruleRow {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto 24px;
+  gap: var(--fh-s3);
+  align-items: center;
+  padding: var(--fh-s2) var(--fh-s1);
+  border: 0;
+  background: none;
+  color: var(--fh-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ruleRow:hover {
+  background: var(--ds-background-neutral-subtle-hovered, #091e420f);
+}
+.what {
+  color: var(--fh-text);
+}
+.tags {
+  display: flex;
+  gap: var(--fh-s1);
+}
+.chevron {
+  color: var(--fh-subtle);
+  font-size: 16px;
+  text-align: center;
+}
+.source {
+  margin: 0 var(--fh-s1) var(--fh-s2);
+  padding: var(--fh-s3);
+  border-radius: var(--ds-border-radius, 3px);
+  background: var(--fh-sunken);
+}
+.source blockquote {
+  margin: 0 0 var(--fh-s1);
+  padding-left: var(--fh-s3);
+  border-left: 3px solid var(--fh-accent);
+}
+.source p {
+  margin: 0;
+  font: var(--ds-font-body-small, 400 12px/16px ui-sans-serif, sans-serif);
+  color: var(--fh-subtle);
+}
+@media (max-width: 640px) {
+  .page {
+    padding: var(--fh-s3);
+  }
+}
+.stageHead {
+  display: flex;
+  align-items: center;
+  gap: var(--fh-s2);
+}
+.stageDot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 3px solid var(--fh-accent);
+  background: var(--fh-surface);
+}
+
+.stageSub {
+  font-weight: 400;
+  color: var(--fh-subtle);
+}

@@ -1,0 +1,153 @@
+/* The fair-process track: Fair Hearing's signature. A thick teal line through the procedure, every step a stop. */
+.track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  position: relative;
+}
+.stop {
+  margin: 0;
+  position: relative;
+  display: grid;
+  grid-template-rows: var(--dot);
+  grid-auto-rows: auto;
+  align-content: start;
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+  min-width: 0;
+}
+/* the line between this stop and the next */
+.stop::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--dot) / 2 - var(--line) / 2);
+  left: calc(50% + var(--dot) / 2);
+  width: calc(100% - var(--dot));
+  height: var(--line);
+  background: var(--ds-border, #091e4224);
+  border-radius: 2px;
+}
+.stop:last-child::after {
+  display: none;
+}
+.stop.done::after {
+  background: var(--fh-accent);
+}
+.dot {
+  line-height: 1;
+  font-size: calc(var(--dot) * 0.45);
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  border: var(--line) solid var(--ds-border, #091e4224);
+  background: var(--fh-surface);
+  color: var(--fh-subtle);
+  font-weight: 700;
+  position: relative;
+  z-index: 1;
+}
+.done .dot {
+  background: var(--fh-accent);
+  border-color: var(--fh-accent);
+  color: var(--ds-text-inverse, #fff);
+}
+.due .dot {
+  border-color: var(--fh-accent);
+  box-shadow: 0 0 0 4px var(--fh-accent-bg);
+}
+.missed .dot {
+  border-color: var(--fh-danger-border);
+  background: var(--fh-danger-bg);
+  color: var(--fh-danger);
+  box-shadow: 0 0 0 4px var(--fh-danger-bg);
+}
+.waiting .dot,
+.not_applicable .dot,
+.unrecorded .dot {
+  border-style: dashed;
+}
+.label {
+  font: var(--ds-font-body-small, 400 12px/16px ui-sans-serif, sans-serif);
+  color: var(--fh-subtle);
+  white-space: nowrap;
+  padding: 0 2px;
+}
+.done .label {
+  color: var(--fh-text);
+}
+.due .label,
+.missed .label {
+  color: var(--fh-text);
+  font-weight: 700;
+}
+.missed .label {
+  color: var(--fh-danger);
+}
+.date {
+  font: var(--ds-font-body-small, 400 11px/14px ui-sans-serif, sans-serif);
+  color: var(--fh-subtle);
+}
+.large {
+  --dot: 32px;
+  --line: 4px;
+}
+.mini {
+  --dot: 12px;
+  --line: 3px;
+}
+.mini .stop {
+  gap: 0;
+}
+.mini .dot {
+  border-width: 2px;
+}
+.mini .due .dot,
+.mini .missed .dot {
+  box-shadow: none;
+}
+.mini .missed .dot {
+  background: var(--fh-danger-bg);
+  border-color: var(--fh-danger);
+  border-width: 3px;
+}
+/* narrow: show the label only for the step that matters now */
+@container (max-width: 520px) {
+  .large .stop:not(.due):not(.missed) .label,
+  .large .stop .date {
+    display: none;
+  }
+  .large {
+    --dot: 24px;
+    --line: 3px;
+  }
+  .large .stop:first-child .label {
+    justify-self: start;
+  }
+  .large .stop:last-child .label {
+    justify-self: end;
+  }
+}
+.wrap {
+  container-type: inline-size;
+  width: 100%;
+}
+.stop + .stop {
+  margin-top: 0;
+}
+.mini .waiting .dot,
+.mini .not_applicable .dot,
+.mini .unrecorded .dot {
+  border-style: solid;
+}
+/* mini tracks on a list: same stop spacing on every row, right-aligned so rows line up */
+.mini {
+  grid-auto-columns: 20px;
+  justify-content: end;
+}

@@ -1,0 +1,12 @@
+Run 2026-12-16T11:09:21.031Z on https://one-atlas-ztiw.atlassian.net
+
+## Without Fair Hearing (plain JSM HR space, no guard on the workflow)
+Work item FHSB-1. Move "In Review" -> "Outcome Determination": HTTP 204.
+Jira let it through.
+Status afterwards: Outcome Determination.
+
+## With Fair Hearing (its HR space, guard on the workflow)
+Work item FAIRH-19. Move "In Review" -> "Outcome Determination": HTTP 400.
+Jira refused: ["Fair Hearing: the dismissal letter must give the reasons and the right of appeal (Acas Code ¶22). Record that the appeal was offered, then try again."]
+Status afterwards: In Review.
+

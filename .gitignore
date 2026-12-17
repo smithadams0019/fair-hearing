@@ -1,0 +1,13 @@
+node_modules/
+.env*
+*.env
+.forge*
+dist/
+data/raw/
+__pycache__/
+spikes/*/node_modules/
+test-results/
+playwright-report/
+static/
+coverage/
+judge/

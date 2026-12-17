@@ -1,0 +1,72 @@
+.panel {
+  margin-top: var(--fh-s3);
+  padding: var(--fh-s4);
+  background: var(--fh-sunken);
+  border-radius: var(--ds-border-radius, 3px);
+  display: grid;
+  gap: var(--fh-s4);
+}
+.heading {
+  font: var(--ds-font-heading-xxsmall, 600 12px/16px ui-sans-serif, sans-serif);
+  color: var(--fh-subtle);
+  margin: 0 0 var(--fh-s1);
+}
+.quote {
+  margin: 0;
+  padding-left: var(--fh-s3);
+  border-left: 3px solid var(--fh-accent);
+  color: var(--fh-text);
+}
+.source {
+  margin: var(--fh-s1) 0 0;
+  font: var(--ds-font-body-small, 400 12px/16px ui-sans-serif, sans-serif);
+  color: var(--fh-subtlest);
+}
+.p {
+  margin: 0;
+}
+.cases {
+  margin: var(--fh-s2) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--fh-s2);
+}
+.cases li {
+  font: var(--ds-font-body-small, 400 12px/16px ui-sans-serif, sans-serif);
+  color: var(--fh-subtle);
+}
+.band {
+  margin: var(--fh-s2) 0;
+  max-width: 420px;
+}
+.bandTrack {
+  position: relative;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--ds-background-neutral, #091e420f);
+}
+.bandRange {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 5px;
+  background: var(--fh-danger-border);
+  opacity: 0.85;
+}
+.bandMedian {
+  position: absolute;
+  top: -3px;
+  width: 3px;
+  height: 16px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: var(--fh-text);
+}
+.bandScale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font: var(--ds-font-body-small, 400 11px/14px ui-sans-serif, sans-serif);
+  color: var(--fh-subtle);
+}

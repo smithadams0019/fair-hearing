@@ -1,0 +1,29 @@
+01 PASS the app owns its HR space and its guard — ["Closed","Determine Outcome"]
+02 PASS attaching the guard twice changes nothing
+03 PASS a work item that is not a case is not held — 204
+04 PASS Rovo/MCP on a work item that is not a case says so — Fair Hearing couldn't answer: FAIRH-18 isn't a Fair Hearing case yet. Open its Procedure panel and choose a case type.
+05 PASS a case with a dismissal letter and no right of appeal is Held ¶22 — Held ¶22
+06 PASS recording the same steps twice keeps the same verdict — Held ¶22
+07 PASS Jira refuses Determine Outcome with ¶22 — {"errorMessages":["Fair Hearing: the dismissal letter must give the reasons and the right of appeal (Acas Code ¶22). Record that the appeal was offered, then tr
+08 PASS and refuses again on a second try
+09 PASS the verdict property carries the block — ["DG2015-dismissal-appeal"]
+10 PASS JQL procedureStatus = "held" finds it
+11 PASS the procedureAtRisk() function lists the case — key in (FAIRH-8,FAIRH-11,FAIRH-18)
+12 PASS JQL issue in procedureAtRisk() finds it
+13 PASS the Automation/Rovo check gives the same refusal — REFUSE (DG2015-dismissal-appeal): Fair Hearing: the dismissal letter must give the reasons and the right of appeal (Acas
+14 PASS the check reads inputs nested the Automation way
+15 PASS an unknown step is explained, not crashed on
+16 PASS recording an unknown kind of step is refused
+17 PASS recording with a malformed date is refused
+18 PASS explain quotes the Code
+19 PASS explain on an unknown rule says so
+20 PASS the s.10 window over Christmas in Scotland ends Wed 6 Jan 2027
+21 PASS a missing work item gives a clear error — Fair Hearing couldn't answer: Jira 404: {"errorMessages":["Issue does not exist or you do not have p
+22 PASS recording the appeal offer through the action — Recorded appeal_offered on Tue 15 Dec 2026 for FAIRH-18. Status now: On track.
+23 PASS Jira now lets Determine Outcome through — 204
+24 PASS closing with no appeal lodged is allowed — 204
+25 PASS an issue event refreshes the verdict — on_track
+26 PASS the daily roll runs over every case
+27 PASS the audit chain is intact — 116 entries
+
+All 27 steps passed

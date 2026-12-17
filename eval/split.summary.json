@@ -1,0 +1,33 @@
+{
+ "seed": 20261217,
+ "pool": 2317,
+ "excluded_s8_s5": 200,
+ "heldout": 150,
+ "training": 2273,
+ "cells": {
+  "applied/england-and-wales": {
+   "pool": 392,
+   "drawn": 52
+  },
+  "applied/scotland": {
+   "pool": 59,
+   "drawn": 8
+  },
+  "considered/england-and-wales": {
+   "pool": 958,
+   "drawn": 38
+  },
+  "considered/scotland": {
+   "pool": 170,
+   "drawn": 7
+  },
+  "none/england-and-wales": {
+   "pool": 628,
+   "drawn": 38
+  },
+  "none/scotland": {
+   "pool": 110,
+   "drawn": 7
+  }
+ }
+}

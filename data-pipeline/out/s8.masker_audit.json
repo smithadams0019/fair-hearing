@@ -1,0 +1,140 @@
+{
+ "removed_sentences": 974,
+ "by_term_any": [
+  [
+   "we",
+   286
+  ],
+  [
+   "breach*",
+   173
+  ],
+  [
+   "should have",
+   148
+  ],
+  [
+   "unfair*",
+   124
+  ],
+  [
+   "ought to",
+   90
+  ],
+  [
+   "unreasonabl*",
+   66
+  ],
+  [
+   "fairly",
+   30
+  ],
+  [
+   "acas code",
+   24
+  ],
+  [
+   "procedural",
+   23
+  ],
+  [
+   "fairness",
+   20
+  ],
+  [
+   "impartial*",
+   18
+  ],
+  [
+   "code of practice",
+   6
+  ],
+  [
+   "procedurally",
+   5
+  ],
+  [
+   "not independent",
+   5
+  ],
+  [
+   "in",
+   5
+  ],
+  [
+   "uplift*",
+   3
+  ],
+  [
+   "it",
+   1
+  ]
+ ],
+ "by_term_sole": [
+  [
+   "we",
+   279
+  ],
+  [
+   "breach*",
+   159
+  ],
+  [
+   "should have",
+   144
+  ],
+  [
+   "unfair*",
+   100
+  ],
+  [
+   "ought to",
+   89
+  ],
+  [
+   "unreasonabl*",
+   56
+  ],
+  [
+   "fairly",
+   28
+  ],
+  [
+   "impartial*",
+   16
+  ],
+  [
+   "acas code",
+   15
+  ],
+  [
+   "fairness",
+   13
+  ],
+  [
+   "procedural",
+   11
+  ],
+  [
+   "code of practice",
+   6
+  ],
+  [
+   "not independent",
+   4
+  ],
+  [
+   "in",
+   4
+  ],
+  [
+   "uplift*",
+   3
+  ],
+  [
+   "procedurally",
+   1
+  ]
+ ],
+ "removed_with_date_and_procedural_word": 24
+}

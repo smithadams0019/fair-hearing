@@ -1,0 +1,72 @@
+{
+ "extractor": "v1 (commit before spot-check fixes)",
+ "judgments": {
+  "J1": "/employment-tribunal-decisions/miss-s-daley-v-goldsmiths-university-of-london-2301157-slash-2023",
+  "J2": "/employment-tribunal-decisions/mr-b-dumbrill-v-hexcel-composites-ltd-3314128-slash-2019",
+  "J3": "/employment-tribunal-decisions/mr-e-kosumi-v-london-united-busways-ltd-2206162-2018",
+  "J4": "/employment-tribunal-decisions/mrs-iwobi-v-city-of-london-academies-trust-2303791-slash-2024",
+  "J5": "/employment-tribunal-decisions/ms-l-huxley-v-govia-thameslink-railway-ltd-2201508-slash-2020"
+ },
+ "verdicts": {
+  "J1": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "J2": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "J3": [
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "J4": [
+   0,
+   0,
+   1
+  ],
+  "J5": [
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0
+  ]
+ },
+ "notes": {
+  "J2": "heard_by events found the chair by name only; role not extracted (2 of 2)",
+  "J3": "e0 investigation (fact-finding) interview typed as hearing; e1 a witness's own warning read as the claimant's outcome; e2 date 2019 is as written in the judgment (likely a tribunal typo for 2018), counted correct for extraction",
+  "J4": "e0 a mediated team meeting typed as hearing; e1 a draft dismissal letter discussed read as the outcome; missed: dismissal at the 22 Jan meeting and refusal of representation (no date in that sentence)",
+  "J5": "e1 investigatory meeting typed as hearing; e4 invitation took the meeting date, not the letter date ('dated 4 November' no year); e6 'appealed against the decision to dismiss' read as the dismissal; e9 appeal outcome typed as outcome"
+ },
+ "events": 40,
+ "correct_kind_and_date": 32,
+ "date_correct_any_kind": 36,
+ "precision_strict": 0.8
+}

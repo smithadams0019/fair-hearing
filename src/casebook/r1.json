@@ -1,0 +1,113 @@
+{
+ "id": "R1",
+ "title": "The appeal was heard by the manager who investigated and dismissed",
+ "caseNo": "1601699/2018",
+ "tribunal": "Employment Tribunal, Swansea (England and Wales)",
+ "decisionDate": "2019-06-26",
+ "url": "https://www.gov.uk/employment-tribunal-decisions/ms-h-taylor-davies-v-creative-hospitality-payroll-ltd-1601699-2018",
+ "upliftSentence": "Bearing in mind its purpose, an uplift of 25% is appropriate.",
+ "upliftPct": 25,
+ "findingSentence": "In particular: the breach of paragraph 6 - that the investigation and disciplinary were not dealt with by different people; the failure to give the Claimant adequate time to prepare her case – paragraph 11; and that the appeal was not dealt with impartially by a manager who was not previously involved in the case – paragraph 27. Additionally, the Respondent’s disciplinary policy indicates that the appeal will be dealt with by someone independent of the process; yet Manager B had been involved from the very outset.",
+ "facts": {
+  "caseType": "disciplinary",
+  "nation": "england-and-wales",
+  "ruleSetId": "UK-ACAS-DG-2015",
+  "events": [
+   {
+    "id": "e1",
+    "kind": "concern_raised",
+    "on": "2018-06-19",
+    "source": "replay",
+    "quote": "On or around 19 June 2018, the Respondent became aware of the existence of a Facebook messenger group chat called ‘Bamboosing’ consisting of staff and ex-staff of Bambu."
+   },
+   {
+    "id": "e2",
+    "kind": "investigation",
+    "on": "2018-06-25",
+    "by": "p-manager-b",
+    "source": "replay",
+    "quote": "The Respondent convened an all staff meeting on 25 June 2018. During the course of this meeting, the Claimant and three other managers were removed to a different part of the building to meet with Mr and Manager B for the purpose of investigating alleged misconduct."
+   },
+   {
+    "id": "e3",
+    "kind": "notice_sent",
+    "on": "2018-06-24",
+    "by": "p-manager-b",
+    "notice": {
+     "concern": true,
+     "evidence": false
+    },
+    "note": "Handed to the Claimant at the end of the investigation meeting on 25 June 2018; it said copies of evidence were enclosed, but none were.",
+    "source": "replay",
+    "quote": "The letter inviting the Claimant to disciplinary meeting was dated 24 June 2018 and incorrectly stipulated the disciplinary hearing would be held on Tuesday 25 June (the correct date being Tuesday 26 June)."
+   },
+   {
+    "id": "e4",
+    "kind": "hearing_proposed",
+    "on": "2018-06-24",
+    "meetingOn": "2018-06-26",
+    "source": "replay",
+    "quote": "The letter inviting the Claimant to disciplinary meeting was dated 24 June 2018 and incorrectly stipulated the disciplinary hearing would be held on Tuesday 25 June (the correct date being Tuesday 26 June)."
+   },
+   {
+    "id": "e5",
+    "kind": "hearing_held",
+    "on": "2018-06-26",
+    "by": "p-manager-b",
+    "source": "replay",
+    "quote": "The disciplinary meeting on 26 June 2018 was chaired by Manager B who was accompanied by Manager D as notetaker [64-66]."
+   },
+   {
+    "id": "e6",
+    "kind": "decision_sent",
+    "on": "2018-06-26",
+    "by": "p-manager-b",
+    "outcome": "dismissal",
+    "note": "Told at the end of the meeting on 26 June 2018. A dismissal letter dated 4 July 2018 existed but the findings say she was not provided with it; an amended letter was sent on 14 August 2018.",
+    "source": "replay",
+    "quote": "The disciplinary meeting on 26 June 2018 was chaired by Manager B who was accompanied by Manager D as notetaker [64-66]. Due to the short notice with which the meeting was arranged, the Claimant was unable to arrange to bring a companion with her. The Claimant’s explanation for her participation in the group chat was that she had engaged in “banter” but that she had not been involved herself in the possession, supply or use of drugs."
+   },
+   {
+    "id": "e7",
+    "kind": "appeal_lodged",
+    "on": "2018-07-18",
+    "source": "replay",
+    "quote": "The Claimant was not provided with a dismissal letter by the Respondent and had to approach the Respondent to request an appeal, which she did by email of 18 July 2018 [70]."
+   },
+   {
+    "id": "e8",
+    "kind": "appeal_heard",
+    "on": "2018-07-23",
+    "by": "p-manager-b",
+    "source": "replay",
+    "quote": "Once the Claimant contacted the Respondent, an appeal meeting was arranged with Manager B on 23 July 2018, which the Claimant attended with her companion."
+   },
+   {
+    "id": "e9",
+    "kind": "appeal_outcome_sent",
+    "on": "2018-08-14",
+    "by": "p-manager-b",
+    "source": "replay",
+    "quote": "The Claimant’s dismissal letter was amended to reflect this reason for dismissal [69] and this was sent to the Claimant on 14 August 2018 [94]. The outcome of the appeal was confirmed on the same date [95]."
+   }
+  ],
+  "parties": [
+   {
+    "id": "p-claimant",
+    "role": "subject",
+    "label": "the Claimant (assistant manager)"
+   },
+   {
+    "id": "p-manager-b",
+    "role": "investigator",
+    "label": "Manager B (HR)"
+   }
+  ],
+  "grossMisconduct": true
+ },
+ "expected": {
+  "refuseOn": "2018-07-23",
+  "ruleId": "DG2015-appeal-independent"
+ },
+ "liveCutAfter": "e7"
+}

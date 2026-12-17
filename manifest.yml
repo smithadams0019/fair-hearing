@@ -1,0 +1,268 @@
+modules:
+  jira:globalPage:
+    - key: fh-casebook
+      title: Fair Hearing
+      resource: app
+      resolver: { function: ui }
+      render: default
+      layout: blank
+  jira:adminPage:
+    - key: fh-rulebook
+      title: Fair Hearing rule book
+      resource: app
+      resolver: { function: ui }
+      render: default
+      useAsConfig: true
+  jira:issuePanel:
+    - key: fh-rail
+      title: Procedure
+      icon: resource:app;icons/roundel.svg
+      resource: app
+      resolver: { function: ui }
+      render: default
+      viewportSize: xlarge
+  jira:issueContext:
+    - key: fh-glance
+      title: Fair Hearing procedure
+      label: Procedure
+      resource: app
+      resolver: { function: ui }
+      render: default
+  jiraServiceManagement:portalRequestDetailPanel:
+    - key: fh-portal
+      title: Your process
+      resource: app
+      resolver: { function: ui }
+      render: default
+      unlicensedAccess: [ customer, unlicensed ]
+  jira:entityProperty:
+    - key: fh-verdict-index
+      entityType: issue
+      propertyKey: fairhearing.verdict
+      values:
+        - { path: status, type: string, searchAlias: procedureStatus }
+        - { path: nextDate, type: date, searchAlias: procedureNextDate }
+  jira:jqlFunction:
+    - key: fh-at-risk
+      name: procedureAtRisk
+      arguments: []
+      types: [ issue ]
+      operators: [ in, not in ]
+      function: jqlAtRisk
+  jira:workflowValidator:
+    - key: fh-guard
+      name: Fair Hearing procedure guard
+      description: Refuses an outcome, appeal decision or closure that skips a step
+        the Acas Code asks for.
+      function: validate
+      projectTypes: [ company-managed, team-managed ]
+    - key: fh-guard-expression
+      name: Fair Hearing procedure guard (expression)
+      description: Same verdict, read from the stored fairhearing.verdict property
+        without running code.
+      expression: "issue.properties['fairhearing.verdict'] == null ||
+        issue.properties['fairhearing.verdict'].blocks.length == 0 ||
+        issue.properties['fairhearing.verdict'].overrideOk == true"
+      errorMessage: "Fair Hearing: a procedure step is missing. Open the Procedure
+        panel to see which."
+      projectTypes: [ company-managed, team-managed ]
+  trigger:
+    - key: fh-issue-events
+      function: onIssueEvent
+      events: [ avi:jira:created:issue, avi:jira:updated:issue, avi:jira:commented:issue ]
+  scheduledTrigger:
+    - key: fh-daily
+      function: rollClocks
+      interval: day
+  sql:
+    - key: main
+      engine: mysql
+  rovo:agent:
+    - key: fh-clerk
+      name: Procedure clerk
+      description: Answers "what may we do next on this HR case, and by when?" with
+        the Acas paragraph and the date.
+      prompt: resource:prompts;clerk.md
+      conversationStarters:
+        - What may we do next on this case, and by when?
+        - Who can hear the appeal on this case?
+        - The companion can't make the hearing date. What is the latest date we
+          must offer?
+      actions:
+        [
+          fh-check-step,
+          fh-next-step,
+          fh-independence,
+          fh-explain,
+          fh-companion-window,
+          fh-record-event
+        ]
+  action:
+    - key: fh-check-step
+      name: Check a case step
+      function: actCheckStep
+      actionVerb: GET
+      config:
+        resource: app
+      description: Checks whether an HR case may move to a step (outcome, dismissal,
+        appeal decision or closure) and returns the refusal with its Acas Code
+        paragraph if not.
+      inputs:
+        issueKey:
+          {
+            title: Work item key,
+            type: string,
+            required: true,
+            description: "The HR case, e.g. HR-14"
+          }
+        step:
+          {
+            title: Step,
+            type: string,
+            required: true,
+            description: "One of outcome, dismissal, appeal_decided, grievance_outcome,
+              close"
+          }
+    - key: fh-next-step
+      name: Next procedural step
+      function: actNextStep
+      actionVerb: GET
+      description: Returns the next procedural step on an HR case, its date if one is
+        set, and the paragraph it comes from.
+      inputs:
+        issueKey:
+          {
+            title: Work item key,
+            type: string,
+            required: true,
+            description: "The HR case, e.g. HR-14"
+          }
+    - key: fh-independence
+      name: Check appeal manager independence
+      function: actIndependence
+      actionVerb: GET
+      description: Checks whether a person was involved earlier in an HR case and so
+        should not hear the appeal (Acas Code para 27).
+      inputs:
+        issueKey:
+          {
+            title: Work item key,
+            type: string,
+            required: true,
+            description: "The HR case"
+          }
+        person:
+          {
+            title: Person,
+            type: string,
+            required: true,
+            description: "Atlassian account id or display name of the proposed appeal
+              manager"
+          }
+    - key: fh-explain
+      name: Explain a refusal
+      function: actExplain
+      actionVerb: GET
+      description: Explains a Fair Hearing refusal with the verbatim Acas Code text
+        and source link.
+      inputs:
+        ruleId:
+          {
+            title: Rule id,
+            type: string,
+            required: true,
+            description: "e.g. DG2015-dismissal-appeal"
+          }
+    - key: fh-companion-window
+      name: Companion postponement window
+      function: actCompanionWindow
+      actionVerb: GET
+      description: Works out the latest date an employer must accept when a companion
+        can't attend (Employment Relations Act 1999 s.10(5)).
+      inputs:
+        proposedDate:
+          {
+            title: Proposed date,
+            type: string,
+            required: true,
+            description: "The meeting date the employer proposed, YYYY-MM-DD"
+          }
+        nation:
+          {
+            title: Nation,
+            type: string,
+            required: false,
+            description: "england-and-wales (default), scotland or northern-ireland"
+          }
+    - key: fh-record-event
+      name: Record a procedural step
+      function: actRecordEvent
+      actionVerb: CREATE
+      description: Records a dated procedural step on an HR case (for example
+        notice_sent or appeal_offered).
+      inputs:
+        issueKey:
+          {
+            title: Work item key,
+            type: string,
+            required: true,
+            description: "The HR case"
+          }
+        kind:
+          {
+            title: Step kind,
+            type: string,
+            required: true,
+            description: "notice_sent, hearing_held, decision_sent, appeal_offered,
+              appeal_lodged, appeal_heard or appeal_outcome_sent"
+          }
+        date: { title: Date, type: string, required: true, description: "YYYY-MM-DD" }
+  automation:actionProvider:
+    - key: fh-automation
+      actions: [ fh-check-step ]
+  rovo:mcp:
+    - key: fh-mcp
+      name: Fair Hearing
+      tools:
+        [
+          fh-check-step,
+          fh-next-step,
+          fh-independence,
+          fh-explain,
+          fh-companion-window,
+          fh-record-event
+        ]
+  function:
+    - { key: ui, handler: resolvers/index.ui }
+    - { key: validate, handler: resolvers/index.validate }
+    - { key: onIssueEvent, handler: resolvers/index.onIssueEvent }
+    - { key: rollClocks, handler: resolvers/index.rollClocks }
+    - { key: jqlAtRisk, handler: resolvers/index.jqlAtRisk }
+    - { key: actCheckStep, handler: resolvers/index.actCheckStep }
+    - { key: actNextStep, handler: resolvers/index.actNextStep }
+    - { key: actIndependence, handler: resolvers/index.actIndependence }
+    - { key: actExplain, handler: resolvers/index.actExplain }
+    - { key: actCompanionWindow, handler: resolvers/index.actCompanionWindow }
+    - { key: actRecordEvent, handler: resolvers/index.actRecordEvent }
+resources:
+  - key: app
+    path: static/app
+  - key: prompts
+    path: src/prompts
+app:
+  runtime:
+    name: nodejs22.x
+    memoryMB: 512
+  id: ari:cloud:ecosystem::app/cd5f6058-5b18-4746-a407-1e98e77139ec
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - manage:jira-configuration
+    - manage:jira-project
+    - read:servicedesk-request
+    - write:servicedesk-request
+    - storage:app
+  content:
+    styles: [ 'unsafe-inline' ]

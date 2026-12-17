@@ -1,0 +1,270 @@
+// Calls from the Custom UI. Every call that touches a case first asks Jira, as the signed-in person, whether
+// they can see it; the portal path asks Jira Service Management instead, which is how customers see requests.
+
+import Resolver from '@forge/resolver';
+import api, { route } from '@forge/api';
+import { s10Window, formatDay } from '../engine/calendar/workingDays';
+import { evaluate } from '../engine/evaluate';
+import { independence } from '../engine/independence';
+import { portalView } from '../engine/portalView';
+import type { CaseType, EventKind, Nation, ProcEvent, Role, RuleSetId } from '../engine/types';
+import { readAudit, appendAudit } from './audit';
+import { addEvent, addOverride, createCase, listCaseIssueIds, loadCase, setParty, updateCaseSettings } from './caseStore';
+import { jiraInvolvement } from './involvement';
+import type { Involvement, EvidenceSource } from '../engine/independence';
+import { addComment, appGetIssue, londonToday, userAdministersProject, userCanSee } from './jira';
+import { openAsCase, setupStatus } from './openCase';
+import { getDefaults, listCases, setDefaults, type Defaults } from './caseList';
+import { channelFor, syncVerdict } from './verdictSync';
+
+const resolver = new Resolver();
+
+interface Ctx {
+  accountId?: string;
+  siteUrl?: string;
+  cloudId?: string;
+  environmentType?: string;
+  moduleKey?: string;
+  extension?: { issue?: { id?: string | number; key?: string }; request?: { key?: string } };
+}
+
+const newId = (p: string) => `${p}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+const ISO = /^\d{4}-\d{2}-\d{2}$/;
+
+async function issueFromContext(ctx: Ctx, payloadIssueId?: unknown): Promise<{ id: string; key: string; projectId: string | null }> {
+  const ref = String(payloadIssueId ?? ctx.extension?.issue?.id ?? ctx.extension?.issue?.key ?? '');
+  if (!ref) throw new Error('No work item in context.');
+  const issue = await userCanSee(ref);
+  return { id: issue.id, key: issue.key, projectId: issue.fields?.project?.id ?? null };
+}
+
+/** Everything known about a person's earlier involvement: the case record is added by the engine; Jira here. */
+async function involvementOf(issueKey: string, accountId: string, playMode: boolean, ctx: Ctx, employeeAccountId: string | null) {
+  const jira = await jiraInvolvement(issueKey, accountId, { playMode, ...(ctx.siteUrl ? { siteUrl: ctx.siteUrl } : {}) });
+  void employeeAccountId;
+  const sources: EvidenceSource[] = ['case', 'jira'];
+  return { evidence: jira as Involvement[], sources };
+}
+
+async function caseView(issueId: string, ctx: Ctx) {
+  const stored = await loadCase(issueId);
+  if (!stored) return { stored: null };
+  const asOf = londonToday();
+  const officer = stored.facts.parties.find((p) => p.role === 'appeal_officer');
+  const inv = officer?.accountId
+    ? await involvementOf(stored.meta.issueKey, officer.accountId, Boolean(stored.meta.playAccount), ctx, await reporterOf(stored.meta.issueKey))
+    : null;
+  const evidence = inv?.evidence ?? [];
+  const evaluation = evaluate(stored.facts, asOf, { appealOfficerEvidence: evidence });
+  const appealCheck = officer
+    ? independence(stored.facts, { partyId: officer.id, ...(officer.accountId ? { accountId: officer.accountId } : {}), label: officer.label }, 'appeal_officer', evidence, inv?.sources ?? ['case', 'jira'])
+    : null;
+  return { stored, evaluation, appealCheck, asOf, channel: channelFor(issueId), viewer: ctx.accountId ?? null };
+}
+
+async function reporterOf(issueKey: string): Promise<string | null> {
+  const issue = await appGetIssue(issueKey).catch(() => null);
+  return issue?.fields.reporter?.accountId ?? null;
+}
+
+resolver.define('getCase', async ({ payload, context }) => {
+  const ctx = context as Ctx;
+  const issue = await issueFromContext(ctx, (payload as { issueId?: string }).issueId);
+  return { issue, ...(await caseView(issue.id, ctx)) };
+});
+
+resolver.define('startCase', async ({ payload, context }) => {
+  const ctx = context as Ctx;
+  const p = payload as { caseType: CaseType; nation: Nation; ruleSetId: RuleSetId };
+  const issue = await issueFromContext(ctx);
+  if (await loadCase(issue.id)) return { issue, ...(await caseView(issue.id, ctx)) };
+  await createCase({ issueId: issue.id, issueKey: issue.key, caseType: p.caseType, nation: p.nation, ruleSetId: p.ruleSetId, openedOn: londonToday() }, ctx.accountId ?? 'unknown');
+  await syncVerdict(issue.id, null, 'opened');
+  return { issue, ...(await caseView(issue.id, ctx)) };
+});
+
+resolver.define('updateCase', async ({ payload, context }) => {
+  const ctx = context as Ctx;
+  const p = payload as { nation?: Nation; ruleSetId?: RuleSetId; caseType?: CaseType; grossMisconduct?: boolean; redundancy?: boolean };
+  const issue = await issueFromContext(ctx);
+  const flags = p.grossMisconduct !== undefined || p.redundancy !== undefined ? { grossMisconduct: Boolean(p.grossMisconduct), redundancy: Boolean(p.redundancy) } : undefined;
+  await updateCaseSettings(issue.id, { ...(p.nation ? { nation: p.nation } : {}), ...(p.ruleSetId ? { ruleSetId: p.ruleSetId } : {}), ...(p.caseType ? { caseType: p.caseType } : {}), ...(flags ? { flags } : {}) }, ctx.accountId ?? 'unknown');
+  await syncVerdict(issue.id, null, 'settings');
+  return { issue, ...(await caseView(issue.id, ctx)) };
+});
+
+const recordableKinds: EventKind[] = [
+  'concern_raised', 'investigation', 'notice_sent', 'hearing_proposed', 'hearing_held', 'employee_absent', 'companion_postponement_refused',
+  'decision_sent', 'appeal_offered', 'appeal_lodged', 'appeal_heard', 'appeal_outcome_sent', 'grievance_raised', 'grievance_meeting', 'grievance_outcome_sent',
+];
+
+resolver.define('recordEvent', async ({ payload, context }) => {
+  const ctx = context as Ctx;
+  const p = payload as { event: Partial<ProcEvent> };
+  const issue = await issueFromContext(ctx);
+  const e = p.event;
+  if (!e.kind || !recordableKinds.includes(e.kind)) throw new Error('Unknown step.');
+  if (!e.on || !ISO.test(e.on)) throw new Error('A date is needed.');
+  const event: ProcEvent = {
+    id: newId('ev'),
+    kind: e.kind,
+    on: e.on,
+    source: 'rail',
+    ...(e.by ? { by: e.by } : {}),
+    ...(e.meetingOn && ISO.test(e.meetingOn) ? { meetingOn: e.meetingOn } : {}),
+    ...(e.meetingTime ? { meetingTime: String(e.meetingTime).slice(0, 20) } : {}),
+    ...(e.meetingPlace ? { meetingPlace: String(e.meetingPlace).slice(0, 120) } : {}),
+    ...(e.notice ? { notice: e.notice } : {}),
+    ...(e.decision ? { decision: e.decision } : {}),
+    ...(e.outcome ? { outcome: e.outcome } : {}),
+    ...(e.note ? { note: String(e.note).slice(0, 500) } : {}),
+    ...(e.happened === false ? { happened: false } : {}),
+    ...(e.supersedes ? { supersedes: e.supersedes } : {}),
+  };
+  await addEvent(issue.id, event, ctx.accountId ?? 'unknown');
+  await syncVerdict(issue.id, null, 'recorded');
+  return { issue, ...(await caseView(issue.id, ctx)) };
+});
+
+resolver.define('setParty', async ({ payload, context }) => {
+  const ctx = context as Ctx;
+  const p = payload as { role: Role; accountId?: string; label: string };
+  const issue = await issueFromContext(ctx);
+  const stored = await loadCase(issue.id);
+  if (!stored) throw new Error('Not a Fair Hearing case.');
+  const existing = stored.facts.parties.find((x) => x.role === p.role && p.role !== 'witness');
+  await setParty(issue.id, { id: existing?.id ?? newId('party'), role: p.role, label: p.label.slice(0, 120), ...(p.accountId ? { accountId: p.accountId } : {}) }, ctx.accountId ?? 'unknown');
+  await syncVerdict(issue.id, null, 'party');
+  return { issue, ...(await caseView(issue.id, ctx)) };
+});
+
+resolver.define('checkPerson', async ({ payload, context }) => {
+  const ctx = context as Ctx;
+  const p = payload as { accountId: string; label: string; role?: Role };
+  const issue = await issueFromContext(ctx);
+  const stored = await loadCase(issue.id);
+  if (!stored) throw new Error('Not a Fair Hearing case.');
+  const inv = await involvementOf(issue.key, p.accountId, Boolean(stored.meta.playAccount), ctx, await reporterOf(issue.key));
+  const result = independence(stored.facts, { accountId: p.accountId, label: p.label }, p.role ?? 'appeal_officer', inv.evidence, inv.sources);
+  await appendAudit(issue.id, 'independence_checked', { candidate: p.accountId, role: p.role ?? 'appeal_officer', verdict: result.verdict, reasons: result.reasons.map((r) => r.what) });
+  return result;
+});
+
+resolver.define('addOverride', async ({ payload, context }) => {
+  const ctx = context as Ctx;
+  const p = payload as { ruleId: string; reason: string };
+  if ((p.reason ?? '').trim().length < 40) throw new Error('Give a reason of at least 40 characters.');
+  const issue = await issueFromContext(ctx);
+  if (!issue.projectId || !(await userAdministersProject(issue.projectId)))
+    throw new Error('Only an administrator of this project can record an exception. Ask them to open this case.');
+  await addOverride(issue.id, { id: newId('ov'), ruleId: p.ruleId, reason: p.reason.trim().slice(0, 1000), actor: ctx.accountId ?? 'unknown', at: londonToday() });
+  await syncVerdict(issue.id, null, 'override');
+  return { issue, ...(await caseView(issue.id, ctx)) };
+});
+
+resolver.define('searchUsers', async ({ payload }) => {
+  const q = String((payload as { query?: string }).query ?? '').slice(0, 60);
+  const res = await api.asUser().requestJira(route`/rest/api/3/user/search?query=${q}&maxResults=8`);
+  const users = (await res.json()) as { accountId: string; displayName: string; accountType: string; avatarUrls?: Record<string, string> }[];
+  return users.filter((u) => u.accountType === 'atlassian').map((u) => ({ accountId: u.accountId, displayName: u.displayName, avatar: u.avatarUrls?.['24x24'] ?? null }));
+});
+
+resolver.define('auditExport', async ({ context }) => {
+  const ctx = context as Ctx;
+  const issue = ctx.extension?.issue ? await issueFromContext(ctx) : null;
+  return { entries: await readAudit(issue?.id), exportedAt: new Date().toISOString() };
+});
+
+resolver.define('compareRuleSets', async () => {
+  const cases = await listCaseIssueIds();
+  const today = londonToday();
+  const out: { issueKey: string; from: string; to: string }[] = [];
+  for (const c of cases.slice(0, 200)) {
+    const stored = await loadCase(c.issue_id);
+    if (!stored || stored.facts.ruleSetId !== 'UK-ACAS-DG-2015') continue;
+    const a = evaluate(stored.facts, today);
+    const b = evaluate({ ...stored.facts, ruleSetId: 'UK-ACAS-DG-2026-DRAFT' }, today);
+    if (a.status !== b.status || a.breaches.length !== b.breaches.length) out.push({ issueKey: c.issue_key, from: a.statusLabel, to: b.statusLabel });
+  }
+  return out;
+});
+
+resolver.define('openAsCase', async ({ payload, context }) => openAsCase(payload as { replayId: string }, context as Ctx));
+resolver.define('portalLink', async ({ context }) => {
+  const ctx = context as Ctx;
+  const issue = await issueFromContext(ctx);
+  const req = await api.asUser().requestJira(route`/rest/servicedeskapi/request/${issue.key}`);
+  if (!req.ok) return { url: null };
+  const body = (await req.json()) as { serviceDeskId?: string };
+  return { url: body.serviceDeskId ? `/servicedesk/customer/portal/${body.serviceDeskId}/${issue.key}` : null };
+});
+
+resolver.define('listCases', async () => ({ cases: await listCases() }));
+resolver.define('getDefaults', async () => getDefaults());
+resolver.define('setDefaults', async ({ payload, context }) => setDefaults(payload as unknown as Defaults, (context as Ctx).accountId ?? 'unknown'));
+resolver.define('setupStatus', async ({ context }) => setupStatus(context as Ctx));
+
+// ---- Customer portal: the employee's side ----
+
+async function portalCase(ctx: Ctx) {
+  const key = ctx.extension?.request?.key;
+  if (!key) throw new Error('No request in context.');
+  const res = await api.asUser().requestJira(route`/rest/servicedeskapi/request/${key}`);
+  if (!res.ok) throw new Error('You can’t see this request.');
+  const request = (await res.json()) as { issueId: string; issueKey: string };
+  const stored = await loadCase(String(request.issueId));
+  return { request, stored };
+}
+
+resolver.define('portalView', async ({ context }) => {
+  const { request, stored } = await portalCase(context as Ctx);
+  if (!stored) return { active: false };
+  return { active: true, requestKey: request.issueKey, view: portalView(stored.facts, londonToday()) };
+});
+
+resolver.define('portalAcknowledge', async ({ payload, context }) => {
+  const ctx = context as Ctx;
+  const { request, stored } = await portalCase(ctx);
+  if (!stored) throw new Error('Not a Fair Hearing case.');
+  const station = (payload as { station: ProcEvent['station'] }).station;
+  await addEvent(String(request.issueId), { id: newId('ack'), kind: 'acknowledged', on: londonToday(), source: 'portal', ...(station ? { station } : {}) }, ctx.accountId ?? 'customer');
+  await syncVerdict(String(request.issueId), null, 'acknowledged');
+  const fresh = await loadCase(String(request.issueId));
+  return { active: true, requestKey: request.issueKey, view: portalView(fresh!.facts, londonToday()) };
+});
+
+resolver.define('portalCompanion', async ({ payload, context }) => {
+  const ctx = context as Ctx;
+  const { request, stored } = await portalCase(ctx);
+  if (!stored) throw new Error('Not a Fair Hearing case.');
+  const alternativeOn = String((payload as { alternativeOn?: string }).alternativeOn ?? '');
+  if (!ISO.test(alternativeOn)) throw new Error('Choose a date.');
+  const view = portalView(stored.facts, londonToday());
+  if (!view.meeting) throw new Error('There is no meeting date to move.');
+  const window = s10Window(view.meeting.on, stored.facts.nation);
+  const inside = alternativeOn <= window.lastDay && alternativeOn > view.meeting.on;
+  const issueId = String(request.issueId);
+  await addEvent(issueId, { id: newId('ev'), kind: 'companion_postponement_requested', on: londonToday(), meetingOn: view.meeting.on, alternativeOn, source: 'portal' }, ctx.accountId ?? 'customer');
+  const verdictLine = inside
+    ? `That is inside the five working days ending ${formatDay(window.lastDay)}, so the meeting must move (Employment Relations Act 1999 s.10(4)–(5)).`
+    : `That is after ${formatDay(window.lastDay)}, the end of the five working days. The employer may agree but doesn't have to.`;
+  await addComment(issueId, `Fair Hearing: the employee says their companion can't make ${formatDay(view.meeting.on)} and proposes ${formatDay(alternativeOn)}.\n\n${verdictLine}`, true);
+  await syncVerdict(issueId, null, 'companion');
+  const fresh = await loadCase(issueId);
+  return { inside, windowEnds: window.lastDay, message: verdictLine, view: portalView(fresh!.facts, londonToday()) };
+});
+
+resolver.define('portalAsk', async ({ payload, context }) => {
+  const { request } = await portalCase(context as Ctx);
+  const text = String((payload as { text?: string }).text ?? '').trim().slice(0, 2000);
+  if (!text) throw new Error('Write your question first.');
+  const res = await api.asUser().requestJira(route`/rest/servicedeskapi/request/${request.issueKey}/comment`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ body: text, public: true }),
+  });
+  if (!res.ok) throw new Error('Your question could not be sent.');
+  return { sent: true };
+});
+
+export const ui = resolver.getDefinitions();

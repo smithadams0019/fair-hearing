@@ -1,0 +1,23 @@
+{
+ "A": {
+  "sentences": 35132,
+  "removed": 1073,
+  "events_total": 483,
+  "events_lost": 12,
+  "removal_rate": 0.0305
+ },
+ "B": {
+  "sentences": 35132,
+  "removed": 748,
+  "events_total": 483,
+  "events_lost": 11,
+  "removal_rate": 0.0213
+ },
+ "C": {
+  "sentences": 35132,
+  "removed": 695,
+  "events_total": 483,
+  "events_lost": 11,
+  "removal_rate": 0.0198
+ }
+}

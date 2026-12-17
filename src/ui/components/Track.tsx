@@ -1,0 +1,48 @@
+import type { StationId, StationState } from '../../engine/types';
+import { formatDay } from '../../engine/calendar/workingDays';
+import { shortLabel } from '../plainWords';
+import styles from './Track.module.css';
+
+export interface TrackStop {
+  id: StationId;
+  state: StationState;
+  on: string | null;
+}
+
+const spoken: Record<StationState, string> = {
+  done: 'done',
+  due: 'next',
+  missed: 'blocked',
+  not_applicable: 'not needed',
+  waiting: 'later',
+  unrecorded: 'not recorded',
+};
+
+/** The fair-process track: every step of the procedure on one teal line, where the case stands at a glance. */
+export function Track({ stops, size = 'large', showDates = true }: { stops: TrackStop[]; size?: 'large' | 'mini'; showDates?: boolean }) {
+  // A step the case doesn't need isn't drawn: a closed grievance with no appeal shows a complete track.
+  stops = stops.filter((s) => s.state !== 'not_applicable');
+  const summary = stops.map((s) => `${shortLabel[s.id]}: ${spoken[s.state]}`).join(', ');
+  return (
+    <div className={styles.wrap}>
+      <ol className={`${styles.track} ${styles[size]}`} aria-label={size === 'mini' ? `Procedure: ${summary}` : 'Procedure'}>
+        {stops.map((s) => (
+          <li key={s.id} className={`${styles.stop} ${styles[s.state] ?? ''}`} aria-current={s.state === 'due' || s.state === 'missed' ? 'step' : undefined}>
+            <span className={styles.dot} aria-hidden="true">
+              {size === 'large' ? (s.state === 'done' ? '✓' : s.state === 'missed' ? '!' : '') : ''}
+            </span>
+            {size === 'large' ? (
+              <>
+                <span className={styles.label}>
+                  {shortLabel[s.id]}
+                  <span className="visually-hidden">, {spoken[s.state]}</span>
+                </span>
+                {showDates && s.on && s.state === 'done' ? <span className={styles.date}>{formatDay(s.on, false).replace(/^\w+ /, '')}</span> : null}
+              </>
+            ) : null}
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}

@@ -1,0 +1,25 @@
+.glance {
+  padding: var(--fh-s3) var(--fh-s4);
+  margin: 0;
+  display: grid;
+  gap: var(--fh-s2);
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fh-s2);
+}
+.position {
+  font: var(--ds-font-body-small, 400 12px/16px ui-sans-serif, sans-serif);
+  color: var(--fh-subtle);
+}
+.line {
+  margin: 0;
+  color: var(--fh-text);
+}
+.hint {
+  margin: 0;
+  font: var(--ds-font-body-small, 400 12px/16px ui-sans-serif, sans-serif);
+  color: var(--fh-subtle);
+}

@@ -1,0 +1,41 @@
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  font: var(--ds-font-body-small-bold, 700 11px/16px ui-sans-serif, sans-serif);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
+  white-space: nowrap;
+  animation: settle 160ms ease-out;
+}
+.large {
+  padding: 3px 10px;
+  font-size: 12px;
+  line-height: 18px;
+  box-shadow: 0 0 0 2px var(--fh-surface), 0 0 0 3px currentColor;
+}
+.blocked {
+  color: var(--fh-danger);
+}
+.on_track {
+  color: var(--fh-success);
+}
+.closed,
+.not_covered {
+  color: var(--fh-subtle);
+  transform: none;
+}
+@keyframes settle {
+  from {
+    transform: rotate(-2deg) scale(1.15);
+    opacity: 0.3;
+  }
+  to {
+    transform: rotate(-2deg) scale(1);
+    opacity: 1;
+  }
+}

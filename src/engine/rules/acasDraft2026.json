@@ -1,0 +1,459 @@
+{
+  "ruleSetId": "UK-ACAS-DG-2026-DRAFT",
+  "version": "1.0.0",
+  "status": "consultation_draft",
+  "instrument": "Acas draft Code of Practice on disciplinary and grievance procedures (2026 consultation)",
+  "effectiveFrom": null,
+  "source": "https://www.acas.org.uk/about-us/acas-consultations/code-of-practice-disciplinary-grievance-2026/draft-code",
+  "stationParas": {
+    "concern": "24",
+    "fact_finding": "24–25",
+    "written_notice": "32–33",
+    "hearing": "34–35",
+    "decision": "37",
+    "appeal_offered": "43",
+    "appeal_heard": "47–48",
+    "appeal_outcome": "50",
+    "grievance_raised": "63",
+    "grievance_meeting": "65",
+    "grievance_decision": "68"
+  },
+  "rules": [
+    {
+      "id": "D26-investigate",
+      "station": "fact_finding",
+      "caseTypes": [
+        "disciplinary"
+      ],
+      "kind": "timing",
+      "strength": "should",
+      "severity": "warn",
+      "upliftRelevant": true,
+      "citation": {
+        "instrument": "Acas draft Code of Practice on disciplinary and grievance procedures (2026 consultation)",
+        "para": "24",
+        "quote": "The employer should carry out any fact-finding necessary to consider the nature of the issue and appropriate options for resolving it. This should be done without unreasonable delay.",
+        "url": "https://www.acas.org.uk/about-us/acas-consultations/code-of-practice-disciplinary-grievance-2026/draft-code"
+      },
+      "next": "Establish the facts before deciding whether there is a case to answer.",
+      "refuse": "Fair Hearing: no investigation is recorded for this case. Record the fact-finding first.",
+      "portal": "Your employer will look into the facts before deciding anything.",
+      "sameAs": {
+        "UK-ACAS-DG-2015": "DG2015-investigate"
+      }
+    },
+    {
+      "id": "D26-separate-investigator",
+      "station": "hearing",
+      "caseTypes": [
+        "disciplinary"
+      ],
+      "kind": "independence",
+      "strength": "where_possible",
+      "severity": "warn",
+      "upliftRelevant": true,
+      "citation": {
+        "instrument": "Acas draft Code of Practice on disciplinary and grievance procedures (2026 consultation)",
+        "para": "26",
+        "quote": "In misconduct cases, where possible, different people should carry out the fact-finding and any formal disciplinary meeting which may follow.",
+        "url": "https://www.acas.org.uk/about-us/acas-consultations/code-of-practice-disciplinary-grievance-2026/draft-code"
+      },
+      "next": "Choose a hearing manager who did not carry out the investigation.",
+      "refuse": "Fair Hearing: the hearing manager also carried out the investigation.",
+      "portal": "Where it can, your employer will have someone other than the investigator run the meeting.",
+      "sameAs": {
+        "UK-ACAS-DG-2015": "DG2015-separate-investigator"
+      }
+    },
+    {
+      "id": "D26-written-notice",
+      "station": "written_notice",
+      "caseTypes": [
+        "disciplinary"
+      ],
+      "kind": "precondition",
+      "strength": "should",
+      "severity": "refuse",
+      "upliftRelevant": true,
+      "citation": {
+        "instrument": "Acas draft Code of Practice on disciplinary and grievance procedures (2026 consultation)",
+        "para": "32",
+        "quote": "If it is decided a formal disciplinary meeting is needed, the worker should be informed of this in writing.",
+        "url": "https://www.acas.org.uk/about-us/acas-consultations/code-of-practice-disciplinary-grievance-2026/draft-code"
+      },
+      "next": "Send the written invitation: what the concern is, its possible consequences, and the evidence.",
+      "refuse": "Fair Hearing: there's no written notice of the disciplinary case on record. Acas Code ¶32 asks for one before the hearing. Record it on the Procedure panel, then try again.",
+      "portal": "We will write to you to explain the concern and what could happen.",
+      "sameAs": {
+        "UK-ACAS-DG-2015": "DG2015-written-notice"
+      }
+    },
+    {
+      "id": "D26-evidence",
+      "station": "written_notice",
+      "caseTypes": [
+        "disciplinary"
+      ],
+      "kind": "content",
+      "strength": "should",
+      "severity": "warn",
+      "upliftRelevant": true,
+      "citation": {
+        "instrument": "Acas draft Code of Practice on disciplinary and grievance procedures (2026 consultation)",
+        "para": "33",
+        "quote": "It would normally be appropriate to provide copies of any written evidence, which may include any witness statements, with the notification.",
+        "url": "https://www.acas.org.uk/about-us/acas-consultations/code-of-practice-disciplinary-grievance-2026/draft-code"
+      },
+      "next": "Enclose copies of the written evidence, including witness statements.",
+      "refuse": "Fair Hearing: the notice went out without the written evidence.",
+      "portal": "You should get copies of the evidence with the letter.",
+      "sameAs": {
+        "UK-ACAS-DG-2015": "DG2015-evidence"
+      }
+    },
+    {
+      "id": "D26-right-accompanied",
+      "station": "written_notice",
+      "caseTypes": [
+        "disciplinary"
+      ],
+      "kind": "content",
+      "strength": "should",
+      "severity": "refuse",
+      "upliftRelevant": true,
+      "citation": {
+        "instrument": "Acas draft Code of Practice on disciplinary and grievance procedures (2026 consultation)",
+        "para": "32",
+        "quote": "inform the worker of their right to be accompanied at the meeting",
+        "url": "https://www.acas.org.uk/about-us/acas-consultations/code-of-practice-disciplinary-grievance-2026/draft-code"
+      },
+      "next": "Say when and where the meeting is, and that they can bring a colleague or union rep.",
+      "refuse": "Fair Hearing: the invitation doesn't record the right to be accompanied. Acas Code ¶32 asks for it. Re-send the invitation and record it, then try again.",
+      "portal": "You can bring a colleague or a union representative to the meeting.",
+      "sameAs": {
+        "UK-ACAS-DG-2015": "DG2015-right-accompanied"
+      }
+    },
+    {
+      "id": "D26-hearing",
+      "station": "hearing",
+      "caseTypes": [
+        "disciplinary"
+      ],
+      "kind": "precondition",
+      "strength": "should",
+      "severity": "refuse",
+      "upliftRelevant": true,
+      "citation": {
+        "instrument": "Acas draft Code of Practice on disciplinary and grievance procedures (2026 consultation)",
+        "para": "34",
+        "quote": "The employer should hold a meeting with the worker to discuss the concern.",
+        "url": "https://www.acas.org.uk/about-us/acas-consultations/code-of-practice-disciplinary-grievance-2026/draft-code"
+      },
+      "next": "Hold the disciplinary meeting before any decision, leaving time to prepare.",
+      "refuse": "Fair Hearing: there's no record of a hearing for this case. Acas Code ¶32–35 asks for written notice and a hearing before a decision. Record them on the Procedure panel, then try again.",
+      "portal": "You will have a meeting to give your side before any decision.",
+      "sameAs": {
+        "UK-ACAS-DG-2015": "DG2015-hearing"
+      }
+    },
+    {
+      "id": "D26-companion-postpone",
+      "station": "hearing",
+      "caseTypes": [
+        "disciplinary",
+        "grievance"
+      ],
+      "kind": "companion",
+      "strength": "must",
+      "severity": "refuse",
+      "upliftRelevant": true,
+      "citation": {
+        "instrument": "Employment Relations Act 1999, section 10",
+        "para": "s.10(4)–(5)",
+        "quote": "the employer must postpone the hearing to the time proposed by the worker.",
+        "url": "https://www.legislation.gov.uk/ukpga/1999/26/section/10"
+      },
+      "next": "If their companion can't come, move the meeting to the time the employee proposes, if it is within five working days.",
+      "refuse": "Fair Hearing: the employee proposed a new time inside the five-working-day window (ERelA 1999 s.10) and the hearing went ahead without it. Rearrange the hearing, then try again.",
+      "portal": "If your companion can't make the date, you can propose another time within five working days and your employer must move the meeting.",
+      "sameAs": {
+        "UK-ACAS-DG-2015": "DG2015-companion-postpone"
+      }
+    },
+    {
+      "id": "D26-companion-longer",
+      "station": "hearing",
+      "caseTypes": [
+        "disciplinary",
+        "grievance"
+      ],
+      "kind": "companion",
+      "strength": "should",
+      "severity": "warn",
+      "upliftRelevant": true,
+      "citation": {
+        "instrument": "Acas draft Code of Practice on disciplinary and grievance procedures (2026 consultation)",
+        "para": "86",
+        "quote": "It may be reasonable to allow more than five working days for a re-arranged meeting, particularly in cases that might result in dismissal.",
+        "url": "https://www.acas.org.uk/about-us/acas-consultations/code-of-practice-disciplinary-grievance-2026/draft-code"
+      },
+      "next": "This case could end in dismissal: consider allowing the longer postponement.",
+      "refuse": "Fair Hearing: a longer postponement was refused in a case that could end in dismissal.",
+      "portal": "If your case could end in dismissal, your employer may allow more than five working days."
+    },
+    {
+      "id": "D26-decision-writing",
+      "station": "decision",
+      "caseTypes": [
+        "disciplinary"
+      ],
+      "kind": "content",
+      "strength": "should",
+      "severity": "refuse",
+      "upliftRelevant": true,
+      "citation": {
+        "instrument": "Acas draft Code of Practice on disciplinary and grievance procedures (2026 consultation)",
+        "para": "37",
+        "quote": "After the meeting, the employer should decide what action, if any, is appropriate and inform the worker of their decision in writing.",
+        "url": "https://www.acas.org.uk/about-us/acas-consultations/code-of-practice-disciplinary-grievance-2026/draft-code"
+      },
+      "next": "Send the decision in writing.",
+      "refuse": "Fair Hearing: the decision hasn't been recorded as sent in writing (Acas Code ¶37). Record the letter, then try again.",
+      "portal": "You will get the decision in writing.",
+      "sameAs": {
+        "UK-ACAS-DG-2015": "DG2015-decision-writing"
+      }
+    },
+    {
+      "id": "D26-dismissal-appeal",
+      "station": "appeal_offered",
+      "caseTypes": [
+        "disciplinary"
+      ],
+      "kind": "content",
+      "strength": "should",
+      "severity": "refuse",
+      "upliftRelevant": true,
+      "citation": {
+        "instrument": "Acas draft Code of Practice on disciplinary and grievance procedures (2026 consultation)",
+        "para": "43",
+        "quote": "The worker should be informed as soon as possible of the reasons for the dismissal, the date their employment contract will end, the appropriate period of notice and their right of appeal.",
+        "url": "https://www.acas.org.uk/about-us/acas-consultations/code-of-practice-disciplinary-grievance-2026/draft-code"
+      },
+      "next": "Give the reasons for dismissal and the right of appeal in the outcome letter.",
+      "refuse": "Fair Hearing: the dismissal letter must give the reasons and the right of appeal (Acas Code ¶43). Record that the appeal was offered, then try again.",
+      "portal": "If there is a formal outcome, you will be told the reasons and how to appeal.",
+      "sameAs": {
+        "UK-ACAS-DG-2015": "DG2015-dismissal-appeal"
+      }
+    },
+    {
+      "id": "D26-appeal-any",
+      "station": "appeal_offered",
+      "caseTypes": [
+        "disciplinary"
+      ],
+      "kind": "content",
+      "strength": "should",
+      "severity": "refuse",
+      "upliftRelevant": true,
+      "citation": {
+        "instrument": "Acas draft Code of Practice on disciplinary and grievance procedures (2026 consultation)",
+        "para": "46",
+        "quote": "Where a worker feels that formal disciplinary action taken against them is wrong or unfair they should appeal against the decision if they wish the employer to reconsider it.",
+        "url": "https://www.acas.org.uk/about-us/acas-consultations/code-of-practice-disciplinary-grievance-2026/draft-code"
+      },
+      "next": "Tell the employee they can appeal the warning.",
+      "refuse": "Fair Hearing: there's no record that an appeal was offered against this warning (Acas Code ¶46). Record it, then try again.",
+      "portal": "You can appeal against a warning.",
+      "sameAs": {
+        "UK-ACAS-DG-2015": "DG2015-appeal-any"
+      }
+    },
+    {
+      "id": "D26-appeal-delay",
+      "station": "appeal_heard",
+      "caseTypes": [
+        "disciplinary"
+      ],
+      "kind": "timing",
+      "strength": "should",
+      "severity": "warn",
+      "upliftRelevant": true,
+      "citation": {
+        "instrument": "Acas draft Code of Practice on disciplinary and grievance procedures (2026 consultation)",
+        "para": "47",
+        "quote": "Appeals should be heard without unreasonable delay while allowing the worker reasonable time to prepare.",
+        "url": "https://www.acas.org.uk/about-us/acas-consultations/code-of-practice-disciplinary-grievance-2026/draft-code"
+      },
+      "next": "Hear the appeal without unreasonable delay, at an agreed time and place.",
+      "refuse": "Fair Hearing: the appeal has been waiting a long time.",
+      "portal": "Your appeal will be heard without unreasonable delay.",
+      "sameAs": {
+        "UK-ACAS-DG-2015": "DG2015-appeal-delay"
+      }
+    },
+    {
+      "id": "D26-appeal-independent",
+      "station": "appeal_heard",
+      "caseTypes": [
+        "disciplinary"
+      ],
+      "kind": "independence",
+      "strength": "where_possible",
+      "severity": "refuse",
+      "upliftRelevant": true,
+      "citation": {
+        "instrument": "Acas draft Code of Practice on disciplinary and grievance procedures (2026 consultation)",
+        "para": "48",
+        "quote": "Wherever possible it should be dealt with by a manager who has not previously been involved in the matter.",
+        "url": "https://www.acas.org.uk/about-us/acas-consultations/code-of-practice-disciplinary-grievance-2026/draft-code"
+      },
+      "next": "Choose an appeal manager who has not been involved in the case before.",
+      "refuse": "Fair Hearing: the appeal manager was involved earlier in this case. Acas Code ¶48 asks for a manager not previously involved. Choose another appeal manager or record why that isn't possible.",
+      "portal": "Your appeal will be heard by someone who wasn't involved before, where possible.",
+      "sameAs": {
+        "UK-ACAS-DG-2015": "DG2015-appeal-independent"
+      }
+    },
+    {
+      "id": "D26-appeal-result",
+      "station": "appeal_outcome",
+      "caseTypes": [
+        "disciplinary"
+      ],
+      "kind": "content",
+      "strength": "should",
+      "severity": "refuse",
+      "upliftRelevant": true,
+      "citation": {
+        "instrument": "Acas draft Code of Practice on disciplinary and grievance procedures (2026 consultation)",
+        "para": "50",
+        "quote": "The employer should inform the worker of their decision in writing as soon as possible.",
+        "url": "https://www.acas.org.uk/about-us/acas-consultations/code-of-practice-disciplinary-grievance-2026/draft-code"
+      },
+      "next": "Send the appeal result in writing.",
+      "refuse": "Fair Hearing: the appeal result hasn't been recorded as sent in writing (Acas Code ¶50).",
+      "portal": "You will get the appeal result in writing.",
+      "sameAs": {
+        "UK-ACAS-DG-2015": "DG2015-appeal-result"
+      }
+    },
+    {
+      "id": "D26-g-handler",
+      "station": "grievance_raised",
+      "caseTypes": [
+        "grievance"
+      ],
+      "kind": "independence",
+      "strength": "should",
+      "severity": "refuse",
+      "upliftRelevant": true,
+      "citation": {
+        "instrument": "Acas draft Code of Practice on disciplinary and grievance procedures (2026 consultation)",
+        "para": "63",
+        "quote": "The worker should raise the grievance without unreasonable delay with a manager who is not the subject of the grievance.",
+        "url": "https://www.acas.org.uk/about-us/acas-consultations/code-of-practice-disciplinary-grievance-2026/draft-code"
+      },
+      "next": "Give the grievance to a manager it is not about.",
+      "refuse": "Fair Hearing: the grievance is being handled by the manager it is about (Acas Code ¶63). Choose another handler, then try again.",
+      "portal": "Your grievance will go to a manager it is not about.",
+      "sameAs": {
+        "UK-ACAS-DG-2015": "DG2015-g-handler"
+      }
+    },
+    {
+      "id": "D26-g-meeting",
+      "station": "grievance_meeting",
+      "caseTypes": [
+        "grievance"
+      ],
+      "kind": "precondition",
+      "strength": "should",
+      "severity": "refuse",
+      "upliftRelevant": true,
+      "citation": {
+        "instrument": "Acas draft Code of Practice on disciplinary and grievance procedures (2026 consultation)",
+        "para": "65",
+        "quote": "After a grievance is received, employers should arrange a formal meeting without unreasonable delay.",
+        "url": "https://www.acas.org.uk/about-us/acas-consultations/code-of-practice-disciplinary-grievance-2026/draft-code"
+      },
+      "next": "Hold a grievance meeting before deciding.",
+      "refuse": "Fair Hearing: there's no record of a grievance meeting (Acas Code ¶65). Record the meeting, then try again.",
+      "portal": "You will have a meeting to explain your grievance.",
+      "sameAs": {
+        "UK-ACAS-DG-2015": "DG2015-g-meeting"
+      }
+    },
+    {
+      "id": "D26-g-decision",
+      "station": "grievance_decision",
+      "caseTypes": [
+        "grievance"
+      ],
+      "kind": "content",
+      "strength": "should",
+      "severity": "refuse",
+      "upliftRelevant": true,
+      "citation": {
+        "instrument": "Acas draft Code of Practice on disciplinary and grievance procedures (2026 consultation)",
+        "para": "68",
+        "quote": "They should inform the worker of the decision in writing without unreasonable delay.",
+        "url": "https://www.acas.org.uk/about-us/acas-consultations/code-of-practice-disciplinary-grievance-2026/draft-code"
+      },
+      "next": "Send the grievance decision in writing and say they can appeal.",
+      "refuse": "Fair Hearing: the grievance decision hasn't been recorded in writing with the right of appeal (Acas Code ¶68).",
+      "portal": "You will get the decision in writing and can appeal.",
+      "sameAs": {
+        "UK-ACAS-DG-2015": "DG2015-g-decision"
+      }
+    },
+    {
+      "id": "D26-g-appeal-independent",
+      "station": "appeal_heard",
+      "caseTypes": [
+        "grievance"
+      ],
+      "kind": "independence",
+      "strength": "where_possible",
+      "severity": "refuse",
+      "upliftRelevant": true,
+      "citation": {
+        "instrument": "Acas draft Code of Practice on disciplinary and grievance procedures (2026 consultation)",
+        "para": "72",
+        "quote": "Wherever possible it should be dealt with by a manager who has not previously been involved in the matter.",
+        "url": "https://www.acas.org.uk/about-us/acas-consultations/code-of-practice-disciplinary-grievance-2026/draft-code"
+      },
+      "next": "Choose an appeal manager who has not been involved before.",
+      "refuse": "Fair Hearing: the grievance appeal manager was involved earlier (Acas Code ¶72). Choose another appeal manager or record why that isn't possible.",
+      "portal": "Your appeal will be heard by someone who wasn't involved before, where possible.",
+      "sameAs": {
+        "UK-ACAS-DG-2015": "DG2015-g-appeal-independent"
+      }
+    },
+    {
+      "id": "D26-g-appeal-result",
+      "station": "appeal_outcome",
+      "caseTypes": [
+        "grievance"
+      ],
+      "kind": "content",
+      "strength": "should",
+      "severity": "refuse",
+      "upliftRelevant": true,
+      "citation": {
+        "instrument": "Acas draft Code of Practice on disciplinary and grievance procedures (2026 consultation)",
+        "para": "74",
+        "quote": "The employer should inform the worker of their decision in writing without unreasonable delay.",
+        "url": "https://www.acas.org.uk/about-us/acas-consultations/code-of-practice-disciplinary-grievance-2026/draft-code"
+      },
+      "next": "Send the appeal outcome in writing.",
+      "refuse": "Fair Hearing: the grievance appeal outcome hasn't been recorded in writing (Acas Code ¶74).",
+      "portal": "You will get the appeal outcome in writing.",
+      "sameAs": {
+        "UK-ACAS-DG-2015": "DG2015-g-appeal-result"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+.form {
+  display: grid;
+  gap: var(--fh-s3);
+  padding: var(--fh-s4);
+}
+.field {
+  display: grid;
+  gap: var(--fh-s1);
+}
+.field label {
+  font: var(--ds-font-body-small-bold, 600 12px/16px ui-sans-serif, sans-serif);
+  color: var(--fh-subtle);
+}
+.hint {
+  margin: 0;
+  font: var(--ds-font-body-small, 400 12px/16px ui-sans-serif, sans-serif);
+  color: var(--fh-subtlest);
+}

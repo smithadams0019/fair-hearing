@@ -1,0 +1,85 @@
+{
+ "extractor": "v2 (after round-1 fixes; judged on 5 judgments not used for those fixes)",
+ "judgments": {
+  "K1": "/employment-tribunal-decisions/david-malarky-v-royal-mail-group-ltd-4122655-2018",
+  "K2": "/employment-tribunal-decisions/mr-jason-beaman-v-the-southern-vectis-omnibus-company-ltd-1401241-2018",
+  "K3": "/employment-tribunal-decisions/mr-r-taiwo-v-mitie-ltd-2204300-slash-2020",
+  "K4": "/employment-tribunal-decisions/ms-a-kozakiewicz-v-futon-ltd-2600264-2017",
+  "K5": "/employment-tribunal-decisions/ms-sr-idu-v-the-ipswich-hospitals-nhs-trust-3400400-2016"
+ },
+ "verdicts": {
+  "K1": [
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0
+  ],
+  "K2": [
+   1,
+   0,
+   1
+  ],
+  "K3": [
+   1,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0
+  ],
+  "K4": [
+   1,
+   1,
+   0
+  ],
+  "K5": [
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "notes": {
+  "K1": "e0,e13 a union rep at a witness's interview read as the claimant's companion; e14,e15 companion on unrelated sentences; e12 carried date turned 'held the appeal hearing' + a later sentence into an invitation (appeal_heard pattern missed 'held the appeal hearing')",
+  "K2": "e1 a comparator's 2014 final written warning read as an outcome",
+  "K3": "e2 meeting date taken as invitation date; e5 return-to-work invitation (not a D&G step); e6 date of further particulars read as outcome; e13 carried across a heading; e17 'following the grievance outcome' + meeting date; e24 carried outcome; status 'mentioned' on e1,e8 should be 'absent' ('did not have a companion')",
+  "K4": "e2 carried outcome across unrelated sentence",
+  "K5": "all correct"
+ },
+ "events": 51,
+ "correct_kind_and_date": 38,
+ "carried_events": 13,
+ "carried_correct": 8,
+ "precision_strict": 0.745
+}

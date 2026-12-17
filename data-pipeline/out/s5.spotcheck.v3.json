@@ -1,0 +1,76 @@
+{
+ "extractor": "v3 (after round-2 fixes; judged on 5 judgments not used for round-1/2 fixes; L2 was used while drafting the rules)",
+ "judgments": {
+  "L1": "/employment-tribunal-decisions/j-sarr-v-cis-security-ltd-2202093-slash-2021",
+  "L2": "/employment-tribunal-decisions/mr-e-adomako-v-sab-park-services-ltd-2202204-slash-2020",
+  "L3": "/employment-tribunal-decisions/mr-m-babiker-v-london-united-busways-ltd-3321246-slash-2019",
+  "L4": "/employment-tribunal-decisions/ms-am-tremain-v-forrest-nurseries-ltd-t-a-clever-cloggs-day-nursery-3200201-2018",
+  "L5": "/employment-tribunal-decisions/ms-r-odunuga-v-caci-ltd-and-mr-j-coombes-2215021-slash-2023"
+ },
+ "verdicts": {
+  "L1": [
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  "L2": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1
+  ],
+  "L3": [
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  "L4": [
+   1
+  ],
+  "L5": [
+   0
+  ]
+ },
+ "notes": {
+  "L1": "e3 other colleagues' final written warnings read as an outcome",
+  "L2": "SEEN DURING DEVELOPMENT (used to draft the rules on day 1): e10,e20 invitation took the 'erroneously dated' letter date, not the send date",
+  "L3": "e2 carried date is the incident date, not the invitation letter's",
+  "L4": "ok",
+  "L5": "e0 a manager's appointment month read as an outcome"
+ },
+ "events": 40,
+ "correct_kind_and_date": 35,
+ "precision_strict": 0.875,
+ "excluding_L2": {
+  "events": 17,
+  "correct": 14
+ }
+}

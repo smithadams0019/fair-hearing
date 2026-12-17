@@ -1,0 +1,349 @@
+{
+ "seed": 5,
+ "judgments": 20,
+ "events": 163,
+ "quote_verified": 163,
+ "by_kind": {
+  "invitation": 22,
+  "companion": 29,
+  "investigation_meeting": 13,
+  "outcome": 26,
+  "appeal_heard": 9,
+  "hearing": 12,
+  "appeal_lodged": 10,
+  "appeal_outcome": 6,
+  "hearing_proposed": 13,
+  "meeting_untyped": 11,
+  "heard_by": 4,
+  "appeal_offered": 8
+ },
+ "by_precision": {
+  "day": 121,
+  "day+carried": 21,
+  "inferred-year": 9,
+  "month": 4,
+  "none": 8
+ },
+ "judgments_with_zero_events": 2,
+ "per_judgment": [
+  {
+   "link": "/employment-tribunal-decisions/david-malarky-v-royal-mail-group-ltd-4122655-2018",
+   "events": 12,
+   "verified": 12,
+   "kinds": {
+    "invitation": 2,
+    "companion": 3,
+    "investigation_meeting": 5,
+    "outcome": 1,
+    "appeal_heard": 1
+   },
+   "precision_counts": {
+    "day": 10,
+    "day+carried": 2
+   }
+  },
+  {
+   "link": "/employment-tribunal-decisions/j-sarr-v-cis-security-ltd-2202093-slash-2021",
+   "events": 8,
+   "verified": 8,
+   "kinds": {
+    "companion": 2,
+    "hearing": 1,
+    "outcome": 2,
+    "appeal_lodged": 1,
+    "appeal_heard": 1,
+    "appeal_outcome": 1
+   },
+   "precision_counts": {
+    "day+carried": 2,
+    "inferred-year": 1,
+    "day": 4,
+    "month": 1
+   }
+  },
+  {
+   "link": "/employment-tribunal-decisions/miss-s-daley-v-goldsmiths-university-of-london-2301157-slash-2023",
+   "events": 10,
+   "verified": 10,
+   "kinds": {
+    "outcome": 2,
+    "hearing_proposed": 3,
+    "invitation": 3,
+    "hearing": 1,
+    "appeal_lodged": 1
+   },
+   "precision_counts": {
+    "day": 10
+   }
+  },
+  {
+   "link": "/employment-tribunal-decisions/mr-a-mouti-v-oxford-university-hospitals-nhs-foundation-trust-3305421-slash-2018",
+   "events": 8,
+   "verified": 8,
+   "kinds": {
+    "meeting_untyped": 1,
+    "hearing_proposed": 2,
+    "invitation": 4,
+    "outcome": 1
+   },
+   "precision_counts": {
+    "inferred-year": 4,
+    "day": 4
+   }
+  },
+  {
+   "link": "/employment-tribunal-decisions/mr-b-dumbrill-v-hexcel-composites-ltd-3314128-slash-2019",
+   "events": 11,
+   "verified": 11,
+   "kinds": {
+    "heard_by": 2,
+    "hearing": 2,
+    "companion": 3,
+    "outcome": 2,
+    "appeal_heard": 1,
+    "appeal_outcome": 1
+   },
+   "precision_counts": {
+    "day": 9,
+    "day+carried": 2
+   }
+  },
+  {
+   "link": "/employment-tribunal-decisions/mr-e-adomako-v-sab-park-services-ltd-2202204-slash-2020",
+   "events": 24,
+   "verified": 24,
+   "kinds": {
+    "hearing": 3,
+    "outcome": 1,
+    "heard_by": 1,
+    "companion": 6,
+    "meeting_untyped": 1,
+    "hearing_proposed": 3,
+    "invitation": 4,
+    "investigation_meeting": 1,
+    "appeal_offered": 1,
+    "appeal_lodged": 1,
+    "appeal_heard": 1,
+    "appeal_outcome": 1
+   },
+   "precision_counts": {
+    "day": 21,
+    "day+carried": 2,
+    "none": 1
+   }
+  },
+  {
+   "link": "/employment-tribunal-decisions/mr-e-kosumi-v-london-united-busways-ltd-2206162-2018",
+   "events": 9,
+   "verified": 9,
+   "kinds": {
+    "investigation_meeting": 1,
+    "outcome": 2,
+    "hearing": 2,
+    "appeal_lodged": 1,
+    "hearing_proposed": 1,
+    "invitation": 1,
+    "appeal_offered": 1
+   },
+   "precision_counts": {
+    "day": 7,
+    "inferred-year": 1,
+    "none": 1
+   }
+  },
+  {
+   "link": "/employment-tribunal-decisions/mr-jason-beaman-v-the-southern-vectis-omnibus-company-ltd-1401241-2018",
+   "events": 3,
+   "verified": 3,
+   "kinds": {
+    "hearing": 1,
+    "outcome": 2
+   },
+   "precision_counts": {
+    "day": 2,
+    "month": 1
+   }
+  },
+  {
+   "link": "/employment-tribunal-decisions/mr-k-l-v-london-underground-ltd-2201566-slash-2022",
+   "events": 14,
+   "verified": 14,
+   "kinds": {
+    "investigation_meeting": 1,
+    "companion": 4,
+    "hearing_proposed": 1,
+    "invitation": 1,
+    "meeting_untyped": 2,
+    "appeal_offered": 1,
+    "outcome": 2,
+    "appeal_lodged": 1,
+    "appeal_heard": 1
+   },
+   "precision_counts": {
+    "day": 8,
+    "day+carried": 4,
+    "none": 1,
+    "month": 1
+   }
+  },
+  {
+   "link": "/employment-tribunal-decisions/mr-m-babiker-v-london-united-busways-ltd-3321246-slash-2019",
+   "events": 8,
+   "verified": 8,
+   "kinds": {
+    "outcome": 2,
+    "appeal_offered": 1,
+    "hearing_proposed": 1,
+    "companion": 1,
+    "appeal_lodged": 1,
+    "appeal_heard": 1,
+    "appeal_outcome": 1
+   },
+   "precision_counts": {
+    "day": 6,
+    "none": 1,
+    "day+carried": 1
+   }
+  },
+  {
+   "link": "/employment-tribunal-decisions/mr-r-sohal-v-dhu-healthcare-cic-and-logistical-support-ltd-2600456-slash-2021",
+   "events": 0,
+   "verified": 0,
+   "kinds": {},
+   "precision_counts": {}
+  },
+  {
+   "link": "/employment-tribunal-decisions/mr-r-taiwo-v-mitie-ltd-2204300-slash-2020",
+   "events": 23,
+   "verified": 23,
+   "kinds": {
+    "meeting_untyped": 1,
+    "companion": 4,
+    "invitation": 5,
+    "appeal_lodged": 1,
+    "appeal_heard": 1,
+    "outcome": 4,
+    "investigation_meeting": 2,
+    "heard_by": 1,
+    "hearing": 2,
+    "hearing_proposed": 1,
+    "appeal_offered": 1
+   },
+   "precision_counts": {
+    "day": 18,
+    "day+carried": 3,
+    "inferred-year": 1,
+    "none": 1
+   }
+  },
+  {
+   "link": "/employment-tribunal-decisions/mrs-iwobi-v-city-of-london-academies-trust-2303791-slash-2024",
+   "events": 2,
+   "verified": 2,
+   "kinds": {
+    "meeting_untyped": 1,
+    "appeal_offered": 1
+   },
+   "precision_counts": {
+    "day": 1,
+    "none": 1
+   }
+  },
+  {
+   "link": "/employment-tribunal-decisions/mrs-j-summers-v-b-i-m-s-ltd-1601577-2018",
+   "events": 0,
+   "verified": 0,
+   "kinds": {},
+   "precision_counts": {}
+  },
+  {
+   "link": "/employment-tribunal-decisions/ms-a-kozakiewicz-v-futon-ltd-2600264-2017",
+   "events": 2,
+   "verified": 2,
+   "kinds": {
+    "outcome": 1,
+    "invitation": 1
+   },
+   "precision_counts": {
+    "day": 2
+   }
+  },
+  {
+   "link": "/employment-tribunal-decisions/ms-am-tremain-v-forrest-nurseries-ltd-t-a-clever-cloggs-day-nursery-3200201-2018",
+   "events": 1,
+   "verified": 1,
+   "kinds": {
+    "meeting_untyped": 1
+   },
+   "precision_counts": {
+    "day": 1
+   }
+  },
+  {
+   "link": "/employment-tribunal-decisions/ms-g-coupland-v-pebbles-care-ltd-4105422-slash-2023",
+   "events": 12,
+   "verified": 12,
+   "kinds": {
+    "outcome": 2,
+    "investigation_meeting": 2,
+    "meeting_untyped": 3,
+    "companion": 1,
+    "appeal_offered": 1,
+    "appeal_lodged": 1,
+    "appeal_heard": 1,
+    "appeal_outcome": 1
+   },
+   "precision_counts": {
+    "day": 10,
+    "day+carried": 1,
+    "none": 1
+   }
+  },
+  {
+   "link": "/employment-tribunal-decisions/ms-l-huxley-v-govia-thameslink-railway-ltd-2201508-slash-2020",
+   "events": 10,
+   "verified": 10,
+   "kinds": {
+    "appeal_lodged": 2,
+    "investigation_meeting": 1,
+    "companion": 3,
+    "hearing_proposed": 1,
+    "invitation": 1,
+    "appeal_heard": 1,
+    "appeal_outcome": 1
+   },
+   "precision_counts": {
+    "inferred-year": 2,
+    "day": 7,
+    "day+carried": 1
+   }
+  },
+  {
+   "link": "/employment-tribunal-decisions/ms-r-odunuga-v-caci-ltd-and-mr-j-coombes-2215021-slash-2023",
+   "events": 2,
+   "verified": 2,
+   "kinds": {
+    "outcome": 1,
+    "appeal_offered": 1
+   },
+   "precision_counts": {
+    "month": 1,
+    "none": 1
+   }
+  },
+  {
+   "link": "/employment-tribunal-decisions/ms-sr-idu-v-the-ipswich-hospitals-nhs-trust-3400400-2016",
+   "events": 4,
+   "verified": 4,
+   "kinds": {
+    "companion": 2,
+    "outcome": 1,
+    "meeting_untyped": 1
+   },
+   "precision_counts": {
+    "day+carried": 3,
+    "day": 1
+   }
+  }
+ ]
+}
