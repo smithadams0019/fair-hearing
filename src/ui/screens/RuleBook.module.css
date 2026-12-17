@@ -118,3 +118,51 @@
   font-weight: 400;
   color: var(--fh-subtle);
 }
+
+.recordBar {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--fh-s3);
+  flex-wrap: wrap;
+  max-width: 720px;
+}
+.recordBar > div:first-child {
+  flex: 1 1 320px;
+}
+.recordOk,
+.recordBroken {
+  display: flex;
+  gap: var(--fh-s2);
+  flex-wrap: wrap;
+  align-items: baseline;
+  padding: var(--fh-s3);
+  border-radius: 8px;
+  border: 1px solid var(--ds-border-success, #4bce97);
+  background: var(--ds-background-success, #dcfff1);
+  max-width: 720px;
+}
+.recordBroken {
+  border-color: var(--fh-danger-border);
+  background: var(--fh-danger-bg);
+}
+.recordTable {
+  width: 100%;
+  max-width: 720px;
+  border-collapse: collapse;
+  font: var(--ds-font-body, 400 14px/20px ui-sans-serif, sans-serif);
+}
+.recordTable th,
+.recordTable td {
+  text-align: left;
+  padding: 6px 8px 6px 0;
+  border-bottom: 1px solid var(--fh-border);
+  vertical-align: top;
+}
+.recordTable th {
+  color: var(--fh-subtle);
+  font-weight: 600;
+}
+.hash {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--fh-subtle);
+}

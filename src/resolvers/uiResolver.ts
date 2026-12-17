@@ -171,9 +171,11 @@ resolver.define('searchUsers', async ({ payload }) => {
   return users.filter((u) => u.accountType === 'atlassian').map((u) => ({ accountId: u.accountId, displayName: u.displayName, avatar: u.avatarUrls?.['24x24'] ?? null }));
 });
 
-resolver.define('auditExport', async ({ context }) => {
+resolver.define('auditExport', async ({ payload, context }) => {
   const ctx = context as Ctx;
-  const issue = ctx.extension?.issue ? await issueFromContext(ctx) : null;
+  const key = (payload as { issueKey?: string } | undefined)?.issueKey;
+  // From a case's panel: that case. From settings: the case chosen (checked against what this person can see), or every case.
+  const issue = ctx.extension?.issue ? await issueFromContext(ctx) : key ? await issueFromContext(ctx, key) : null;
   return { entries: await readAudit(issue?.id), exportedAt: new Date().toISOString() };
 });
 

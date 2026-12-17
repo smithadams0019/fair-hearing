@@ -9,7 +9,7 @@ import Tabs, { Tab, TabList, TabPanel } from '@atlaskit/tabs';
 import { nationLabel } from '../../engine/calendar/workingDays';
 import { allRuleSets } from '../../engine/ruleSets';
 import type { Nation, Rule, RuleSet, StationId } from '../../engine/types';
-import type { AuditEntry } from '../../engine/auditChain';
+import { verifyChain, type AuditEntry, type ChainCheck } from '../../engine/auditChain';
 import { call } from '../bridge';
 import { download, verifyPage } from '../verifyExport';
 import styles from './RuleBook.module.css';
@@ -190,31 +190,88 @@ function Checks({ set, compareTo }: { set: RuleSet; compareTo?: RuleSet }) {
   );
 }
 
+const entryWords: Record<string, string> = {
+  case_opened: 'Case tracked',
+  case_settings: 'Case settings changed',
+  party_set: 'Person given a role',
+  event_recorded: 'Step recorded',
+  override_recorded: 'Exception recorded',
+  independence_checked: 'Appeal manager checked',
+  transition_allowed: 'Jira let the case move on',
+  transition_refused: 'Jira refused to move the case',
+};
+const stepWords: Record<string, string> = {
+  concern_raised: 'concern raised',
+  investigation: 'facts looked into',
+  notice_sent: 'written invitation sent',
+  hearing_proposed: 'meeting date set',
+  hearing_held: 'meeting held',
+  employee_absent: 'employee did not attend',
+  decision_sent: 'decision letter sent',
+  appeal_offered: 'right of appeal given',
+  appeal_lodged: 'employee appealed',
+  appeal_heard: 'appeal heard',
+  appeal_outcome_sent: 'appeal result sent',
+  grievance_raised: 'grievance raised',
+  grievance_meeting: 'grievance meeting held',
+  grievance_outcome_sent: 'grievance decision sent',
+};
+
+async function sha256Hex(text: string): Promise<string> {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function describe(e: AuditEntry): string {
+  const what = entryWords[e.kind] ?? e.kind.replace(/_/g, ' ');
+  const kind = (e.payload as { kind?: string } | null)?.kind;
+  return e.kind === 'event_recorded' && kind ? `${what}: ${stepWords[kind] ?? kind.replace(/_/g, ' ')}` : what;
+}
+
+/** The tamper-evident record: choose a case, see its record checked here, download it with an offline checker. */
 function Record() {
-  const [busy, setBusy] = useState(false);
+  const [cases, setCases] = useState<{ key: string; issueId: string; summary: string }[] | null>(null);
+  const [chosen, setChosen] = useState<string>('');
+  const [record, setRecord] = useState<{ entries: AuditEntry[]; exportedAt: string } | null>(null);
+  const [check, setCheck] = useState<ChainCheck | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    call<{ cases: { key: string; issueId: string; summary: string }[] }>('listCases')
+      .then((r) => setCases(r.cases))
+      .catch(() => setCases([]));
+  }, []);
+  useEffect(() => {
+    setRecord(null);
+    setCheck(null);
+    setError(null);
+    call<{ entries: AuditEntry[]; exportedAt: string }>('auditExport', chosen ? { issueKey: chosen } : {})
+      .then(async (r) => {
+        setRecord(r);
+        setCheck(await verifyChain(r.entries, sha256Hex));
+      })
+      .catch((e) => setError(e instanceof Error ? e.message : 'The record could not be read.'));
+  }, [chosen]);
+
+  const keyOf = new Map((cases ?? []).map((c) => [c.issueId, c.key]));
+  const options = [{ label: 'Every tracked case', value: '' }, ...(cases ?? []).map((c) => ({ label: `${c.key} · ${c.summary}`, value: c.key }))];
+  const recent = record ? [...record.entries].sort((a, b) => b.seq - a.seq).slice(0, 8) : [];
+
   return (
     <div className={styles.panel}>
       <p className={styles.intro}>
-        Every recorded step, refusal, reason and check is kept in a tamper-evident record for each case. Download it with a page that checks it on your own
-        computer, without a network.
+        Every step, refusal, exception and check is written to a record for each case. Each entry carries a fingerprint of the one before it, so a changed or
+        missing entry shows. The download includes a page that checks it on your own computer, with no network.
       </p>
-      <div>
+      <div className={styles.recordBar}>
+        <div className={styles.field}>
+          <label htmlFor="fh-record-case">Case</label>
+          <Select inputId="fh-record-case" options={options} value={options.find((o) => o.value === chosen) ?? options[0]} onChange={(o) => setChosen(o?.value ?? '')} />
+        </div>
         <Button
           appearance="primary"
-          isLoading={busy}
-          onClick={async () => {
-            setBusy(true);
-            setError(null);
-            try {
-              const r = await call<{ entries: AuditEntry[]; exportedAt: string }>('auditExport');
-              download('fair-hearing-record.html', verifyPage(r.entries, r.exportedAt), 'text/html');
-            } catch (e) {
-              setError(e instanceof Error ? e.message : 'The record could not be downloaded.');
-            } finally {
-              setBusy(false);
-            }
-          }}
+          isDisabled={!record || record.entries.length === 0}
+          onClick={() => record && download(`fair-hearing-${chosen || 'all-cases'}-record.html`, verifyPage(record.entries, record.exportedAt), 'text/html')}
         >
           Download the record
         </Button>
@@ -223,7 +280,40 @@ function Record() {
         <SectionMessage appearance="error">
           <p>{error}</p>
         </SectionMessage>
-      ) : null}
+      ) : !record || !check ? (
+        <Spinner size="small" label="Checking the record" />
+      ) : record.entries.length === 0 ? (
+        <p className={styles.hint}>Nothing recorded yet. Entries appear as soon as a case is tracked.</p>
+      ) : (
+        <>
+          <div className={check.ok ? styles.recordOk : styles.recordBroken} role="status">
+            <strong>{check.ok ? `All ${check.checked} entries check out` : `Entry ${check.firstBroken} doesn't check out`}</strong>
+            <span>{check.ok ? 'Checked just now, in this browser.' : `It ${check.why}.`}</span>
+          </div>
+          <table className={styles.recordTable}>
+            <caption className="visually-hidden">Latest entries</caption>
+            <thead>
+              <tr>
+                <th scope="col">When</th>
+                {chosen ? null : <th scope="col">Case</th>}
+                <th scope="col">What</th>
+                <th scope="col">Fingerprint</th>
+              </tr>
+            </thead>
+            <tbody>
+              {recent.map((e) => (
+                <tr key={e.seq}>
+                  <td>{new Date(e.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</td>
+                  {chosen ? null : <td>{keyOf.get(e.issueId) ?? '—'}</td>}
+                  <td>{describe(e)}</td>
+                  <td className={styles.hash}>{e.sha256.slice(0, 12)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {record.entries.length > recent.length ? <p className={styles.hint}>The latest {recent.length} of {record.entries.length}. The download has them all.</p> : null}
+        </>
+      )}
     </div>
   );
 }

@@ -9,6 +9,7 @@ import { query, run } from './db';
 
 export interface CaseRow {
   key: string;
+  issueId: string;
   summary: string;
   caseType: 'disciplinary' | 'grievance';
   state: 'blocked' | 'on_track' | 'closed' | 'not_covered';
@@ -42,6 +43,7 @@ export async function listCases(): Promise<CaseRow[]> {
     const held = e.breaches.find((b) => rules.find((r) => r.id === b.ruleId)?.severity === 'refuse');
     rows.push({
       key: c.issue_key,
+      issueId: c.issue_id,
       summary,
       caseType: stored.facts.caseType,
       state: !e.applies ? 'not_covered' : held ? 'blocked' : e.status === 'closed' ? 'closed' : 'on_track',

@@ -8,6 +8,37 @@ import { s10Window, formatDay } from '../engine/calendar/workingDays';
 import type { CaseFacts, ProcEvent } from '../engine/types';
 import type { ModuleKey, UiContext } from './bridge';
 import { devFixtures } from './devFixtures';
+import { entryText, GENESIS, type AuditEntry } from '../engine/auditChain';
+
+async function sha256Hex(text: string): Promise<string> {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/** A small, correctly chained record for the settings preview, as the back end would return it. */
+async function devChain(issueKey?: string): Promise<AuditEntry[]> {
+  const rows: [string, string, unknown, string][] = [
+    ['10014', 'case_opened', { caseType: 'disciplinary', actor: 'acc-you' }, '2026-10-19T09:12:00.000Z'],
+    ['10014', 'event_recorded', { kind: 'notice_sent', on: '2026-10-29', actor: 'acc-you' }, '2026-10-29T14:03:00.000Z'],
+    ['10014', 'event_recorded', { kind: 'hearing_held', on: '2026-11-05', actor: 'acc-you' }, '2026-11-05T16:40:00.000Z'],
+    ['10014', 'event_recorded', { kind: 'decision_sent', on: '2026-11-10', actor: 'acc-you' }, '2026-11-10T11:21:00.000Z'],
+    ['10014', 'transition_refused', { ruleIds: ['DG2015-dismissal-appeal'] }, '2026-11-10T11:25:00.000Z'],
+    ['10012', 'case_opened', { caseType: 'grievance', actor: 'acc-you' }, '2026-12-08T10:00:00.000Z'],
+    ['10012', 'event_recorded', { kind: 'grievance_raised', on: '2026-12-08', actor: 'acc-you' }, '2026-12-08T10:02:00.000Z'],
+  ];
+  const ids: Record<string, string> = { 'HR-14': '10014', 'HR-12': '10012' };
+  const prev = new Map<string, string>();
+  const out: AuditEntry[] = [];
+  let n = 0;
+  for (const [issueId, kind, payload, at] of rows) {
+    n += 1;
+    const p = prev.get(issueId) ?? GENESIS;
+    const sha = await sha256Hex(entryText(p, issueId, kind, payload, at));
+    prev.set(issueId, sha);
+    out.push({ seq: n, issueId, kind, payload, at, prevSha256: p, sha256: sha });
+  }
+  return issueKey ? out.filter((e) => e.issueId === ids[issueKey]) : out;
+}
 
 const params = new URLSearchParams(typeof window === 'undefined' ? '' : window.location.search);
 const screenToModule: Record<string, ModuleKey> = { panel: 'fh-rail', glance: 'fh-glance', portal: 'fh-portal', casebook: 'fh-casebook', rulebook: 'fh-rulebook', automation: 'fh-check-step' };
@@ -104,10 +135,10 @@ export async function devInvoke(name: string, payload: Record<string, unknown>):
       if (params.get('cases') === 'none') return delay({ cases: [] });
       return delay({
         cases: [
-          { key: 'HR-14', summary: 'Disciplinary: conduct at the stores Christmas party', caseType: 'disciplinary', state: 'blocked', blockedRuleId: 'DG2015-dismissal-appeal', blockedOn: '2026-11-10', nextStation: 'appeal_offered', nextDate: null, stops: [{ id: 'concern', state: 'done', on: null },{ id: 'fact_finding', state: 'done', on: null },{ id: 'written_notice', state: 'done', on: null },{ id: 'hearing', state: 'done', on: null },{ id: 'decision', state: 'done', on: null },{ id: 'appeal_offered', state: 'missed', on: null },{ id: 'appeal_heard', state: 'waiting', on: null },{ id: 'appeal_outcome', state: 'waiting', on: null }] },
-          { key: 'HR-12', summary: 'Grievance about shift allocation', caseType: 'grievance', state: 'on_track', blockedRuleId: null, blockedOn: null, nextStation: 'grievance_meeting', nextDate: '2026-12-21', stops: [{ id: 'grievance_raised', state: 'done', on: null },{ id: 'grievance_meeting', state: 'due', on: null },{ id: 'grievance_decision', state: 'waiting', on: null },{ id: 'appeal_offered', state: 'waiting', on: null },{ id: 'appeal_heard', state: 'waiting', on: null },{ id: 'appeal_outcome', state: 'waiting', on: null }] },
-          { key: 'HR-9', summary: 'Disciplinary: unauthorised absence', caseType: 'disciplinary', state: 'on_track', blockedRuleId: null, blockedOn: null, nextStation: 'hearing', nextDate: '2026-12-18', stops: [{ id: 'concern', state: 'done', on: null },{ id: 'fact_finding', state: 'done', on: null },{ id: 'written_notice', state: 'done', on: null },{ id: 'hearing', state: 'due', on: null },{ id: 'decision', state: 'waiting', on: null },{ id: 'appeal_offered', state: 'waiting', on: null },{ id: 'appeal_heard', state: 'waiting', on: null },{ id: 'appeal_outcome', state: 'waiting', on: null }] },
-          { key: 'HR-3', summary: 'Grievance about a manager', caseType: 'grievance', state: 'closed', blockedRuleId: null, blockedOn: null, nextStation: null, nextDate: null, stops: [{ id: 'grievance_raised', state: 'done', on: null },{ id: 'grievance_meeting', state: 'done', on: null },{ id: 'grievance_decision', state: 'done', on: null },{ id: 'appeal_offered', state: 'not_applicable', on: null },{ id: 'appeal_heard', state: 'not_applicable', on: null },{ id: 'appeal_outcome', state: 'not_applicable', on: null }] },
+          { key: 'HR-14', issueId: '10014', summary: 'Disciplinary: conduct at the stores Christmas party', caseType: 'disciplinary', state: 'blocked', blockedRuleId: 'DG2015-dismissal-appeal', blockedOn: '2026-11-10', nextStation: 'appeal_offered', nextDate: null, stops: [{ id: 'concern', state: 'done', on: null },{ id: 'fact_finding', state: 'done', on: null },{ id: 'written_notice', state: 'done', on: null },{ id: 'hearing', state: 'done', on: null },{ id: 'decision', state: 'done', on: null },{ id: 'appeal_offered', state: 'missed', on: null },{ id: 'appeal_heard', state: 'waiting', on: null },{ id: 'appeal_outcome', state: 'waiting', on: null }] },
+          { key: 'HR-12', issueId: '10012', summary: 'Grievance about shift allocation', caseType: 'grievance', state: 'on_track', blockedRuleId: null, blockedOn: null, nextStation: 'grievance_meeting', nextDate: '2026-12-21', stops: [{ id: 'grievance_raised', state: 'done', on: null },{ id: 'grievance_meeting', state: 'due', on: null },{ id: 'grievance_decision', state: 'waiting', on: null },{ id: 'appeal_offered', state: 'waiting', on: null },{ id: 'appeal_heard', state: 'waiting', on: null },{ id: 'appeal_outcome', state: 'waiting', on: null }] },
+          { key: 'HR-9', issueId: '10009', summary: 'Disciplinary: unauthorised absence', caseType: 'disciplinary', state: 'on_track', blockedRuleId: null, blockedOn: null, nextStation: 'hearing', nextDate: '2026-12-18', stops: [{ id: 'concern', state: 'done', on: null },{ id: 'fact_finding', state: 'done', on: null },{ id: 'written_notice', state: 'done', on: null },{ id: 'hearing', state: 'due', on: null },{ id: 'decision', state: 'waiting', on: null },{ id: 'appeal_offered', state: 'waiting', on: null },{ id: 'appeal_heard', state: 'waiting', on: null },{ id: 'appeal_outcome', state: 'waiting', on: null }] },
+          { key: 'HR-3', issueId: '10003', summary: 'Grievance about a manager', caseType: 'grievance', state: 'closed', blockedRuleId: null, blockedOn: null, nextStation: null, nextDate: null, stops: [{ id: 'grievance_raised', state: 'done', on: null },{ id: 'grievance_meeting', state: 'done', on: null },{ id: 'grievance_decision', state: 'done', on: null },{ id: 'appeal_offered', state: 'not_applicable', on: null },{ id: 'appeal_heard', state: 'not_applicable', on: null },{ id: 'appeal_outcome', state: 'not_applicable', on: null }] },
         ],
       });
     }
@@ -118,7 +149,7 @@ export async function devInvoke(name: string, payload: Record<string, unknown>):
     case 'setDefaults':
       return delay(payload);
     case 'auditExport':
-      return delay({ entries: [], exportedAt: new Date().toISOString() });
+      return delay({ entries: await devChain(payload.issueKey as string | undefined), exportedAt: '2026-12-16T10:00:00.000Z' });
     case 'openAsCase':
       return delay({ issueKey: 'FAIRH-8', projectKey: 'FAIRH', projectCreated: true, guard: { attached: true, transitions: ['Determine Outcome', 'Closed'], note: null }, siteUrl: null });
     case 'setupStatus':
