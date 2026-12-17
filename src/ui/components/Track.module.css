@@ -73,7 +73,8 @@
 .unrecorded .dot {
   border-style: dashed;
   /* future stops must still read in dark mode: the plain border token is almost invisible there */
-  border-color: var(--ds-border-bold, #758195);
+  /* future stops read in dark mode too: the subtle text colour, not the faint border token */
+  border-color: var(--fh-subtlest);
 }
 .warned .dot {
   background: var(--ds-background-warning-bold, #f5cd47);
@@ -141,14 +142,40 @@
     display: none;
   }
   .large {
-    --dot: 24px;
+    --dot: 18px;
     --line: 3px;
   }
+  .large .dot {
+    border-width: 2px;
+    font-size: 10px;
+  }
+  /* the ring round the step that matters would reach the next stop at this width */
+  .large .due .dot,
+  .large .missed .dot {
+    box-shadow: 0 0 0 2px var(--fh-danger-bg);
+  }
+  .large .due .dot {
+    box-shadow: 0 0 0 2px var(--fh-accent-bg);
+  }
+  /* the one visible label floats under its stop, so it can't widen its column and push the stops together */
+  .large {
+    padding-bottom: 22px;
+  }
+  .large .stop .label {
+    position: absolute;
+    top: calc(var(--dot) + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+  }
   .large .stop:first-child .label {
-    justify-self: start;
+    left: 0;
+    transform: none;
   }
   .large .stop:last-child .label {
-    justify-self: end;
+    left: auto;
+    right: 0;
+    transform: none;
   }
 }
 .wrap {

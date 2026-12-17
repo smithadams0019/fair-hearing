@@ -155,3 +155,12 @@ describe('opening a replay as a live case', () => {
     expect(proposed?.meetingOn && proposed.meetingOn > '2027-01-05').toBe(true);
   });
 });
+
+describe('Rovo and MCP record letters only through the panel', () => {
+  it('refuses a decision or invitation with a date alone', async () => {
+    const { recordEvent } = await import('../src/resolvers/actions');
+    for (const kind of ['decision_sent', 'notice_sent', 'grievance_outcome_sent']) {
+      expect(await recordEvent({ issueKey: 'HR-1', kind, date: '2026-12-01' })).toMatch(/^Not recorded: record this letter on the case's Procedure panel/);
+    }
+  });
+});

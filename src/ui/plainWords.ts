@@ -95,8 +95,8 @@ const problems: Record<string, Problem> = {
     fix: 'Send a letter giving the reasons and how to appeal, then record it.',
   },
   'appeal-any': { problem: "The warning letter doesn't tell the employee they can appeal.", fix: 'Tell them in writing how to appeal, then record it.' },
-  'appeal-independent': { problem: 'The appeal manager was involved earlier in this case.', fix: "Choose someone who hasn't been involved." },
-  'g-appeal-independent': { problem: 'The appeal manager was involved earlier in this grievance.', fix: "Choose someone who hasn't been involved." },
+  'appeal-independent': { problem: 'The appeal manager was involved earlier in this case.', fix: "Search below for someone who hasn't been involved." },
+  'g-appeal-independent': { problem: 'The appeal manager was involved earlier in this grievance.', fix: "Search below for someone who hasn't been involved." },
   'appeal-result': { problem: "The appeal result hasn't been sent in writing.", fix: 'Send the result as a letter, then record it.' },
   'g-appeal-result': { problem: "The appeal result hasn't been sent in writing.", fix: 'Send the result as a letter, then record it.' },
   'g-handler': { problem: 'The grievance is being handled by the person it is about.', fix: 'Give it to a manager it is not about.' },
@@ -107,7 +107,7 @@ const problems: Record<string, Problem> = {
 export function problemFor(result: RuleResult): Problem {
   const suffix = result.ruleId.slice(result.ruleId.indexOf('-') + 1);
   if (suffix.endsWith('appeal-independent') && result.reason) {
-    return { problem: `${result.reason.replace(/\.$/, '')}, so they shouldn't hear the appeal.`, fix: "Choose someone who hasn't been involved." };
+    return { problem: `${result.reason.replace(/\.$/, '')}, so they shouldn't hear the appeal.`, fix: "Search below for someone who hasn't been involved." };
   }
   if (suffix === 'decision-writing' && result.reason && /before the meeting/.test(result.reason)) {
     return { problem: result.reason, fix: 'Decide after the meeting, send the decision again in writing, then record it.' };

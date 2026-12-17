@@ -138,12 +138,17 @@ export function PortalPanel() {
               I've received the {toAck.id === 'written_notice' ? 'invitation' : 'letter'}
             </Button>
           ) : null}
-          {v.meeting && !moving ? (
+          {v.meeting && !moving && !v.meeting.postponementAsked ? (
             <Button appearance={toAck ? 'default' : 'primary'} onClick={() => setMoving(true)}>
               My companion can't make that date
             </Button>
           ) : null}
         </div>
+        {v.meeting?.postponementAsked && !answer ? (
+          <p className={styles.p}>
+            You asked to move the meeting to <strong>{formatDay(v.meeting.postponementAsked)}</strong>. Your HR team can see your request.
+          </p>
+        ) : null}
         {moving && v.meeting ? (
           <div className={styles.form}>
             <p className={styles.p}>

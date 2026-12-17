@@ -199,7 +199,8 @@ modules:
       function: actRecordEvent
       actionVerb: CREATE
       description: Records a dated procedural step on an HR case (for example
-        notice_sent or appeal_offered).
+        hearing_held or appeal_offered). Letters (invitation, decision) are recorded
+        on the case's panel.
       inputs:
         issueKey:
           {
@@ -213,8 +214,8 @@ modules:
             title: Step kind,
             type: string,
             required: true,
-            description: "notice_sent, hearing_held, decision_sent, appeal_offered,
-              appeal_lodged, appeal_heard or appeal_outcome_sent"
+            description: "hearing_held, appeal_offered, appeal_lodged, appeal_heard
+              or appeal_outcome_sent"
           }
         date: { title: Date, type: string, required: true, description: "YYYY-MM-DD" }
   automation:actionProvider:

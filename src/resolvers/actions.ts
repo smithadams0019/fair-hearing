@@ -112,6 +112,11 @@ export async function recordEvent(payload: ActionPayload): Promise<string> {
     const kind = str(payload, 'kind') as EventKind;
     const date = str(payload, 'date');
     if (!recordable.includes(kind)) return `kind must be one of ${recordable.join(', ')}.`;
+    // a letter's contents decide the checks (right of appeal, reasons, right to be accompanied); a date alone would
+    // replace a fuller record, so these are recorded on the panel, whose form asks what the letter said
+    if (kind === 'decision_sent' || kind === 'notice_sent' || kind === 'grievance_outcome_sent') {
+      return `Not recorded: record this letter on the case's Procedure panel, which asks what it said (reasons, right of appeal, right to be accompanied). The checks depend on that.`;
+    }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return 'date must be YYYY-MM-DD.';
     const { issue, stored } = await caseFor(str(payload, 'issueKey'));
     // recording changes the case: the person asking must be able to edit it, not only see it

@@ -27,14 +27,11 @@ export function RuleBook() {
       </header>
       <Tabs id="fh-settings-tabs">
         <TabList>
-          <Tab>Defaults</Tab>
           <Tab>What's checked</Tab>
           <Tab>Draft 2026 Code</Tab>
           <Tab>The record</Tab>
+          <Tab>Defaults</Tab>
         </TabList>
-        <TabPanel>
-          <DefaultsTab />
-        </TabPanel>
         <TabPanel>
           <Checks set={s2015} />
         </TabPanel>
@@ -43,6 +40,9 @@ export function RuleBook() {
         </TabPanel>
         <TabPanel>
           <Record />
+        </TabPanel>
+        <TabPanel>
+          <DefaultsTab />
         </TabPanel>
       </Tabs>
     </div>
@@ -132,7 +132,7 @@ function Checks({ set, compareTo }: { set: RuleSet; compareTo?: RuleSet }) {
           <span className={styles.tags}>
             {compareTo ? (
               // Comparing Codes: one marker per row, for what changed. Whether it stops a case is in the counts above and in the source.
-              isNew ? <Lozenge appearance="new">New</Lozenge> : changed ? <Lozenge appearance="moved">Reworded</Lozenge> : <span className={styles.same}>Same as 2015</span>
+              isNew ? <Lozenge appearance="new">New</Lozenge> : <span className={styles.same}>{changed ? 'Wording changed' : 'Same as 2015'}</span>
             ) : r.severity === 'refuse' ? (
               <Lozenge appearance="removed">Stops the case</Lozenge>
             ) : (

@@ -19,10 +19,10 @@ const screens: [string, string, Action[]][] = [
   ['home-cases', '?screen=casebook', []],
   ['home-empty', '?screen=casebook&cases=none', []],
   ['home-tribunal', '?screen=casebook', [{ tab: 'Learn from tribunal cases' }]],
-  ['settings-defaults', '?screen=rulebook', []],
+  ['settings-defaults', '?screen=rulebook', [{ tab: 'Defaults' }]],
   ['settings-checks', '?screen=rulebook', [{ tab: "What's checked" }]],
   ['settings-draft', '?screen=rulebook', [{ tab: 'Draft 2026 Code' }]],
-  ['settings-draft-diff', '?screen=rulebook', [{ tab: 'Draft 2026 Code' }, { expand: 'Reworded' }]],
+  ['settings-draft-diff', '?screen=rulebook', [{ tab: 'Draft 2026 Code' }, { expand: 'Wording changed' }]],
   ['settings-record', '?screen=rulebook', [{ tab: 'The record' }]],
   ['automation', '?screen=automation', []],
 ];

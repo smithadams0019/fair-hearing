@@ -236,11 +236,7 @@ export function ProcedurePanel() {
               {recordLabel[h.action]}
             </Button>
           ) : null}
-          {h.tone === 'blocked' && h.rule?.kind === 'independence' ? (
-            <Button appearance="primary" onClick={() => document.getElementById('appeal-search')?.focus()}>
-              Choose another appeal manager
-            </Button>
-          ) : null}
+          {/* the appeal manager is chosen in one place, the search under this panel */}
           {h.rule && recording !== h.action ? (
             <Button appearance="subtle" onClick={() => setWhy(!why)} aria-expanded={why}>
               {why ? 'Hide why' : 'Why?'}
